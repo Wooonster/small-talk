@@ -1,0 +1,100 @@
+{
+  "project": "Smalltalk",
+  "branchName": "ralph/mvp-polish",
+  "description": "Fix layout sizing and surface missing features already in the data model (bilingual toggle, daily card, practice summary). No new backend work — all data exists.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Fix card and screen layout sizing",
+      "description": "As a user, I want the app to fit naturally in the iPhone viewport without scrolling just to see the card.",
+      "acceptanceCriteria": [
+        "TicketCardFront and TicketCardBack use a dynamic height: replace hardcoded `.frame(height: 520)` with `.frame(height: min(UIScreen.main.bounds.height * 0.50, 480))`",
+        "Card title font reduced from size 38 to 30 in TicketCardFront",
+        "Suggested opener font reduced from size 24 to 19 in TicketCardFront",
+        "TicketSectionTitle title font reduced from size 32 to 24",
+        "On a 390pt-wide screen (iPhone 14/15), the card, tone rail, and three action buttons are all visible without scrolling",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "All changes are in TicketCardView.swift (TicketCardFront body) and Theme.swift (TicketSectionTitle body). No logic changes."
+    },
+    {
+      "id": "US-002",
+      "title": "Add bilingual toggle to card back",
+      "description": "As a user, I want to show or hide Chinese translations in the sample dialogue so I can use the card for both understanding and expression practice.",
+      "acceptanceCriteria": [
+        "Card back (TicketCardBack) has a small toggle button labelled 'ZH / EN' in the header row",
+        "Tapping the toggle shows/hides the `translation` lines in each `dialogueRow`",
+        "Toggle state is local to the card view — resets when navigating to a new card",
+        "If a dialogue turn has no translation, nothing changes when toggled (no empty space added)",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "DialogueTurn already has an optional `translation` field. Only needs a @State Bool in TicketCardBack and a conditional in dialogueRow."
+    },
+    {
+      "id": "US-003",
+      "title": "Today tab shows a fixed daily card",
+      "description": "As a user, I want the Today tab to surface the same featured card for the whole day so it feels like a daily ritual, not just my last-viewed card.",
+      "acceptanceCriteria": [
+        "AppStore persists a `dailyCardID: String` and `dailyCardDate: String` (ISO date string, e.g. '2026-04-14') in PersistedEnvelope or UserDefaults",
+        "On each app launch, if the stored date equals today's date, `dailyCardID` is used as the active card in the Today tab",
+        "If the stored date is from a previous day, a new card is picked deterministically (e.g. cards[dayOfYear % cards.count]) and the date is updated",
+        "Swiping left/right in Today still navigates all cards as before — only the initial card on launch is pinned to the daily pick",
+        "The Today tab header eyebrow text changes from 'Today' to the formatted date (e.g. 'APR 14')",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "Add `dailyCardID` and `dailyCardDate` to PersistedEnvelope (or a separate UserDefaults key). Logic lives in AppStore.init or a new `resolveDailyCard()` method."
+    },
+    {
+      "id": "US-004",
+      "title": "Show practice session feedback summary",
+      "description": "As a user, I want to see a brief summary card after a practice exchange so I know what I did well and what to improve.",
+      "acceptanceCriteria": [
+        "After the message list reaches 5 or more messages (user + assistant combined), a summary card appears below the last message",
+        "The summary card displays `session.feedbackSummary` if non-nil, otherwise shows a default message: 'Keep going — the more you practice, the more natural it gets.'",
+        "The summary card has a distinct visual style (e.g. coral left border or mint background) to differentiate it from chat bubbles",
+        "The summary card is not shown if fewer than 5 messages exist in the session",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": "feedbackSummary is already set on PracticeSession by MockPracticeProvider after each send. Only PracticeView needs a new view component and a count-based condition."
+    },
+    {
+      "id": "US-005",
+      "title": "Rescue prompts on card front visible without flip",
+      "description": "As a user, I want to quickly see one rescue line on the front of the card so I have a safety net before I've even started the conversation.",
+      "acceptanceCriteria": [
+        "The card front (TicketCardFront) shows the first rescue prompt's `suggestedReply` in a small labelled row above the bottom divider",
+        "The row is labelled with a small eyebrow text: 'IF STUCK'",
+        "The text is limited to one line with truncation if needed",
+        "If the card has no rescue prompts, the row is not shown",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": "Small additive change to TicketCardFront body in TicketCardView.swift. No data changes."
+    },
+    {
+      "id": "US-006",
+      "title": "Make ticket card portrait-oriented",
+      "description": "As a user, I want the card to look like a tall portrait ticket rather than a wide horizontal card, so it feels natural to hold and read in one hand.",
+      "acceptanceCriteria": [
+        "Replace the hardcoded `.frame(height: 520)` on TicketCardFront and TicketCardBack with `.aspectRatio(9/14, contentMode: .fit)` so the card always maintains a tall portrait ratio regardless of screen width",
+        "Remove any fixed height from US-001 if already applied — aspect ratio takes precedence",
+        "The card fills the available horizontal width and derives its height proportionally (on a 350pt content width the card is ~544pt tall; on a 500pt iPad width it is ~778pt tall)",
+        "The hanging stub above the card (hangingStub in TicketCardView) remains centred and does not stretch horizontally",
+        "Card front and back content uses `.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)` inside the ZStack so content fills the taller card without leaving blank space at the bottom",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": "Change is isolated to TicketCardView.swift. Aspect ratio 9:14 approximates a transit ticket proportions. If US-001 is already applied, remove the min(height) frame from that story and rely solely on this aspect ratio."
+    }
+  ]
+}
