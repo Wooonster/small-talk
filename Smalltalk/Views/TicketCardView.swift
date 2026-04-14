@@ -90,7 +90,7 @@ private struct TicketCardFront: View {
                         .tracking(1.2)
                         .foregroundStyle(TicketPalette.mintDeep.opacity(0.75))
 
-                    Text(“”\(variant.opener)””)
+                    Text("\"\(variant.opener)\"")
                         .font(.system(size: 19, weight: .semibold, design: .rounded))
                         .foregroundStyle(TicketPalette.ink)
                         .fixedSize(horizontal: false, vertical: true)
@@ -259,7 +259,7 @@ private struct TicketCardBack: View {
                             Text(prompt.situation)
                                 .font(.system(size: 12, weight: .semibold, design: .rounded))
                                 .foregroundStyle(TicketPalette.ink.opacity(0.56))
-                            Text("“\(prompt.suggestedReply)”")
+                            Text("\"\(prompt.suggestedReply)\"")
                                 .font(.system(size: 14, weight: .semibold, design: .rounded))
                                 .foregroundStyle(TicketPalette.ink)
                         }
