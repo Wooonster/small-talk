@@ -94,6 +94,20 @@ private struct TicketCardFront: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
+                if let rescue = card.rescuePrompts.first {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("IF STUCK")
+                            .font(.system(size: 10, weight: .heavy, design: .rounded))
+                            .tracking(1.4)
+                            .foregroundStyle(TicketPalette.coral.opacity(0.85))
+
+                        Text(rescue.suggestedReply)
+                            .font(.system(size: 13, weight: .medium, design: .rounded))
+                            .foregroundStyle(TicketPalette.ink.opacity(0.72))
+                            .lineLimit(1)
+                    }
+                }
+
                 Divider()
                     .overlay(TicketPalette.mintDeep.opacity(0.2))
 
