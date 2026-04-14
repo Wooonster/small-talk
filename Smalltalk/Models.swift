@@ -184,4 +184,6 @@ struct PracticeResponse: Hashable {
 struct PersistedEnvelope: Codable {
     var savedState: SavedState
     var practiceSessions: [PracticeSession]
+    var dailyCardID: String?
+    var dailyCardDate: String?
 }

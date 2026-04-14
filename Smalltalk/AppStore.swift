@@ -12,6 +12,7 @@ final class AppStore: ObservableObject {
     @Published var currentPracticeSessionID: UUID?
     @Published var currentPracticeMessages: [PracticeMessage] = []
     @Published var isPracticeLoading = false
+    @Published var dailyCardDate: String = ""
 
     private let defaultsKey = "Smalltalk.PersistedEnvelope.v1"
     private let provider: PracticeProvider
@@ -29,6 +30,28 @@ final class AppStore: ObservableObject {
             savedState.recentCardIDs = [first]
             persist()
         }
+    }
+
+    private func resolveDailyCard(storedID: String?, storedDate: String?) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        let today = formatter.string(from: Date())
+
+        if let id = storedID, let date = storedDate, date == today {
+            return id
+        }
+
+        // Pick deterministically by day-of-year
+        let calendar = Calendar.current
+        let dayOfYear = calendar.ordinality(of: .day, in: .year, for: Date()) ?? 1
+        let index = (dayOfYear - 1) % max(cards.count, 1)
+        return cards[index].id
+    }
+
+    var todayEyebrow: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MMM d"
+        return formatter.string(from: Date()).uppercased()
     }
 
     var activeCard: TopicCard? {
@@ -203,19 +226,37 @@ final class AppStore: ObservableObject {
             let data = UserDefaults.standard.data(forKey: defaultsKey),
             let decoded = try? JSONDecoder().decode(PersistedEnvelope.self, from: data)
         else {
+            let resolved = resolveDailyCard(storedID: nil, storedDate: nil)
+            activeCardID = resolved
+            dailyCardDate = {
+                let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
+                return f.string(from: Date())
+            }()
+            persist()
             return
         }
 
         savedState = decoded.savedState
         practiceSessions = decoded.practiceSessions
 
-        if let firstRecent = savedState.recentCardIDs.first {
-            activeCardID = firstRecent
-        }
+        let resolvedDaily = resolveDailyCard(storedID: decoded.dailyCardID, storedDate: decoded.dailyCardDate)
+        activeCardID = resolvedDaily
+        dailyCardDate = {
+            let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
+            return f.string(from: Date())
+        }()
     }
 
     private func persist() {
-        let envelope = PersistedEnvelope(savedState: savedState, practiceSessions: practiceSessions)
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        let today = formatter.string(from: Date())
+        let envelope = PersistedEnvelope(
+            savedState: savedState,
+            practiceSessions: practiceSessions,
+            dailyCardID: activeCardID,
+            dailyCardDate: today
+        )
         guard let data = try? JSONEncoder().encode(envelope) else { return }
         UserDefaults.standard.set(data, forKey: defaultsKey)
     }

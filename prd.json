@@ -47,7 +47,7 @@
         "Typecheck passes"
       ],
       "priority": 3,
-      "passes": false,
+      "passes": true,
       "notes": "Add `dailyCardID` and `dailyCardDate` to PersistedEnvelope (or a separate UserDefaults key). Logic lives in AppStore.init or a new `resolveDailyCard()` method."
     },
     {

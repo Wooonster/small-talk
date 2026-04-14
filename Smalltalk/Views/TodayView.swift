@@ -19,7 +19,7 @@ struct TodayView: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 24) {
                     TicketSectionTitle(
-                        eyebrow: "Today",
+                        eyebrow: store.todayEyebrow,
                         title: "One conversation, less pressure.",
                         bodyText: "Flip the ticket for a sample dialogue, slide sideways for the next topic, then jump into practice when one feels right."
                     )
