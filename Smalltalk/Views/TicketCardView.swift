@@ -165,6 +165,8 @@ private struct TicketCardBack: View {
     let variant: ToneVariant
     let tone: ToneStyle
 
+    @State private var showTranslations = false
+
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 34, style: .continuous)
@@ -195,12 +197,34 @@ private struct TicketCardBack: View {
 
                     Spacer()
 
-                    TicketChip(text: tone.label, isActive: true)
+                    VStack(alignment: .trailing, spacing: 8) {
+                        TicketChip(text: tone.label, isActive: true)
+
+                        if card.dialogues.contains(where: { $0.translation != nil }) {
+                            Button {
+                                withAnimation(.easeInOut(duration: 0.18)) {
+                                    showTranslations.toggle()
+                                }
+                            } label: {
+                                Text("ZH / EN")
+                                    .font(.system(size: 11, weight: .bold, design: .rounded))
+                                    .tracking(1.1)
+                                    .foregroundStyle(showTranslations ? TicketPalette.paper : TicketPalette.mintDeep)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 6)
+                                    .background(
+                                        Capsule(style: .continuous)
+                                            .fill(showTranslations ? TicketPalette.mintDeep : TicketPalette.mintDeep.opacity(0.12))
+                                    )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
                 }
 
                 VStack(spacing: 12) {
                     ForEach(Array(card.dialogues.prefix(4))) { turn in
-                        dialogueRow(turn)
+                        dialogueRow(turn, showTranslation: showTranslations)
                     }
                 }
 
@@ -237,7 +261,7 @@ private struct TicketCardBack: View {
         .shadow(color: TicketPalette.ink.opacity(0.18), radius: 30, x: 0, y: 22)
     }
 
-    private func dialogueRow(_ turn: DialogueTurn) -> some View {
+    private func dialogueRow(_ turn: DialogueTurn, showTranslation: Bool) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Text(turn.speaker == .you ? "YOU" : "THEM")
                 .font(.system(size: 11, weight: .heavy, design: .rounded))
@@ -250,7 +274,7 @@ private struct TicketCardBack: View {
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
                     .foregroundStyle(TicketPalette.ink)
 
-                if let translation = turn.translation {
+                if showTranslation, let translation = turn.translation {
                     Text(translation)
                         .font(.system(size: 12, weight: .medium, design: .rounded))
                         .foregroundStyle(TicketPalette.ink.opacity(0.56))

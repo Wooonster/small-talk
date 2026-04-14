@@ -31,7 +31,7 @@
         "Typecheck passes"
       ],
       "priority": 2,
-      "passes": false,
+      "passes": true,
       "notes": "DialogueTurn already has an optional `translation` field. Only needs a @State Bool in TicketCardBack and a conditional in dialogueRow."
     },
     {
