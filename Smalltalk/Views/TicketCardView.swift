@@ -66,10 +66,8 @@ private struct TicketCardFront: View {
                 .fill(TicketPalette.paper)
                 .padding(12)
 
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 8) {
                 topHeader
-
-                Spacer(minLength: 0)
 
                 VStack(alignment: .leading, spacing: 14) {
                     Text(card.title)
@@ -82,6 +80,7 @@ private struct TicketCardFront: View {
                         .font(.system(size: 15, weight: .medium, design: .rounded))
                         .foregroundStyle(TicketPalette.ink.opacity(0.74))
                         .lineSpacing(2)
+                        .lineLimit(2)
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
@@ -93,7 +92,7 @@ private struct TicketCardFront: View {
                     Text("\"\(variant.opener)\"")
                         .font(.system(size: 19, weight: .semibold, design: .rounded))
                         .foregroundStyle(TicketPalette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(2)
                 }
 
                 if let rescue = card.rescuePrompts.first {
@@ -135,10 +134,12 @@ private struct TicketCardFront: View {
                     }
                 }
             }
-            .padding(28)
+            .padding(.horizontal, 28)
+            .padding(.vertical, 16)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
         .shadow(color: TicketPalette.mintDeep.opacity(0.18), radius: 30, x: 0, y: 22)
     }
 
@@ -199,7 +200,7 @@ private struct TicketCardBack: View {
                 .fill(TicketPalette.paper.opacity(0.98))
                 .padding(12)
 
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(card.scene.title.uppercased())
@@ -266,16 +267,17 @@ private struct TicketCardBack: View {
                     }
                 }
 
-                Spacer(minLength: 0)
-
                 Text("Follow-up line: \(variant.followUp)")
                     .font(.system(size: 13, weight: .medium, design: .rounded))
                     .foregroundStyle(TicketPalette.ink.opacity(0.7))
+                    .lineLimit(2)
             }
-            .padding(28)
+            .padding(.horizontal, 28)
+            .padding(.vertical, 16)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
         .shadow(color: TicketPalette.ink.opacity(0.18), radius: 30, x: 0, y: 22)
     }
 

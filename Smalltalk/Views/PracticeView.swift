@@ -30,7 +30,7 @@ struct PracticeView: View {
                             }
                             .padding(.horizontal, 20)
                             .padding(.top, 12)
-                            .padding(.bottom, 20)
+                            .padding(.bottom, 100)
                         }
                         .onChange(of: store.currentPracticeMessages.count) { _ in
                             if let last = store.currentPracticeMessages.last {
