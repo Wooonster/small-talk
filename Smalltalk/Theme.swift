@@ -54,7 +54,7 @@ struct TicketSectionTitle: View {
                 .foregroundStyle(TicketPalette.mintDeep.opacity(0.7))
 
             Text(title)
-                .font(.system(size: 32, weight: .bold, design: .serif))
+                .font(.system(size: 24, weight: .bold, design: .serif))
                 .foregroundStyle(TicketPalette.ink)
 
             Text(bodyText)

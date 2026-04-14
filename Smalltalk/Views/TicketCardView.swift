@@ -71,7 +71,7 @@ private struct TicketCardFront: View {
 
                 VStack(alignment: .leading, spacing: 14) {
                     Text(card.title)
-                        .font(.system(size: 38, weight: .bold, design: .serif))
+                        .font(.system(size: 30, weight: .bold, design: .serif))
                         .foregroundStyle(TicketPalette.ink)
                         .minimumScaleFactor(0.75)
                         .lineLimit(3)
@@ -88,8 +88,8 @@ private struct TicketCardFront: View {
                         .tracking(1.2)
                         .foregroundStyle(TicketPalette.mintDeep.opacity(0.75))
 
-                    Text("“\(variant.opener)”")
-                        .font(.system(size: 24, weight: .semibold, design: .rounded))
+                    Text(“”\(variant.opener)””)
+                        .font(.system(size: 19, weight: .semibold, design: .rounded))
                         .foregroundStyle(TicketPalette.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -121,7 +121,7 @@ private struct TicketCardFront: View {
             }
             .padding(28)
         }
-        .frame(height: 520)
+        .frame(height: min(UIScreen.main.bounds.height * 0.50, 480))
         .shadow(color: TicketPalette.mintDeep.opacity(0.18), radius: 30, x: 0, y: 22)
     }
 
@@ -233,7 +233,7 @@ private struct TicketCardBack: View {
             }
             .padding(28)
         }
-        .frame(height: 520)
+        .frame(height: min(UIScreen.main.bounds.height * 0.50, 480))
         .shadow(color: TicketPalette.ink.opacity(0.18), radius: 30, x: 0, y: 22)
     }
 
