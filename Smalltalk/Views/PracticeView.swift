@@ -10,9 +10,7 @@ struct PracticeView: View {
     }
 
     var body: some View {
-        ZStack {
-            TicketBackdrop()
-
+        Group {
             if let card = store.activeCard {
                 VStack(spacing: 0) {
                     ScrollViewReader { proxy in
@@ -50,6 +48,8 @@ struct PracticeView: View {
                 ContentUnavailableView("No Card Selected", systemImage: "ticket", description: Text("Pick a topic from Today or Scenes to begin."))
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background { TicketBackdrop().ignoresSafeArea() }
     }
 
     private func practiceHeader(card: TopicCard) -> some View {

@@ -13,28 +13,26 @@ struct TodayView: View {
     }
 
     var body: some View {
-        ZStack {
-            TicketBackdrop()
+        VStack(alignment: .leading, spacing: 14) {
+            TicketSectionTitle(
+                eyebrow: store.todayEyebrow,
+                title: "One conversation, less pressure.",
+                bodyText: ""
+            )
 
-            VStack(alignment: .leading, spacing: 14) {
-                TicketSectionTitle(
-                    eyebrow: store.todayEyebrow,
-                    title: "One conversation, less pressure.",
-                    bodyText: ""
-                )
+            if let card = store.activeCard {
+                cardShowcase(card)
+                    .frame(maxHeight: .infinity)
 
-                if let card = store.activeCard {
-                    cardShowcase(card)
-                        .frame(maxHeight: .infinity)
-
-                    toneRail
-                    bottomActions(for: card)
-                }
+                toneRail
+                bottomActions(for: card)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 12)
-            .padding(.bottom, 16)
         }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background { TicketBackdrop().ignoresSafeArea() }
         .onAppear {
             withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.65, dampingFraction: 0.82)) {
                 introVisible = true
@@ -108,44 +106,23 @@ struct TodayView: View {
     }
 
     private func bottomActions(for card: TopicCard) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 12) {
-                actionButton(
-                    title: store.isSaved(card) ? "Saved" : "Save",
-                    symbol: store.isSaved(card) ? "bookmark.fill" : "bookmark"
-                ) {
-                    store.toggleSaved(for: card)
-                }
+        HStack(spacing: 12) {
+            actionButton(
+                title: store.isSaved(card) ? "Saved" : "Save",
+                symbol: store.isSaved(card) ? "bookmark.fill" : "bookmark"
+            ) {
+                store.toggleSaved(for: card)
+            }
 
-                actionButton(title: "Change tone", symbol: "arrow.triangle.2.circlepath") {
-                    withAnimation(.spring(response: 0.42, dampingFraction: 0.84)) {
-                        store.cycleTone()
-                        isFlipped = false
-                    }
-                }
-
-                actionButton(title: "Practice", symbol: "bubble.left.and.text.bubble.right.fill") {
-                    store.selectedTab = .practice
+            actionButton(title: "Change tone", symbol: "arrow.triangle.2.circlepath") {
+                withAnimation(.spring(response: 0.42, dampingFraction: 0.84)) {
+                    store.cycleTone()
+                    isFlipped = false
                 }
             }
 
-            if isFlipped {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Keep it going")
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
-                        .foregroundStyle(TicketPalette.ink)
-
-                    ForEach(card.rescuePrompts.prefix(2)) { prompt in
-                        Text("• \(prompt.suggestedReply)")
-                            .font(.system(size: 14, weight: .medium, design: .rounded))
-                            .foregroundStyle(TicketPalette.ink.opacity(0.72))
-                    }
-                }
-                .padding(18)
-                .background(
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .fill(TicketPalette.paper.opacity(0.88))
-                )
+            actionButton(title: "Practice", symbol: "bubble.left.and.text.bubble.right.fill") {
+                store.selectedTab = .practice
             }
         }
     }

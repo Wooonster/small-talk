@@ -4,26 +4,23 @@ struct SavedView: View {
     @ObservedObject var store: AppStore
 
     var body: some View {
-        ZStack {
-            TicketBackdrop()
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 22) {
+                TicketSectionTitle(
+                    eyebrow: "Saved",
+                    title: "Keep the lines you want nearby.",
+                    bodyText: "Your bookmarks, recent cards, and practice history stay local on the device for quick return visits."
+                )
 
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 22) {
-                    TicketSectionTitle(
-                        eyebrow: "Saved",
-                        title: "Keep the lines you want nearby.",
-                        bodyText: "Your bookmarks, recent cards, and practice history stay local on the device for quick return visits."
-                    )
-
-                    savedSection
-                    recentCardsSection
-                    recentPracticeSection
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-                .padding(.bottom, 110)
+                savedSection
+                recentCardsSection
+                recentPracticeSection
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            .padding(.bottom, 110)
         }
+        .background { TicketBackdrop().ignoresSafeArea() }
     }
 
     private var savedSection: some View {
