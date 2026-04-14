@@ -93,7 +93,7 @@
         "Typecheck passes"
       ],
       "priority": 6,
-      "passes": false,
+      "passes": true,
       "notes": "Change is isolated to TicketCardView.swift. Aspect ratio 9:14 approximates a transit ticket proportions. If US-001 is already applied, remove the min(height) frame from that story and rely solely on this aspect ratio."
     }
   ]

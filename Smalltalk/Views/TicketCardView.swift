@@ -69,6 +69,8 @@ private struct TicketCardFront: View {
             VStack(alignment: .leading, spacing: 18) {
                 topHeader
 
+                Spacer(minLength: 0)
+
                 VStack(alignment: .leading, spacing: 14) {
                     Text(card.title)
                         .font(.system(size: 30, weight: .bold, design: .serif))
@@ -134,8 +136,9 @@ private struct TicketCardFront: View {
                 }
             }
             .padding(28)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .frame(height: min(UIScreen.main.bounds.height * 0.50, 480))
+        .aspectRatio(9.0/14.0, contentMode: .fit)
         .shadow(color: TicketPalette.mintDeep.opacity(0.18), radius: 30, x: 0, y: 22)
     }
 
@@ -270,8 +273,9 @@ private struct TicketCardBack: View {
                     .foregroundStyle(TicketPalette.ink.opacity(0.7))
             }
             .padding(28)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .frame(height: min(UIScreen.main.bounds.height * 0.50, 480))
+        .aspectRatio(9.0/14.0, contentMode: .fit)
         .shadow(color: TicketPalette.ink.opacity(0.18), radius: 30, x: 0, y: 22)
     }
 
