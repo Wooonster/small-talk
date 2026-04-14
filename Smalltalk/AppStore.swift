@@ -133,6 +133,10 @@ final class AppStore: ObservableObject {
         selectTone(ToneStyle.allCases[resolved])
     }
 
+    var currentFeedbackSummary: String? {
+        currentPracticeSession?.feedbackSummary
+    }
+
     func sessionCard(for session: PracticeSession) -> TopicCard? {
         cards.first(where: { $0.id == session.cardId })
     }

@@ -161,8 +161,43 @@ struct PracticeView: View {
                 }
                 .padding(.horizontal, 6)
             }
+
+            if store.currentPracticeMessages.count >= 5 {
+                feedbackSummaryCard
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var feedbackSummaryCard: some View {
+        HStack(spacing: 0) {
+            Rectangle()
+                .fill(TicketPalette.coral)
+                .frame(width: 4)
+                .clipShape(
+                    RoundedRectangle(cornerRadius: 2, style: .continuous)
+                )
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Session note")
+                    .font(.system(size: 11, weight: .heavy, design: .rounded))
+                    .tracking(1.1)
+                    .foregroundStyle(TicketPalette.coral)
+
+                Text(store.currentFeedbackSummary ?? "Keep going — the more you practice, the more natural it gets.")
+                    .font(.system(size: 14, weight: .medium, design: .rounded))
+                    .foregroundStyle(TicketPalette.ink.opacity(0.82))
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(TicketPalette.paper.opacity(0.92))
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(TicketPalette.coral.opacity(0.18), lineWidth: 1)
+        )
     }
 
     private func messageBubble(_ message: PracticeMessage, tint: Color, alignment: HorizontalAlignment) -> some View {

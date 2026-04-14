@@ -62,7 +62,7 @@
         "Typecheck passes"
       ],
       "priority": 4,
-      "passes": false,
+      "passes": true,
       "notes": "feedbackSummary is already set on PracticeSession by MockPracticeProvider after each send. Only PracticeView needs a new view component and a count-based condition."
     },
     {
