@@ -24,7 +24,7 @@ struct TicketCardView: View {
             .rotation3DEffect(.degrees(isFlipped ? 180 : 0), axis: (x: 0, y: 1, z: 0), perspective: 0.75)
             .padding(.top, 24)
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private var hangingStub: some View {
@@ -138,8 +138,7 @@ private struct TicketCardFront: View {
             .padding(28)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .frame(maxWidth: .infinity)
-        .frame(height: min(UIScreen.main.bounds.height * 0.46, 400))
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .shadow(color: TicketPalette.mintDeep.opacity(0.18), radius: 30, x: 0, y: 22)
     }
 
@@ -276,8 +275,7 @@ private struct TicketCardBack: View {
             .padding(28)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .frame(maxWidth: .infinity)
-        .frame(height: min(UIScreen.main.bounds.height * 0.46, 400))
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .shadow(color: TicketPalette.ink.opacity(0.18), radius: 30, x: 0, y: 22)
     }
 

@@ -16,24 +16,24 @@ struct TodayView: View {
         ZStack {
             TicketBackdrop()
 
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 16) {
-                    TicketSectionTitle(
-                        eyebrow: store.todayEyebrow,
-                        title: "One conversation, less pressure.",
-                        bodyText: ""
-                    )
+            VStack(alignment: .leading, spacing: 14) {
+                TicketSectionTitle(
+                    eyebrow: store.todayEyebrow,
+                    title: "One conversation, less pressure.",
+                    bodyText: ""
+                )
 
-                    if let card = store.activeCard {
-                        cardShowcase(card)
-                        toneRail
-                        bottomActions(for: card)
-                    }
+                if let card = store.activeCard {
+                    cardShowcase(card)
+                        .frame(maxHeight: .infinity)
+
+                    toneRail
+                    bottomActions(for: card)
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-                .padding(.bottom, 120)
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            .padding(.bottom, 16)
         }
         .onAppear {
             withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.65, dampingFraction: 0.82)) {
