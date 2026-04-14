@@ -17,11 +17,11 @@ struct TodayView: View {
             TicketBackdrop()
 
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: 16) {
                     TicketSectionTitle(
                         eyebrow: store.todayEyebrow,
                         title: "One conversation, less pressure.",
-                        bodyText: "Flip the ticket for a sample dialogue, slide sideways for the next topic, then jump into practice when one feels right."
+                        bodyText: ""
                     )
 
                     if let card = store.activeCard {
@@ -43,7 +43,7 @@ struct TodayView: View {
     }
 
     private func cardShowcase(_ card: TopicCard) -> some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 10) {
             TicketCardView(card: card, tone: store.selectedTone, isFlipped: isFlipped)
                 .scaleEffect(introVisible ? 1 : 0.96)
                 .opacity(introVisible ? 1 : 0.25)

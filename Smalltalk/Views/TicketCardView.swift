@@ -138,7 +138,8 @@ private struct TicketCardFront: View {
             .padding(28)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .aspectRatio(9.0/14.0, contentMode: .fit)
+        .frame(maxWidth: .infinity)
+        .frame(height: min(UIScreen.main.bounds.height * 0.46, 400))
         .shadow(color: TicketPalette.mintDeep.opacity(0.18), radius: 30, x: 0, y: 22)
     }
 
@@ -275,7 +276,8 @@ private struct TicketCardBack: View {
             .padding(28)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .aspectRatio(9.0/14.0, contentMode: .fit)
+        .frame(maxWidth: .infinity)
+        .frame(height: min(UIScreen.main.bounds.height * 0.46, 400))
         .shadow(color: TicketPalette.ink.opacity(0.18), radius: 30, x: 0, y: 22)
     }
 

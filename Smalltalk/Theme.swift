@@ -57,9 +57,11 @@ struct TicketSectionTitle: View {
                 .font(.system(size: 24, weight: .bold, design: .serif))
                 .foregroundStyle(TicketPalette.ink)
 
-            Text(bodyText)
-                .font(.system(size: 15, weight: .medium, design: .rounded))
-                .foregroundStyle(TicketPalette.ink.opacity(0.72))
+            if !bodyText.isEmpty {
+                Text(bodyText)
+                    .font(.system(size: 14, weight: .medium, design: .rounded))
+                    .foregroundStyle(TicketPalette.ink.opacity(0.72))
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
