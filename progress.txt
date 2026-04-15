@@ -40,3 +40,12 @@ Started: Wed Apr 15 14:22:09 CST 2026
   - resolveDailyCard no longer needs storedID/storedDate params — CardStore.dailyCard(for:) is deterministic by day
   - SourceKit false errors persist until full compile; swiftc -typecheck confirms actual correctness
 ---
+
+## 2026-04-15 - US-004
+- What was implemented: Added `.simultaneousGesture(TapGesture().onEnded { isInputFocused = false })` to the ScrollView in PracticeView to dismiss keyboard on tap outside the input bar
+- Files changed: Smalltalk/Views/PracticeView.swift
+- **Learnings for future iterations:**
+  - `.simultaneousGesture` ensures child Button taps (rescue rail chips) still fire while the parent tap also dismisses the keyboard
+  - `@FocusState isInputFocused` already existed — no new state needed
+  - Modifier attaches after `.onChange(of:)` on the ScrollView
+---
