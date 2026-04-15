@@ -187,3 +187,13 @@ struct PersistedEnvelope: Codable {
     var dailyCardID: String?
     var dailyCardDate: String?
 }
+
+struct TrendingTopic: Identifiable, Codable, Hashable {
+    let id: String
+    let headline: String
+    let teaser: String
+    let tags: [String]
+    let sourceLabel: String
+    let publishedDate: Date
+    let suggestedOpener: String?
+}
