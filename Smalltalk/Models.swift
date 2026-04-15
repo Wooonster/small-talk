@@ -49,6 +49,17 @@ enum SceneType: String, CaseIterable, Codable, Hashable, Identifiable {
         case .travel: "TR6"
         }
     }
+
+    var symbol: String {
+        switch self {
+        case .office: "briefcase.fill"
+        case .cafe: "cup.and.saucer.fill"
+        case .party: "party.popper.fill"
+        case .firstMeet: "person.2.fill"
+        case .dating: "heart.fill"
+        case .travel: "airplane"
+        }
+    }
 }
 
 enum ToneStyle: String, CaseIterable, Codable, Hashable, Identifiable {
