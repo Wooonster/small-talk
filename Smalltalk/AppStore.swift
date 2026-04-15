@@ -3,7 +3,7 @@ import SwiftUI
 
 @MainActor
 final class AppStore: ObservableObject {
-    @Published var cards: [TopicCard] = SeedContent.cards
+    @Published var cards: [TopicCard] = CardStore.shared.all
     @Published var savedState = SavedState()
     @Published var practiceSessions: [PracticeSession] = []
     @Published var selectedTab: AppTab = .today
@@ -19,7 +19,7 @@ final class AppStore: ObservableObject {
 
     init(provider: PracticeProvider = MockPracticeProvider()) {
         self.provider = provider
-        self.activeCardID = SeedContent.cards.first?.id ?? ""
+        self.activeCardID = CardStore.shared.all.first?.id ?? ""
         hydrate()
 
         if activeCardID.isEmpty {
@@ -32,20 +32,8 @@ final class AppStore: ObservableObject {
         }
     }
 
-    private func resolveDailyCard(storedID: String?, storedDate: String?) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        let today = formatter.string(from: Date())
-
-        if let id = storedID, let date = storedDate, date == today {
-            return id
-        }
-
-        // Pick deterministically by day-of-year
-        let calendar = Calendar.current
-        let dayOfYear = calendar.ordinality(of: .day, in: .year, for: Date()) ?? 1
-        let index = (dayOfYear - 1) % max(cards.count, 1)
-        return cards[index].id
+    private func resolveDailyCard() -> String {
+        CardStore.shared.dailyCard(for: Date()).id
     }
 
     var todayEyebrow: String {
@@ -77,7 +65,7 @@ final class AppStore: ObservableObject {
     }
 
     func cards(for scene: SceneType) -> [TopicCard] {
-        cards.filter { $0.scene == scene }
+        CardStore.shared.cards(for: scene)
     }
 
     func focus(on card: TopicCard, tab: AppTab? = nil) {
@@ -230,7 +218,7 @@ final class AppStore: ObservableObject {
             let data = UserDefaults.standard.data(forKey: defaultsKey),
             let decoded = try? JSONDecoder().decode(PersistedEnvelope.self, from: data)
         else {
-            let resolved = resolveDailyCard(storedID: nil, storedDate: nil)
+            let resolved = resolveDailyCard()
             activeCardID = resolved
             dailyCardDate = {
                 let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
@@ -243,7 +231,7 @@ final class AppStore: ObservableObject {
         savedState = decoded.savedState
         practiceSessions = decoded.practiceSessions
 
-        let resolvedDaily = resolveDailyCard(storedID: decoded.dailyCardID, storedDate: decoded.dailyCardDate)
+        let resolvedDaily = resolveDailyCard()
         activeCardID = resolvedDaily
         dailyCardDate = {
             let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"

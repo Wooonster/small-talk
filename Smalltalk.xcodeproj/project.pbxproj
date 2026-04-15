@@ -13,7 +13,6 @@
 		A00000000000000000000022 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000012 /* ContentView.swift */; };
 		A00000000000000000000023 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000013 /* Theme.swift */; };
 		A00000000000000000000024 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000014 /* Models.swift */; };
-		A00000000000000000000025 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015 /* SampleData.swift */; };
 		A00000000000000000000026 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016 /* AppStore.swift */; };
 		A00000000000000000000027 /* PracticeProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000017 /* PracticeProvider.swift */; };
 		A00000000000000000000028 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000018 /* TodayView.swift */; };
@@ -32,7 +31,6 @@
 		A00000000000000000000012 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A00000000000000000000013 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		A00000000000000000000014 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-		A00000000000000000000015 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
 		A00000000000000000000016 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
 		A00000000000000000000017 /* PracticeProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeProvider.swift; sourceTree = "<group>"; };
 		A00000000000000000000018 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
@@ -78,7 +76,6 @@
 				A00000000000000000000012 /* ContentView.swift */,
 				A00000000000000000000013 /* Theme.swift */,
 				A00000000000000000000014 /* Models.swift */,
-				A00000000000000000000015 /* SampleData.swift */,
 				A00000000000000000000016 /* AppStore.swift */,
 				A00000000000000000000017 /* PracticeProvider.swift */,
 				A00000000000000000000005 /* Views */,
@@ -190,7 +187,6 @@
 				A0000000000000000000002C /* TicketCardView.swift in Sources */,
 				A0000000000000000000002B /* SavedView.swift in Sources */,
 				A00000000000000000000029 /* ScenesView.swift in Sources */,
-				A00000000000000000000025 /* SampleData.swift in Sources */,
 				A00000000000000000000021 /* SmalltalkApp.swift in Sources */,
 				A00000000000000000000023 /* Theme.swift in Sources */,
 				A00000000000000000000028 /* TodayView.swift in Sources */,
