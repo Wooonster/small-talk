@@ -19,6 +19,7 @@
 		A00000000000000000000029 /* ScenesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000019 /* ScenesView.swift */; };
 		A0000000000000000000002A /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001A /* PracticeView.swift */; };
 		A0000000000000000000002B /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001B /* SavedView.swift */; };
+		A00000000000000000000032 /* SceneDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000031 /* SceneDetailView.swift */; };
 		A0000000000000000000002C /* TicketCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001C /* TicketCardView.swift */; };
 		A0000000000000000000002D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001D /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -37,6 +38,7 @@
 		A00000000000000000000019 /* ScenesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenesView.swift; sourceTree = "<group>"; };
 		A0000000000000000000001A /* PracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeView.swift; sourceTree = "<group>"; };
 		A0000000000000000000001B /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
+		A00000000000000000000031 /* SceneDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDetailView.swift; sourceTree = "<group>"; };
 		A0000000000000000000001C /* TicketCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketCardView.swift; sourceTree = "<group>"; };
 		A0000000000000000000001D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A0000000000000000000001E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -93,6 +95,7 @@
 				A00000000000000000000019 /* ScenesView.swift */,
 				A0000000000000000000001A /* PracticeView.swift */,
 				A0000000000000000000001B /* SavedView.swift */,
+				A00000000000000000000031 /* SceneDetailView.swift */,
 				A0000000000000000000001C /* TicketCardView.swift */,
 			);
 			path = Views;
@@ -186,6 +189,7 @@
 				A00000000000000000000027 /* PracticeProvider.swift in Sources */,
 				A0000000000000000000002C /* TicketCardView.swift in Sources */,
 				A0000000000000000000002B /* SavedView.swift in Sources */,
+				A00000000000000000000032 /* SceneDetailView.swift in Sources */,
 				A00000000000000000000029 /* ScenesView.swift in Sources */,
 				A00000000000000000000021 /* SmalltalkApp.swift in Sources */,
 				A00000000000000000000023 /* Theme.swift in Sources */,

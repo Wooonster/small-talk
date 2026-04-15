@@ -126,7 +126,7 @@
         "Typecheck passes"
       ],
       "priority": 8,
-      "passes": false,
+      "passes": true,
       "notes": "Depends on US-007 for symbol property. SceneTileView is a private struct inside ScenesView.swift \u2014 not a separate file."
     },
     {
@@ -144,7 +144,7 @@
         "Typecheck passes"
       ],
       "priority": 9,
-      "passes": false,
+      "passes": true,
       "notes": "Depends on US-008. Uses existing TicketSnippetCard and TicketBackdrop \u2014 no new shared components needed."
     },
     {
