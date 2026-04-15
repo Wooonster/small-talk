@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var store = AppStore()
+    @ObservedObject var store: AppStore
 
     var body: some View {
         TabView(selection: $store.selectedTab) {

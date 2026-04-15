@@ -24,6 +24,13 @@
 		A00000000000000000000032 /* SceneDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000031 /* SceneDetailView.swift */; };
 		A0000000000000000000002C /* TicketCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001C /* TicketCardView.swift */; };
 		A0000000000000000000002D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001D /* Assets.xcassets */; };
+		B0000000000000000000000C /* SmalltalkWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000B /* SmalltalkWidgetBundle.swift */; };
+		B0000000000000000000000E /* Provider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000D /* Provider.swift */; };
+		B00000000000000000000010 /* WidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000F /* WidgetView.swift */; };
+		B00000000000000000000011 /* Models.swift in Sources (Widget) */ = {isa = PBXBuildFile; fileRef = A00000000000000000000014 /* Models.swift */; };
+		B00000000000000000000012 /* CardStore.swift in Sources (Widget) */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F /* CardStore.swift */; };
+		B00000000000000000000013 /* SharedDefaults.swift in Sources (Widget) */ = {isa = PBXBuildFile; fileRef = A00000000000000000000035 /* SharedDefaults.swift */; };
+		B00000000000000000000014 /* Theme.swift in Sources (Widget) */ = {isa = PBXBuildFile; fileRef = A00000000000000000000013 /* Theme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -46,10 +53,21 @@
 		A0000000000000000000001C /* TicketCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketCardView.swift; sourceTree = "<group>"; };
 		A0000000000000000000001D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A0000000000000000000001E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B00000000000000000000001 /* SmalltalkWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SmalltalkWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0000000000000000000000B /* SmalltalkWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmalltalkWidgetBundle.swift; sourceTree = "<group>"; };
+		B0000000000000000000000D /* Provider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Provider.swift; sourceTree = "<group>"; };
+		B0000000000000000000000F /* WidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		A0000000000000000000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B00000000000000000000005 /* Frameworks (Widget) */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -63,6 +81,7 @@
 			isa = PBXGroup;
 			children = (
 				A00000000000000000000004 /* Smalltalk */,
+				B00000000000000000000020 /* SmalltalkWidget */,
 				A00000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -71,6 +90,7 @@
 			isa = PBXGroup;
 			children = (
 				A00000000000000000000007 /* Smalltalk.app */,
+				B00000000000000000000001 /* SmalltalkWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -124,6 +144,16 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		B00000000000000000000020 /* SmalltalkWidget */ = {
+			isa = PBXGroup;
+			children = (
+				B0000000000000000000000B /* SmalltalkWidgetBundle.swift */,
+				B0000000000000000000000D /* Provider.swift */,
+				B0000000000000000000000F /* WidgetView.swift */,
+			);
+			path = SmalltalkWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -143,6 +173,23 @@
 			productName = Smalltalk;
 			productReference = A00000000000000000000007 /* Smalltalk.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B00000000000000000000002 /* SmalltalkWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B00000000000000000000006 /* Build configuration list for PBXNativeTarget "SmalltalkWidget" */;
+			buildPhases = (
+				B00000000000000000000003 /* Sources */,
+				B00000000000000000000004 /* Resources */,
+				B00000000000000000000005 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SmalltalkWidget;
+			productName = SmalltalkWidget;
+			productReference = B00000000000000000000001 /* SmalltalkWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -174,6 +221,7 @@
 			projectRoot = "";
 			targets = (
 				A00000000000000000000006 /* Smalltalk */,
+				B00000000000000000000002 /* SmalltalkWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -184,6 +232,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				A0000000000000000000002D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B00000000000000000000004 /* Resources (Widget) */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -210,6 +265,20 @@
 				A00000000000000000000021 /* SmalltalkApp.swift in Sources */,
 				A00000000000000000000023 /* Theme.swift in Sources */,
 				A00000000000000000000028 /* TodayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B00000000000000000000003 /* Sources (Widget) */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0000000000000000000000C /* SmalltalkWidgetBundle.swift in Sources */,
+				B0000000000000000000000E /* Provider.swift in Sources */,
+				B00000000000000000000010 /* WidgetView.swift in Sources */,
+				B00000000000000000000011 /* Models.swift in Sources (Widget) */,
+				B00000000000000000000012 /* CardStore.swift in Sources (Widget) */,
+				B00000000000000000000013 /* SharedDefaults.swift in Sources (Widget) */,
+				B00000000000000000000014 /* Theme.swift in Sources (Widget) */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -316,6 +385,34 @@
 			};
 			name = Release;
 		};
+		B00000000000000000000007 /* Debug (Widget) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z5BVJ5JFB8;
+				INFOPLIST_FILE = SmalltalkWidget/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.smalltalk.app.SmalltalkWidget";
+				PRODUCT_NAME = SmalltalkWidget;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B00000000000000000000008 /* Release (Widget) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z5BVJ5JFB8;
+				INFOPLIST_FILE = SmalltalkWidget/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.smalltalk.app.SmalltalkWidget";
+				PRODUCT_NAME = SmalltalkWidget;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -333,6 +430,15 @@
 			buildConfigurations = (
 				A0000000000000000000000F /* Debug */,
 				A00000000000000000000010 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B00000000000000000000006 /* Build configuration list for PBXNativeTarget "SmalltalkWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B00000000000000000000007 /* Debug */,
+				B00000000000000000000008 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

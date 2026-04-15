@@ -250,7 +250,7 @@
         "Typecheck passes"
       ],
       "priority": 15,
-      "passes": false,
+      "passes": true,
       "notes": "Adding a new Xcode target requires editing project.pbxproj. The App Group capability for the widget target must also be enabled manually in Xcode after adding the target."
     },
     {
@@ -269,7 +269,7 @@
         "Typecheck passes"
       ],
       "priority": 16,
-      "passes": false,
+      "passes": true,
       "notes": "Depends on US-015. SharedDefaults.loadCards() provides the card list \u2014 no direct dependency on AppStore or CardStore inside the widget."
     },
     {
@@ -286,7 +286,7 @@
         "Typecheck passes"
       ],
       "priority": 17,
-      "passes": false,
+      "passes": true,
       "notes": "Depends on US-016. card.variant(for: .natural) is defined on TopicCard in Models.swift and is available once Models.swift is in the widget target membership."
     },
     {
@@ -302,7 +302,7 @@
         "Typecheck passes"
       ],
       "priority": 18,
-      "passes": false,
+      "passes": true,
       "notes": "Depends on US-017. URL format: smalltalk://practice/{cardID}. Use URLComponents to parse safely."
     }
   ]
