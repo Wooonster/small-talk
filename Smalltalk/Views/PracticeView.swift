@@ -37,6 +37,7 @@ struct PracticeView: View {
                                 }
                             }
                         }
+                        .simultaneousGesture(TapGesture().onEnded { isInputFocused = false })
                     }
 
                     inputBar
