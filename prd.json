@@ -233,7 +233,7 @@
         "Typecheck passes"
       ],
       "priority": 14,
-      "passes": false,
+      "passes": true,
       "notes": "The App Group capability must be added manually in Xcode Signing & Capabilities for both the main app target and the widget target. This story only adds the code \u2014 the Xcode capability setup is a documented manual step."
     },
     {

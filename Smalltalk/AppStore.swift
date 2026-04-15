@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import WidgetKit
 
 @MainActor
 final class AppStore: ObservableObject {
@@ -251,5 +252,13 @@ final class AppStore: ObservableObject {
         )
         guard let data = try? JSONEncoder().encode(envelope) else { return }
         UserDefaults.standard.set(data, forKey: defaultsKey)
+
+        // Share card catalogue with the widget extension via App Group
+        if let sharedDefaults = UserDefaults(suiteName: SharedDefaults.suiteName),
+           let cardsData = try? JSONEncoder().encode(cards) {
+            sharedDefaults.set(cardsData, forKey: SharedDefaults.cardsKey)
+        }
+
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
