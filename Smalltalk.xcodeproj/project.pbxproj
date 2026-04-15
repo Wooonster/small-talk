@@ -3,10 +3,11 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A0000000000000000000002E /* CardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F /* CardStore.swift */; };
 		A00000000000000000000021 /* SmalltalkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000011 /* SmalltalkApp.swift */; };
 		A00000000000000000000022 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000012 /* ContentView.swift */; };
 		A00000000000000000000023 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000013 /* Theme.swift */; };
@@ -24,6 +25,7 @@
 
 /* Begin PBXFileReference section */
 		A00000000000000000000007 /* Smalltalk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Smalltalk.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0000000000000000000001F /* CardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStore.swift; sourceTree = "<group>"; };
 		A00000000000000000000011 /* SmalltalkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmalltalkApp.swift; sourceTree = "<group>"; };
 		A00000000000000000000012 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A00000000000000000000013 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -78,6 +80,7 @@
 				A00000000000000000000016 /* AppStore.swift */,
 				A00000000000000000000017 /* PracticeProvider.swift */,
 				A00000000000000000000005 /* Views */,
+				A00000000000000000000020 /* Data */,
 				A0000000000000000000001D /* Assets.xcassets */,
 				A0000000000000000000001E /* Info.plist */,
 			);
@@ -94,6 +97,14 @@
 				A0000000000000000000001C /* TicketCardView.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000020 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				A0000000000000000000001F /* CardStore.swift */,
+			);
+			path = Data;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -167,6 +178,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A00000000000000000000026 /* AppStore.swift in Sources */,
+				A0000000000000000000002E /* CardStore.swift in Sources */,
 				A00000000000000000000022 /* ContentView.swift in Sources */,
 				A00000000000000000000024 /* Models.swift in Sources */,
 				A0000000000000000000002A /* PracticeView.swift in Sources */,
@@ -239,7 +251,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = Z5BVJ5JFB8;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Smalltalk/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
