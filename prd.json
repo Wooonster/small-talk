@@ -12,20 +12,20 @@
         "CardStoreProtocol is defined with: var all: [TopicCard] { get }, func card(id: String) -> TopicCard?, func cards(for scene: SceneType) -> [TopicCard], func dailyCard(for date: Date) -> TopicCard",
         "CardStore: CardStoreProtocol is a struct with static let shared = CardStore()",
         "All 12 seed cards currently in SampleData.swift are moved verbatim into CardStore.swift as a private constant",
-        "dailyCard(for:) uses Calendar.current.ordinality(of: .day, in: .year, for: date) % cards.count — same algorithm as AppStore.resolveDailyCard()",
+        "dailyCard(for:) uses Calendar.current.ordinality(of: .day, in: .year, for: date) % cards.count \u2014 same algorithm as AppStore.resolveDailyCard()",
         "Private makeCard() and toneSet() helpers are moved into CardStore.swift as private static func",
         "Typecheck passes"
       ],
       "priority": 1,
       "passes": true,
-      "notes": "All 12 seed cards and both private helpers live in SampleData.swift today. Move verbatim — no content changes."
+      "notes": "All 12 seed cards and both private helpers live in SampleData.swift today. Move verbatim \u2014 no content changes."
     },
     {
       "id": "US-002",
       "title": "Create TrendingStore scaffold",
       "description": "As a developer, I want a TrendingStore file in place (even if empty) so that the Trending tab PRD can reference a real home for its data.",
       "acceptanceCriteria": [
-        "TrendingTopic struct added to Models.swift with fields: id: String, headline: String, teaser: String, tags: [String], sourceLabel: String, publishedDate: Date, suggestedOpener: String? — conforming to Identifiable, Codable, Hashable",
+        "TrendingTopic struct added to Models.swift with fields: id: String, headline: String, teaser: String, tags: [String], sourceLabel: String, publishedDate: Date, suggestedOpener: String? \u2014 conforming to Identifiable, Codable, Hashable",
         "New file Smalltalk/Data/TrendingStore.swift exists",
         "TrendingStore struct has: static let shared, var all: [TrendingTopic] = [], func recent(limit: Int) -> [TrendingTopic], func topics(tagged: String) -> [TrendingTopic]",
         "recent(limit:) returns the first limit items sorted by publishedDate descending",
@@ -65,7 +65,7 @@
       ],
       "priority": 4,
       "passes": true,
-      "notes": "PracticeView already has @FocusState var isInputFocused — no new state needed. Use .simultaneousGesture to avoid blocking child buttons."
+      "notes": "PracticeView already has @FocusState var isInputFocused \u2014 no new state needed. Use .simultaneousGesture to avoid blocking child buttons."
     },
     {
       "id": "US-005",
@@ -77,7 +77,7 @@
         "Typecheck passes"
       ],
       "priority": 5,
-      "passes": false,
+      "passes": true,
       "notes": "Single modifier addition to the existing ScrollView in PracticeView.body. Requires iOS 16+."
     },
     {
@@ -93,8 +93,8 @@
         "Typecheck passes"
       ],
       "priority": 6,
-      "passes": false,
-      "notes": "Both changes are in the inputBar computed property of PracticeView. Color(.secondarySystemBackground) is #F2F2F7 light / #1C1C1E dark — no colorScheme check needed."
+      "passes": true,
+      "notes": "Both changes are in the inputBar computed property of PracticeView. Color(.secondarySystemBackground) is #F2F2F7 light / #1C1C1E dark \u2014 no colorScheme check needed."
     },
     {
       "id": "US-007",
@@ -127,7 +127,7 @@
       ],
       "priority": 8,
       "passes": false,
-      "notes": "Depends on US-007 for symbol property. SceneTileView is a private struct inside ScenesView.swift — not a separate file."
+      "notes": "Depends on US-007 for symbol property. SceneTileView is a private struct inside ScenesView.swift \u2014 not a separate file."
     },
     {
       "id": "US-009",
@@ -145,7 +145,7 @@
       ],
       "priority": 9,
       "passes": false,
-      "notes": "Depends on US-008. Uses existing TicketSnippetCard and TicketBackdrop — no new shared components needed."
+      "notes": "Depends on US-008. Uses existing TicketSnippetCard and TicketBackdrop \u2014 no new shared components needed."
     },
     {
       "id": "US-010",
@@ -179,7 +179,7 @@
       ],
       "priority": 11,
       "passes": false,
-      "notes": "TrendingView does not need to be built yet — a stub ContentUnavailableView placeholder is acceptable so this story can be verified independently."
+      "notes": "TrendingView does not need to be built yet \u2014 a stub ContentUnavailableView placeholder is acceptable so this story can be verified independently."
     },
     {
       "id": "US-012",
@@ -199,7 +199,7 @@
       ],
       "priority": 12,
       "passes": false,
-      "notes": "Depends on US-010 and US-011. TrendingCard can be a placeholder Text view in this story — US-013 builds the real card."
+      "notes": "Depends on US-010 and US-011. TrendingCard can be a placeholder Text view in this story \u2014 US-013 builds the real card."
     },
     {
       "id": "US-013",
@@ -218,7 +218,7 @@
       ],
       "priority": 13,
       "passes": false,
-      "notes": "Depends on US-012. The coral left border matches the existing feedbackSummaryCard in PracticeView — reuse the same pattern (4pt Rectangle + VStack inside HStack)."
+      "notes": "Depends on US-012. The coral left border matches the existing feedbackSummaryCard in PracticeView \u2014 reuse the same pattern (4pt Rectangle + VStack inside HStack)."
     },
     {
       "id": "US-014",
@@ -234,7 +234,7 @@
       ],
       "priority": 14,
       "passes": false,
-      "notes": "The App Group capability must be added manually in Xcode Signing & Capabilities for both the main app target and the widget target. This story only adds the code — the Xcode capability setup is a documented manual step."
+      "notes": "The App Group capability must be added manually in Xcode Signing & Capabilities for both the main app target and the widget target. This story only adds the code \u2014 the Xcode capability setup is a documented manual step."
     },
     {
       "id": "US-015",
@@ -270,7 +270,7 @@
       ],
       "priority": 16,
       "passes": false,
-      "notes": "Depends on US-015. SharedDefaults.loadCards() provides the card list — no direct dependency on AppStore or CardStore inside the widget."
+      "notes": "Depends on US-015. SharedDefaults.loadCards() provides the card list \u2014 no direct dependency on AppStore or CardStore inside the widget."
     },
     {
       "id": "US-017",
@@ -278,8 +278,8 @@
       "description": "As a user, I want the widget to look like a compact ticket card showing the topic title and opener so I can see today's conversation starter on my home screen.",
       "acceptanceCriteria": [
         "SmalltalkWidgetView is defined in the widget extension",
-        "Supported family is .systemMedium only — .systemSmall and .systemLarge are not declared",
-        "Layout top-to-bottom: (1) top row with 'TICKET TO TALK' badge (small Capsule, mintDeep fill, paper text) left and scene.routeCode muted text right; (2) card.title serif bold 2 lines max; (3) quoted opener '\"...\"' rounded semibold ~14pt ink.opacity(0.78) 2 lines max; (4) bottom row with scene title active TicketChip left and 'Practice →' small bold mintDeep right",
+        "Supported family is .systemMedium only \u2014 .systemSmall and .systemLarge are not declared",
+        "Layout top-to-bottom: (1) top row with 'TICKET TO TALK' badge (small Capsule, mintDeep fill, paper text) left and scene.routeCode muted text right; (2) card.title serif bold 2 lines max; (3) quoted opener '\"...\"' rounded semibold ~14pt ink.opacity(0.78) 2 lines max; (4) bottom row with scene title active TicketChip left and 'Practice \u2192' small bold mintDeep right",
         "Background uses TicketPalette.paper with a LinearGradient overlay matching the main card gradient",
         "The entire view is wrapped in a Link(destination: URL(string: 'smalltalk://practice/\\(entry.card.id)')!) so any tap deep-links",
         ".widgetURL is set to the same URL as a fallback",

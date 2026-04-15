@@ -37,6 +37,7 @@ struct PracticeView: View {
                                 }
                             }
                         }
+                        .scrollDismissesKeyboard(.interactively)
                         .simultaneousGesture(TapGesture().onEnded { isInputFocused = false })
                     }
 
@@ -229,7 +230,7 @@ struct PracticeView: View {
                 .padding(.vertical, 14)
                 .background(
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .fill(TicketPalette.paper)
+                        .fill(Color(.secondarySystemBackground))
                 )
                 .focused($isInputFocused)
 
@@ -254,7 +255,7 @@ struct PracticeView: View {
         .padding(.bottom, 18)
         .background(
             Rectangle()
-                .fill(TicketPalette.paper.opacity(0.92))
+                .fill(Color(.systemBackground).opacity(0.96))
                 .ignoresSafeArea(edges: .bottom)
         )
     }
