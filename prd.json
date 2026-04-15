@@ -198,7 +198,7 @@
         "Typecheck passes"
       ],
       "priority": 12,
-      "passes": false,
+      "passes": true,
       "notes": "Depends on US-010 and US-011. TrendingCard can be a placeholder Text view in this story \u2014 US-013 builds the real card."
     },
     {
@@ -217,7 +217,7 @@
         "Typecheck passes"
       ],
       "priority": 13,
-      "passes": false,
+      "passes": true,
       "notes": "Depends on US-012. The coral left border matches the existing feedbackSummaryCard in PracticeView \u2014 reuse the same pattern (4pt Rectangle + VStack inside HStack)."
     },
     {
