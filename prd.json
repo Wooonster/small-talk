@@ -178,7 +178,7 @@
         "Typecheck passes"
       ],
       "priority": 11,
-      "passes": false,
+      "passes": true,
       "notes": "TrendingView does not need to be built yet \u2014 a stub ContentUnavailableView placeholder is acceptable so this story can be verified independently."
     },
     {

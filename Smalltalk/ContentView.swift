@@ -23,6 +23,12 @@ struct ContentView: View {
                 }
                 .tag(AppTab.practice)
 
+            TrendingView(store: store)
+                .tabItem {
+                    Label("Trending", systemImage: "chart.line.uptrend.xyaxis")
+                }
+                .tag(AppTab.trending)
+
             SavedView(store: store)
                 .tabItem {
                     Label("Saved", systemImage: "bookmark")

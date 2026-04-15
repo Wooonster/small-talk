@@ -4,6 +4,7 @@ enum AppTab: String, CaseIterable, Hashable {
     case today
     case scenes
     case practice
+    case trending
     case saved
 }
 
