@@ -162,7 +162,7 @@
         "Typecheck passes"
       ],
       "priority": 10,
-      "passes": false,
+      "passes": true,
       "notes": "Depends on US-002 for TrendingStore scaffold. Example topics: 4-day work week, AI in daily life, third places decline, slow travel, quiet quitting, etc."
     },
     {
