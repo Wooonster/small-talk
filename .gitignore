@@ -1,0 +1,11 @@
+.DS_Store
+build/
+DerivedData/
+
+*.xcuserstate
+**/xcuserdata/
+
+.claude/*.local.md
+
+changelog/node_modules/
+changelog/dist/

@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import SwiftUI
 import WidgetKit
@@ -15,13 +16,19 @@ final class AppStore: ObservableObject {
     @Published var isPracticeLoading = false
     @Published var dailyCardDate: String = ""
 
-    private let defaultsKey = "Smalltalk.PersistedEnvelope.v1"
+    private static let legacyDefaultsKey = "Smalltalk.PersistedEnvelope.v1"
+    private static let legacyMigrationKey = "Smalltalk.PersistedEnvelope.v1.legacyMigrated"
+
+    private var currentUserID: String?
+    private var cancellables = Set<AnyCancellable>()
+    private var isAuthBound = false
     private let provider: PracticeProvider
 
     init(provider: PracticeProvider = MockPracticeProvider()) {
         self.provider = provider
         self.activeCardID = CardStore.shared.all.first?.id ?? ""
-        hydrate()
+        Self.migrateLegacyIfNeeded()
+        load()
 
         if activeCardID.isEmpty {
             activeCardID = cards.first?.id ?? ""
@@ -31,6 +38,39 @@ final class AppStore: ObservableObject {
             savedState.recentCardIDs = [first]
             persist()
         }
+    }
+
+    static func persistenceKey(for userID: String?) -> String {
+        "\(legacyDefaultsKey).\(userID ?? "guest")"
+    }
+
+    static func migrateLegacyIfNeeded(defaults: UserDefaults = .standard) {
+        guard defaults.bool(forKey: legacyMigrationKey) == false else { return }
+
+        let legacyKey = legacyDefaultsKey
+        let guestKey = persistenceKey(for: nil)
+
+        if let legacyData = defaults.data(forKey: legacyKey) {
+            if defaults.data(forKey: guestKey) == nil {
+                defaults.set(legacyData, forKey: guestKey)
+            }
+            defaults.removeObject(forKey: legacyKey)
+        }
+
+        defaults.set(true, forKey: legacyMigrationKey)
+    }
+
+    func bind(to authStore: AuthStore) {
+        guard !isAuthBound else { return }
+        isAuthBound = true
+
+        authStore.userIDChanged
+            .sink { [weak self] userID in
+                Task { @MainActor in
+                    self?.rebind(to: userID)
+                }
+            }
+            .store(in: &cancellables)
     }
 
     private func resolveDailyCard() -> String {
@@ -107,6 +147,18 @@ final class AppStore: ObservableObject {
             savedState.savedCardIDs.insert(card.id, at: 0)
         }
         persist()
+    }
+
+    func rebind(to userID: String?) {
+        guard currentUserID != userID else { return }
+
+        persist()
+        currentUserID = userID
+        load()
+
+        selectedTab = .today
+        activeCardID = resolveDailyCard()
+        resetPracticeContext()
     }
 
     func selectTone(_ tone: ToneStyle) {
@@ -214,17 +266,21 @@ final class AppStore: ObservableObject {
         persist()
     }
 
-    private func hydrate() {
+    private func load() {
+        let key = Self.persistenceKey(for: currentUserID)
         guard
-            let data = UserDefaults.standard.data(forKey: defaultsKey),
+            let data = UserDefaults.standard.data(forKey: key),
             let decoded = try? JSONDecoder().decode(PersistedEnvelope.self, from: data)
         else {
+            savedState = SavedState()
+            practiceSessions = []
             let resolved = resolveDailyCard()
             activeCardID = resolved
             dailyCardDate = {
                 let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
                 return f.string(from: Date())
             }()
+            resetPracticeContext()
             persist()
             return
         }
@@ -251,7 +307,7 @@ final class AppStore: ObservableObject {
             dailyCardDate: today
         )
         guard let data = try? JSONEncoder().encode(envelope) else { return }
-        UserDefaults.standard.set(data, forKey: defaultsKey)
+        UserDefaults.standard.set(data, forKey: Self.persistenceKey(for: currentUserID))
 
         // Share card catalogue with the widget extension via App Group
         if let sharedDefaults = UserDefaults(suiteName: SharedDefaults.suiteName),

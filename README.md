@@ -10,8 +10,18 @@ Smalltalk is a SwiftUI iOS app prototype built around a ticket-style card intera
 ## Project notes
 
 - The repository was bootstrapped manually from an empty folder because `xcodegen` and `tuist` were not available in the environment.
-- The current machine only has Apple Command Line Tools active, so `xcodebuild` cannot run until full Xcode is selected.
+- The project builds with full Xcode via `xcodebuild` or Xcode.app.
 - The app persists bookmarks and recent activity locally with `UserDefaults`.
+
+## Auth storage
+
+- Local auth uses a SQLite database at `Application Support/smalltalk_auth.sqlite`.
+- The current schema is `user_version = 1`.
+- The `users` table stores local username, phone, and Apple account identifiers with PBKDF2 password hashes and salts where applicable.
+- The `phone_challenges` table stores temporary phone verification challenges with hashed codes, expiry timestamps, and attempt counts.
+- In DEBUG builds, set `SMALLTALK_USE_MOCK_AUTH=1` in the scheme environment to force `MockAuthProvider`.
+- Development SMS codes are printed and the latest code is written to `Application Support/smalltalk_sms_log.txt`.
+- Apple ID tokens are decoded to read the JWT `sub` claim without signature verification in v1.
 
 ## Open in Xcode
 

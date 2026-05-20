@@ -1,0 +1,521 @@
+{
+  "project": "Smalltalk",
+  "branchName": "main",
+  "description": "Local-first login system: auth models, AuthProvider protocol, mock + keychain + AuthStore, SwiftUI auth screens, non-blocking routing from Saved tab, user-scoped persistence, and a real LocalSQLiteAuthProvider replacing the mock in RELEASE.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Add core auth models to Models.swift",
+      "description": "As a developer, I want strongly-typed auth value types so every later PRD reads and writes the same data shape.",
+      "acceptanceCriteria": [
+        "Models.swift adds UserAccount struct with fields: id: String, username: String?, phone: String?, appleUserID: String?, displayName: String?, createdAt: Date; conforms to Identifiable, Codable, Hashable",
+        "Models.swift adds AuthSession struct with fields: userID: String, accessToken: String, refreshToken: String?, expiresAt: Date; conforms to Codable, Hashable",
+        "Models.swift adds AuthState enum with cases .unknown, .guest, .signedIn(UserAccount); conforms to Equatable",
+        "Models.swift adds AuthError: LocalizedError with cases .cancelled, .invalidCredentials, .usernameTaken, .phoneInUse, .codeExpired, .codeIncorrect, .storage(String), .unknown(String); each has a human-readable errorDescription",
+        "Models.swift adds PhoneChallenge struct with fields: id: String, phone: String, expiresAt: Date; conforms to Codable, Hashable",
+        "No UIKit or SwiftUI imports added by these types",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "PRD-05 US-05-01. Foundation types only — no storage, no UI, no wiring."
+    },
+    {
+      "id": "US-002",
+      "title": "Define AuthProvider protocol",
+      "description": "As a developer, I want one provider protocol covering every auth method in v1 so mock and SQLite implementations are interchangeable.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Auth/AuthProvider.swift exists",
+        "protocol AuthProvider declares: currentSession() async -> AuthSession?",
+        "Declares signUp(username:password:displayName:) async throws -> (UserAccount, AuthSession)",
+        "Declares signIn(username:password:) async throws -> (UserAccount, AuthSession)",
+        "Declares signInWithApple(idToken:nonce:displayName:) async throws -> (UserAccount, AuthSession)",
+        "Declares startPhoneChallenge(phone:) async throws -> PhoneChallenge",
+        "Declares verifyPhoneCode(challengeID:code:displayName:) async throws -> (UserAccount, AuthSession)",
+        "Declares refresh(_ session: AuthSession) async throws -> AuthSession",
+        "Declares signOut(_ session: AuthSession) async throws",
+        "No implementation is added in this story",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "PRD-05 US-05-02. Depends on US-001. Mirrors PracticeProvider pattern."
+    },
+    {
+      "id": "US-003",
+      "title": "Build Keychain wrapper",
+      "description": "As a developer, I want a tiny Keychain helper so sessions (and future secrets) are stored in the platform secure store.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Auth/Keychain.swift exists",
+        "enum Keychain with static func saveData(_ data: Data, service: String, account: String) throws",
+        "static func readData(service: String, account: String) throws -> Data?",
+        "static func deleteData(service: String, account: String) throws",
+        "Uses kSecClassGenericPassword and overwrites duplicates via SecItemUpdate fallback",
+        "Throws typed errors via new enum KeychainError: Error that wraps the OSStatus",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "PRD-06 US-06-01. Pure wrapper — no session logic yet."
+    },
+    {
+      "id": "US-004",
+      "title": "Build SessionStore for persisted AuthSession",
+      "description": "As a developer, I want AuthSession written to Keychain as JSON so users stay signed in across launches.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Auth/SessionStore.swift exists",
+        "struct SessionStore with static let service = \"com.smalltalk.auth\" and static let account = \"session\"",
+        "static func load() -> AuthSession? returns nil on any decode or keychain error",
+        "static func save(_ session: AuthSession) throws writes JSON via Keychain wrapper",
+        "static func clear() throws deletes the keychain entry",
+        "Uses JSONEncoder/JSONDecoder with ISO8601 dates",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": "PRD-06 US-06-02. Depends on US-001, US-003."
+    },
+    {
+      "id": "US-005",
+      "title": "Build MockAuthProvider",
+      "description": "As a developer, I want an in-memory provider seeded with a demo user so UI and flow work end-to-end without SQLite.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Auth/MockAuthProvider.swift exists",
+        "final class MockAuthProvider: AuthProvider uses actor or serial-queue internal storage (choose actor)",
+        "Seeded user: username \"demo\", password \"password\", displayName \"Demo User\"",
+        "startPhoneChallenge returns a challenge with id \"mock-challenge\" and expiresAt = now + 5 min",
+        "verifyPhoneCode accepts code \"000000\" for any phone; creates a new user on first verify",
+        "signInWithApple accepts any non-empty idToken; looks up by appleUserID or creates a new user",
+        "All methods add a 300 ms artificial delay via Task.sleep",
+        "refresh returns a new session with expiresAt = now + 1 h",
+        "signOut is a no-op beyond clearing in-memory session refs",
+        "Duplicate username on signUp throws AuthError.usernameTaken",
+        "Wrong password on signIn throws AuthError.invalidCredentials",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": true,
+      "notes": "PRD-06 US-06-03. Depends on US-002."
+    },
+    {
+      "id": "US-006",
+      "title": "Build AuthStore ObservableObject",
+      "description": "As a developer, I want a single ObservableObject the UI binds to so auth state transitions are centralised.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/AuthStore.swift exists",
+        "@MainActor final class AuthStore: ObservableObject",
+        "@Published private(set) var state: AuthState = .unknown",
+        "@Published private(set) var isBusy: Bool = false",
+        "@Published var lastError: AuthError?",
+        "let userIDChanged = PassthroughSubject<String?, Never>() that emits the new UserAccount.id or nil",
+        "init(provider: AuthProvider) stores the injected provider",
+        "Implements methods: bootstrap() async, signIn(username:password:), signUp(username:password:displayName:), signInWithApple(idToken:nonce:displayName:), startPhoneChallenge(phone:) -> PhoneChallenge, verifyPhoneCode(challengeID:code:displayName:), continueAsGuest(), signOut()",
+        "bootstrap() reads SessionStore.load(); if present, sets .signedIn(account) by synthesising a UserAccount with the session's userID when the mock is active",
+        "Every successful auth call persists via SessionStore.save and publishes on userIDChanged",
+        "signOut calls provider.signOut, clears Keychain, sets .guest, publishes nil on userIDChanged",
+        "Errors are caught and assigned to lastError instead of propagating",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": true,
+      "notes": "PRD-06 US-06-04. Depends on US-002, US-004, US-005."
+    },
+    {
+      "id": "US-007",
+      "title": "Build shared auth components (error banner + loading overlay)",
+      "description": "As a user, I want consistent inline feedback across every auth screen.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Views/Auth/AuthComponents.swift exists",
+        "AuthErrorBanner(error: AuthError) renders a mint-bordered paper card with icon + message",
+        "AuthLoadingOverlay() renders a semi-transparent paper overlay with a ProgressView",
+        "Components styled with TicketPalette (paper surfaces, mintDeep accents, cornerRadius 28 where applicable)",
+        "Typecheck passes"
+      ],
+      "priority": 7,
+      "passes": true,
+      "notes": "PRD-07 US-07-06. Built first so later auth views can reuse. Depends on US-001."
+    },
+    {
+      "id": "US-008",
+      "title": "Build UsernameSignInView",
+      "description": "As a returning user with a username, I want to sign in.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Views/Auth/UsernameSignInView.swift exists",
+        "Fields: username (.textContentType(.username), autocapitalize off) and password (SecureField)",
+        "\"Sign in\" button disabled until both fields non-empty; shows a ProgressView when authStore.isBusy",
+        "Button calls await authStore.signIn(username:password:); on .signedIn dismisses the enclosing sheet via onFinished",
+        "Inline AuthErrorBanner shows authStore.lastError?.errorDescription when non-nil",
+        "Footer: \"No account? Create one.\" pushes UsernameSignUpView",
+        "View accepts @ObservedObject var authStore: AuthStore and an onFinished: () -> Void closure",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 8,
+      "passes": true,
+      "notes": "PRD-07 US-07-02. iOS simulator counts as \"browser\" for visual verification."
+    },
+    {
+      "id": "US-009",
+      "title": "Build UsernameSignUpView",
+      "description": "As a new user, I want to create an account with a username and password.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Views/Auth/UsernameSignUpView.swift exists",
+        "Fields: username (min 3 chars, [a-zA-Z0-9_]), password (min 8 chars), confirm password, optional display name",
+        "Client-side validation shows inline messages (non-blocking until submit)",
+        "\"Create account\" button calls authStore.signUp(username:password:displayName:)",
+        "On success dismisses via onFinished",
+        "Uses AuthErrorBanner for server-side errors",
+        "View accepts @ObservedObject var authStore: AuthStore and onFinished: () -> Void",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 9,
+      "passes": true,
+      "notes": "PRD-07 US-07-03. Depends on US-007, US-008 pattern."
+    },
+    {
+      "id": "US-010",
+      "title": "Build PhoneSignInView",
+      "description": "As a user, I want to sign in with my phone number by entering a code.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Views/Auth/PhoneSignInView.swift exists",
+        "Two-step layout inside one view — step 1: phone number (.keyboardType(.phonePad), .textContentType(.telephoneNumber)) with \"Send code\" calling authStore.startPhoneChallenge(phone:) and storing the returned PhoneChallenge",
+        "Step 2: 6-digit code field (monospaced, .textContentType(.oneTimeCode)) with \"Verify\" calling authStore.verifyPhoneCode(challengeID:code:displayName:nil)",
+        "\"Resend code\" button visible in step 2 re-runs step 1",
+        "\"Change number\" link returns to step 1",
+        "Inline AuthErrorBanner on failures",
+        "View accepts authStore and onFinished",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 10,
+      "passes": true,
+      "notes": "PRD-07 US-07-04. Depends on US-007."
+    },
+    {
+      "id": "US-011",
+      "title": "Build SignInWithAppleButton wrapper",
+      "description": "As a developer, I want one View that wraps AuthenticationServices so every entry point looks the same.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Views/Auth/SignInWithAppleButton.swift exists",
+        "struct SignInWithAppleButton: View uses Apple's native button style (SignInWithAppleButtonBridge via UIViewRepresentable if needed)",
+        "Generates a cryptographic nonce (SHA-256 of a random 32-byte value) on each tap",
+        "On success calls authStore.signInWithApple(idToken:nonce:displayName:) with the raw nonce (unhashed) and the identityToken from ASAuthorizationAppleIDCredential",
+        "On failure other than .canceled, sets authStore.lastError = .unknown(description)",
+        "Typecheck passes"
+      ],
+      "priority": 11,
+      "passes": true,
+      "notes": "PRD-07 US-07-05. Entitlement is enabled in US-017."
+    },
+    {
+      "id": "US-012",
+      "title": "Build AuthRootView with all entry points",
+      "description": "As a user, I want a single welcoming screen that shows me every way to continue.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Views/Auth/AuthRootView.swift exists",
+        "Layout top-to-bottom: app logo/eyebrow, headline \"Ticket to Talk\", short tagline, primary SignInWithAppleButton, secondary \"Continue with Username\" button, secondary \"Continue with Phone\" button, tertiary \"Continue as Guest\" button",
+        "Guest button calls authStore.continueAsGuest() then onFinished",
+        "Username and Phone buttons navigate (push in an internal NavigationStack) to UsernameSignInView and PhoneSignInView",
+        "Background uses TicketPalette.paper; primary buttons use TicketPalette.mintDeep fill",
+        "Accepts @ObservedObject var authStore: AuthStore and onFinished: () -> Void",
+        "Every terminal state (sign-in success, sign-up success, continueAsGuest) calls onFinished",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 12,
+      "passes": true,
+      "notes": "PRD-07 US-07-01. Depends on US-008..US-011."
+    },
+    {
+      "id": "US-013",
+      "title": "Inject AuthStore at app entry",
+      "description": "As a developer, I want AuthStore created once and threaded through views the same way AppStore is.",
+      "acceptanceCriteria": [
+        "SmalltalkApp owns @StateObject private var authStore = AuthStore(provider: AuthProviderFactory.make())",
+        "AuthProviderFactory.make() may return MockAuthProvider() in this story (replaced with SQLite in US-028)",
+        "On first render, .task { await authStore.bootstrap() } runs on the root view",
+        "ContentView(store: appStore, authStore: authStore) is the root view",
+        "Typecheck passes"
+      ],
+      "priority": 13,
+      "passes": true,
+      "notes": "PRD-08 US-08-01. Stub AuthProviderFactory allowed here; final version in US-028."
+    },
+    {
+      "id": "US-014",
+      "title": "Non-blocking auth state routing",
+      "description": "As a user, I want the app to open immediately; auth state resolution must not block the first frame.",
+      "acceptanceCriteria": [
+        "ContentView takes authStore: AuthStore and threads it to child views that need it",
+        ".unknown state renders the existing 5-tab UI treated as guest (no splash)",
+        ".guest and .signedIn states render the same existing 5-tab UI",
+        "No full-screen cover is presented purely because of auth state",
+        "Widget deep-link into Practice works for every auth state",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 14,
+      "passes": true,
+      "notes": "PRD-08 US-08-02. Depends on US-013."
+    },
+    {
+      "id": "US-015",
+      "title": "Add AccountRow to Saved tab",
+      "description": "As a user, I want to see my account state and get to sign-in/sign-out from Saved.",
+      "acceptanceCriteria": [
+        "SavedView accepts authStore: AuthStore",
+        "New top AccountRow section renders for each state: Guest shows label \"Guest mode\" + button \"Sign in or create account\" that sets @State showingAuthSheet = true",
+        "Signed-in (username) shows \"Signed in as @\\(username)\"",
+        "Signed-in (phone) shows masked phone like \"+86 •••• 1234\"",
+        "Signed-in (Apple, no username/phone) shows displayName or \"Apple user\"",
+        "\"Sign out\" button on the right calls authStore.signOut()",
+        "Row uses TicketPalette.paper surface with a mintDeep border",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 15,
+      "passes": true,
+      "notes": "PRD-08 US-08-03. Depends on US-013."
+    },
+    {
+      "id": "US-016",
+      "title": "Present AuthRootView as full-screen sheet from Saved",
+      "description": "As a user, tapping the sign-in CTA opens the auth screens without losing my place in the app.",
+      "acceptanceCriteria": [
+        "SavedView attaches .fullScreenCover(isPresented: $showingAuthSheet) { NavigationStack { AuthRootView(authStore: authStore, onFinished: { showingAuthSheet = false }) } }",
+        "AuthRootView's onFinished closure is wired so every terminal state dismisses the sheet",
+        "Cancelling the sheet (swipe down) also dismisses; guest state is unchanged",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 16,
+      "passes": true,
+      "notes": "PRD-08 US-08-04. Depends on US-012, US-015."
+    },
+    {
+      "id": "US-017",
+      "title": "Enable Sign in with Apple capability",
+      "description": "As a developer, I want the project entitlement set so the Apple button works on device.",
+      "acceptanceCriteria": [
+        "Smalltalk/Smalltalk.entitlements contains key com.apple.developer.applesignin with value [\"Default\"]",
+        "The Xcode target Capabilities section shows \"Sign in with Apple\" enabled (manual step — documented in notes)",
+        "Debug build runs on simulator without crashing when the Apple button is rendered",
+        "Typecheck passes"
+      ],
+      "priority": 17,
+      "passes": true,
+      "notes": "PRD-08 US-08-05. The Xcode capability toggle is a manual step after the entitlements file change."
+    },
+    {
+      "id": "US-018",
+      "title": "Per-user persistence keys in AppStore",
+      "description": "As a developer, I want the persistence key to include the user id so users don't share storage.",
+      "acceptanceCriteria": [
+        "AppStore adds a static or instance helper persistenceKey(for userID: String?) -> String returning \"Smalltalk.PersistedEnvelope.v1.\\(userID ?? \"guest\")\"",
+        "AppStore stores an internal currentUserID: String? (default nil = guest)",
+        "persist() writes to persistenceKey(for: currentUserID)",
+        "load() reads from persistenceKey(for: currentUserID)",
+        "No regression in existing guest behaviour",
+        "Typecheck passes"
+      ],
+      "priority": 18,
+      "passes": true,
+      "notes": "PRD-09 US-09-01."
+    },
+    {
+      "id": "US-019",
+      "title": "AppStore.rebind(to:) reloads state on user switch",
+      "description": "As a user switching accounts, I want my own data to appear and the other account's data to disappear instantly.",
+      "acceptanceCriteria": [
+        "AppStore.rebind(to userID: String?) persists current in-memory state under the old key before switching",
+        "Sets currentUserID = userID",
+        "Calls load() to populate state from the new key (or resets to defaults if nothing exists)",
+        "Resets transient UI state: selectedTab = .today, activeCardID recomputed from new daily card, practice-session scratchpad cleared",
+        "Short-circuits when oldUserID == newUserID (does not reset selectedTab in that case)",
+        "Typecheck passes"
+      ],
+      "priority": 19,
+      "passes": true,
+      "notes": "PRD-09 US-09-02. Depends on US-018."
+    },
+    {
+      "id": "US-020",
+      "title": "AppStore subscribes to AuthStore.userIDChanged",
+      "description": "As a developer, I want AppStore to react to auth changes without AuthStore knowing about AppStore.",
+      "acceptanceCriteria": [
+        "AppStore exposes bind(to: AuthStore) method (or an init variant accepting AnyPublisher<String?, Never>)",
+        "Subscription is stored in a Set<AnyCancellable> owned by AppStore",
+        "SmalltalkApp calls appStore.bind(to: authStore) once after both are constructed",
+        "When userIDChanged emits, AppStore.rebind(to:) is invoked on the main actor",
+        "Typecheck passes"
+      ],
+      "priority": 20,
+      "passes": true,
+      "notes": "PRD-09 US-09-03. Depends on US-019 and US-013."
+    },
+    {
+      "id": "US-021",
+      "title": "One-time legacy persistence migration",
+      "description": "As an existing user updating from a pre-auth build, I want my bookmarks and history preserved under guest.",
+      "acceptanceCriteria": [
+        "Pure helper: static func migrateLegacyIfNeeded(defaults: UserDefaults = .standard)",
+        "If \"Smalltalk.PersistedEnvelope.v1.legacyMigrated\" is true, return immediately",
+        "Else, if legacy key \"Smalltalk.PersistedEnvelope.v1\" exists, copy its value to \"Smalltalk.PersistedEnvelope.v1.guest\" only when the guest key is empty",
+        "Delete the legacy key after copying",
+        "Set legacyMigrated = true",
+        "Called once at AppStore.init() before load()",
+        "Idempotent — a second call is a no-op",
+        "Helper does not touch Keychain, SQLite, or widget shared defaults",
+        "Typecheck passes"
+      ],
+      "priority": 21,
+      "passes": true,
+      "notes": "PRD-09 US-09-04. Depends on US-018."
+    },
+    {
+      "id": "US-022",
+      "title": "Verify widget shared defaults untouched across auth switches",
+      "description": "As a developer, I want the home-screen widget to keep working identically across auth states.",
+      "acceptanceCriteria": [
+        "Smalltalk/Shared/SharedDefaults.swift is unchanged by this story",
+        "Widget reads the card catalogue only, not SavedState",
+        "Manual verification: install as guest, bookmark a card, add widget to home screen, sign in as a new user, confirm widget still renders cards and the tap deep-links into Practice",
+        "Typecheck passes"
+      ],
+      "priority": 22,
+      "passes": true,
+      "notes": "PRD-09 US-09-05. Guardrail / verification story."
+    },
+    {
+      "id": "US-023",
+      "title": "Thin SQLite wrapper",
+      "description": "As a developer, I want a minimal Swift layer over libsqlite3 so every DB call doesn't repeat boilerplate.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Auth/DB/SQLite.swift exists",
+        "final class SQLite init(url: URL) throws opens with SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX",
+        "func exec(_ sql: String) throws",
+        "func prepare(_ sql: String) throws -> Statement",
+        "func transaction<T>(_ block: () throws -> T) rethrows -> T wrapping BEGIN/COMMIT/ROLLBACK",
+        "var userVersion: Int32 { get set } backed by PRAGMA user_version",
+        "final class Statement with bind(_ value: Bindable, at: Int32) throws, step() throws -> Bool, typed readers string(_:), int(_:), double(_:), data(_:), and finalize()",
+        "enum SQLiteError: Error carries code + message",
+        "No Swift Package Manager dependencies added",
+        "Typecheck passes"
+      ],
+      "priority": 23,
+      "passes": true,
+      "notes": "PRD-10 US-10-01. Uses built-in libsqlite3 via import SQLite3 bridging or module map."
+    },
+    {
+      "id": "US-024",
+      "title": "Auth schema migrations",
+      "description": "As a developer, I want tables created automatically with a versioned schema.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Auth/DB/AuthSchema.swift exists",
+        "enum AuthSchema with static func migrate(_ db: SQLite) throws",
+        "Starts at user_version == 0; migration to 1 creates users table with columns id TEXT PK, username TEXT UNIQUE, phone TEXT UNIQUE, apple_sub TEXT UNIQUE, display_name TEXT, pw_hash BLOB, pw_salt BLOB, created_at REAL NOT NULL",
+        "Migration to 1 also creates phone_challenges table with id TEXT PK, phone TEXT NOT NULL, code_hash BLOB NOT NULL, expires_at REAL NOT NULL, attempts INTEGER NOT NULL DEFAULT 0",
+        "Creates idx_phone_challenges_phone index on phone_challenges(phone)",
+        "Sets user_version = 1 at the end",
+        "Idempotent — running twice does nothing",
+        "Typecheck passes"
+      ],
+      "priority": 24,
+      "passes": true,
+      "notes": "PRD-10 US-10-02. Depends on US-023."
+    },
+    {
+      "id": "US-025",
+      "title": "Crypto helpers (random, PBKDF2, constant-time, sha256)",
+      "description": "As a developer, I want password hashing and random generation in one place.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Auth/Crypto.swift exists",
+        "enum Crypto with static func randomBytes(_ count: Int) -> Data using SecRandomCopyBytes",
+        "static func pbkdf2(password: String, salt: Data, iterations: Int = 100_000, keyLength: Int = 32) throws -> Data using CommonCrypto CCKeyDerivationPBKDF with SHA-256",
+        "static func constantTimeEquals(_ a: Data, _ b: Data) -> Bool",
+        "static func sha256(_ data: Data) -> Data via CryptoKit",
+        "No plaintext password values logged from within these helpers",
+        "Typecheck passes"
+      ],
+      "priority": 25,
+      "passes": true,
+      "notes": "PRD-10 US-10-03."
+    },
+    {
+      "id": "US-026",
+      "title": "Dev SMS code sender",
+      "description": "As a developer, I want phone+SMS flows testable end-to-end without a real SMS provider.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Auth/DevSMSCodeSender.swift exists",
+        "protocol SMSCodeSender { func send(code: String, to phone: String) async throws }",
+        "struct DevSMSCodeSender: SMSCodeSender prints \"[DevSMS] \\(phone): \\(code)\" via print and os_log",
+        "Writes the latest code to Application Support/smalltalk_sms_log.txt (overwrite, single line)",
+        "Typecheck passes"
+      ],
+      "priority": 26,
+      "passes": true,
+      "notes": "PRD-10 US-10-04. Depends on US-001."
+    },
+    {
+      "id": "US-027",
+      "title": "LocalSQLiteAuthProvider implementation",
+      "description": "As a developer, I want the real provider implementing every AuthProvider method against SQLite.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Auth/LocalSQLiteAuthProvider.swift exists",
+        "final class LocalSQLiteAuthProvider: AuthProvider with init(dbURL: URL, smsSender: SMSCodeSender = DevSMSCodeSender()) throws that opens SQLite and runs AuthSchema.migrate",
+        "signUp inserts user with Crypto.pbkdf2 hashed password, mints session token, returns (account, session); throws .usernameTaken on UNIQUE violation",
+        "signIn fetches user row, re-derives hash with stored salt, uses Crypto.constantTimeEquals; throws .invalidCredentials on mismatch or missing user",
+        "signInWithApple decodes the sub claim from the JWT payload (base64-decode, JSON parse, no signature verification in v1); looks up apple_sub or creates row",
+        "startPhoneChallenge generates 6-digit code, stores sha256(code) with expires_at = now + 5 min, purges expired rows for the phone first, calls smsSender.send, returns PhoneChallenge",
+        "verifyPhoneCode looks up challenge, checks not expired, checks attempts < 5, constant-time-compares sha256(code); on success deletes the challenge, upserts the user by phone, mints session; on mismatch increments attempts and throws .codeIncorrect",
+        "refresh mints a new token with expiresAt = now + 30 days; no row change",
+        "signOut is a no-op (Keychain clearing is done by AuthStore)",
+        "currentSession() returns nil (session comes from Keychain)",
+        "All DB access happens on a serial dispatch queue or inside an actor — no concurrent writers",
+        "Token minting uses Crypto.randomBytes(32).base64EncodedString()",
+        "Every INSERT/DELETE wrapped in SQLite.transaction",
+        "Password hashes, salts, code hashes are never logged",
+        "Typecheck passes"
+      ],
+      "priority": 27,
+      "passes": true,
+      "notes": "PRD-10 US-10-05. Depends on US-023, US-024, US-025, US-026."
+    },
+    {
+      "id": "US-028",
+      "title": "AuthProviderFactory picks mock vs SQLite",
+      "description": "As a developer, I want one place that picks the provider at app launch.",
+      "acceptanceCriteria": [
+        "New file Smalltalk/Auth/AuthProviderFactory.swift exists",
+        "enum AuthProviderFactory with static func make() -> AuthProvider",
+        "RELEASE builds always return LocalSQLiteAuthProvider(dbURL: defaultURL)",
+        "DEBUG builds return MockAuthProvider() iff ProcessInfo.processInfo.environment[\"SMALLTALK_USE_MOCK_AUTH\"] == \"1\", else LocalSQLiteAuthProvider",
+        "defaultURL resolves to FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first! appending \"smalltalk_auth.sqlite\", creating the directory if missing",
+        "If LocalSQLiteAuthProvider throws during init, log the error and fall back to MockAuthProvider() so the app never crashes at launch",
+        "SmalltalkApp's @StateObject authStore now uses this factory (replacing the US-013 stub instantiation)",
+        "Typecheck passes"
+      ],
+      "priority": 28,
+      "passes": true,
+      "notes": "PRD-10 US-10-06. Depends on US-005, US-027. Replaces US-013's stub factory."
+    },
+    {
+      "id": "US-029",
+      "title": "README auth storage section",
+      "description": "As a developer, I want documentation of the storage layer so the next maintainer knows where data lives.",
+      "acceptanceCriteria": [
+        "README.md gains an \"Auth storage\" section",
+        "Documents DB path: Application Support/smalltalk_auth.sqlite",
+        "Documents schema (users / phone_challenges) and current user_version",
+        "Documents how to force mock auth in DEBUG via SMALLTALK_USE_MOCK_AUTH=1",
+        "Documents the dev SMS log location (smalltalk_sms_log.txt)",
+        "Documents the limitation: Apple ID token is decoded without signature verification in v1",
+        "Typecheck passes"
+      ],
+      "priority": 29,
+      "passes": true,
+      "notes": "PRD-10 US-10-07. Pure docs."
+    }
+  ]
+}

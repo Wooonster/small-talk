@@ -10,7 +10,7 @@ This is a native SwiftUI iOS app. Full Xcode (not just Command Line Tools) is re
 2. Select an iPhone simulator target.
 3. Press Run (⌘R).
 
-There is no `xcodebuild` CI script, no Swift Package Manager dependencies, and no test suite yet.
+There is no dedicated CI script, no Swift Package Manager dependencies, and no test suite yet. Use `xcodebuild` directly for local validation.
 
 ## Architecture
 
@@ -18,10 +18,11 @@ The app uses a single `@StateObject` store (`AppStore`) passed down as a plain p
 
 **Core layer**
 
-- `Models.swift` — all value types: `TopicCard`, `ToneVariant`, `DialogueTurn`, `PracticeSession`, `PracticeMessage`, `SavedState`, `PersistedEnvelope`, and the enums (`SceneType`, `ToneStyle`, `DifficultyLevel`, `DialogueSpeaker`, `PracticeRole`).
-- `AppStore.swift` — `@MainActor ObservableObject` owning all mutable state. Persists `SavedState` and `PracticeSession` history to `UserDefaults` under key `Smalltalk.PersistedEnvelope.v1` via `PersistedEnvelope` (JSON-encoded).
-- `SampleData.swift` — `SeedContent.cards` is the static card catalog loaded at startup.
+- `Models.swift` — all value types: cards, practice sessions, saved state, auth models, and shared enums.
+- `AppStore.swift` — `@MainActor ObservableObject` owning app state. Persists `SavedState` and `PracticeSession` history to user-scoped `UserDefaults` keys via `PersistedEnvelope` (JSON-encoded).
+- `Data/CardStore.swift` — the static card catalog loaded at startup.
 - `Theme.swift` — `TicketPalette` color constants and any shared styling.
+- `AuthStore.swift` and `Auth/` — local-first auth state, Keychain session storage, mock auth, and SQLite-backed auth.
 
 **Practice layer**
 
@@ -36,5 +37,7 @@ The app uses a single `@StateObject` store (`AppStore`) passed down as a plain p
 | `PracticeView.swift` | Practice — chat-style conversation against `PracticeProvider` |
 | `SavedView.swift` | Saved — bookmarks, recent cards, recent sessions |
 | `TicketCardView.swift` | Shared ticket-style card component used across tabs |
+
+Auth entry views live under `Views/Auth/`. The app remains guest-first; sign-in is launched from the Saved tab instead of blocking first launch.
 
 Tab selection and active card are both controlled through `AppStore` (`selectedTab`, `activeCardID`). Navigating to a card from any tab calls `store.focus(on:tab:)`, which updates both and resets practice context.

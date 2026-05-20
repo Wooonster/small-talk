@@ -209,3 +209,63 @@ struct TrendingTopic: Identifiable, Codable, Hashable {
     let publishedDate: Date
     let suggestedOpener: String?
 }
+
+struct UserAccount: Identifiable, Codable, Hashable {
+    let id: String
+    let username: String?
+    let phone: String?
+    let appleUserID: String?
+    let displayName: String?
+    let createdAt: Date
+}
+
+struct AuthSession: Codable, Hashable {
+    let userID: String
+    let accessToken: String
+    let refreshToken: String?
+    let expiresAt: Date
+}
+
+enum AuthState: Equatable {
+    case unknown
+    case guest
+    case signedIn(UserAccount)
+}
+
+struct PhoneChallenge: Codable, Hashable {
+    let id: String
+    let phone: String
+    let expiresAt: Date
+}
+
+enum AuthError: LocalizedError, Equatable {
+    case cancelled
+    case invalidCredentials
+    case usernameTaken
+    case phoneInUse
+    case codeExpired
+    case codeIncorrect
+    case storage(String)
+    case unknown(String)
+
+    var errorDescription: String? {
+        switch self {
+        case .cancelled:
+            return "Sign-in was cancelled."
+        case .invalidCredentials:
+            return "That username or password didn't match."
+        case .usernameTaken:
+            return "That username is already taken."
+        case .phoneInUse:
+            return "That phone number is already linked to an account."
+        case .codeExpired:
+            return "That code has expired. Please request a new one."
+        case .codeIncorrect:
+            return "That code isn't right. Please try again."
+        case .storage:
+            return "Something went wrong saving your session. Please try again."
+        case .unknown:
+            return "Something went wrong. Please try again."
+        }
+    }
+}
