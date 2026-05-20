@@ -30,7 +30,7 @@ struct PracticeView: View {
                             .padding(.top, 12)
                             .padding(.bottom, 100)
                         }
-                        .onChange(of: store.currentPracticeMessages.count) { _ in
+                        .onChange(of: store.currentPracticeMessages.count) { _, _ in
                             if let last = store.currentPracticeMessages.last {
                                 withAnimation(.easeOut(duration: 0.22)) {
                                     proxy.scrollTo(last.id, anchor: .bottom)
