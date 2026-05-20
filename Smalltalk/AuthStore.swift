@@ -17,7 +17,7 @@ final class AuthStore: ObservableObject {
 
     func bootstrap() async {
         if let session = SessionStore.load() {
-            let account = UserAccount(
+            let account = SessionStore.loadAccount() ?? UserAccount(
                 id: session.userID,
                 username: nil,
                 phone: nil,
@@ -40,6 +40,7 @@ final class AuthStore: ObservableObject {
                 password: password
             )
             try SessionStore.save(session)
+            try SessionStore.saveAccount(account)
             self.state = .signedIn(account)
             self.userIDChanged.send(account.id)
         }
@@ -53,6 +54,7 @@ final class AuthStore: ObservableObject {
                 displayName: displayName
             )
             try SessionStore.save(session)
+            try SessionStore.saveAccount(account)
             self.state = .signedIn(account)
             self.userIDChanged.send(account.id)
         }
@@ -66,6 +68,7 @@ final class AuthStore: ObservableObject {
                 displayName: displayName
             )
             try SessionStore.save(session)
+            try SessionStore.saveAccount(account)
             self.state = .signedIn(account)
             self.userIDChanged.send(account.id)
         }
@@ -94,6 +97,7 @@ final class AuthStore: ObservableObject {
                 displayName: displayName
             )
             try SessionStore.save(session)
+            try SessionStore.saveAccount(account)
             self.state = .signedIn(account)
             self.userIDChanged.send(account.id)
         }
