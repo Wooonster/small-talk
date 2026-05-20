@@ -1,19 +1,18 @@
 import AuthenticationServices
-import CryptoKit
 import SwiftUI
 
 struct SignInWithAppleButton: View {
     @ObservedObject var authStore: AuthStore
     let onFinished: () -> Void
 
-    @State private var currentNonce: String = ""
+    @State private var currentNonce: String?
 
     var body: some View {
         AuthenticationServices.SignInWithAppleButton(.signIn) { request in
             let nonce = Self.randomNonceString()
             currentNonce = nonce
             request.requestedScopes = [.fullName]
-            request.nonce = Self.sha256(nonce)
+            request.nonce = Crypto.sha256Hex(nonce)
         } onCompletion: { result in
             handle(result)
         }
@@ -27,12 +26,17 @@ struct SignInWithAppleButton: View {
         case .success(let authorization):
             guard
                 let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
-                let tokenData = credential.identityToken,
-                let idToken = String(data: tokenData, encoding: .utf8)
+                let nonce = currentNonce,
+                !credential.user.isEmpty
             else {
-                authStore.lastError = .unknown("Missing Apple identity token.")
+                currentNonce = nil
+                authStore.lastError = .unknown("Missing Apple sign-in credentials.")
                 return
             }
+            currentNonce = nil
+
+            let idToken = credential.identityToken
+                .flatMap { String(data: $0, encoding: .utf8) }
 
             let fullName = credential.fullName
             let displayName: String? = {
@@ -43,9 +47,9 @@ struct SignInWithAppleButton: View {
                 return joined.isEmpty ? nil : joined
             }()
 
-            let nonce = currentNonce
             Task {
                 await authStore.signInWithApple(
+                    userIdentifier: credential.user,
                     idToken: idToken,
                     nonce: nonce,
                     displayName: displayName
@@ -56,6 +60,7 @@ struct SignInWithAppleButton: View {
             }
 
         case .failure(let error):
+            currentNonce = nil
             if let asError = error as? ASAuthorizationError, asError.code == .canceled {
                 return
             }
@@ -84,9 +89,4 @@ struct SignInWithAppleButton: View {
         return result
     }
 
-    private static func sha256(_ input: String) -> String {
-        let data = Data(input.utf8)
-        let hash = SHA256.hash(data: data)
-        return hash.map { String(format: "%02x", $0) }.joined()
-    }
 }

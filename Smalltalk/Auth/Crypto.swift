@@ -59,4 +59,10 @@ enum Crypto {
     static func sha256(_ data: Data) -> Data {
         Data(SHA256.hash(data: data))
     }
+
+    static func sha256Hex(_ string: String) -> String {
+        sha256(Data(string.utf8))
+            .map { String(format: "%02x", $0) }
+            .joined()
+    }
 }

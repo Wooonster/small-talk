@@ -60,9 +60,15 @@ final class AuthStore: ObservableObject {
         }
     }
 
-    func signInWithApple(idToken: String, nonce: String, displayName: String?) async {
+    func signInWithApple(
+        userIdentifier: String,
+        idToken: String?,
+        nonce: String,
+        displayName: String?
+    ) async {
         await perform {
             let (account, session) = try await self.provider.signInWithApple(
+                userIdentifier: userIdentifier,
                 idToken: idToken,
                 nonce: nonce,
                 displayName: displayName

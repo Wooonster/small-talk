@@ -15,7 +15,8 @@ protocol AuthProvider {
     ) async throws -> (UserAccount, AuthSession)
 
     func signInWithApple(
-        idToken: String,
+        userIdentifier: String,
+        idToken: String?,
         nonce: String,
         displayName: String?
     ) async throws -> (UserAccount, AuthSession)

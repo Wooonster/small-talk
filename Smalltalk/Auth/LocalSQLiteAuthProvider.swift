@@ -95,15 +95,21 @@ final class LocalSQLiteAuthProvider: AuthProvider {
     }
 
     func signInWithApple(
-        idToken: String,
+        userIdentifier: String,
+        idToken: String?,
         nonce: String,
         displayName: String?
     ) async throws -> (UserAccount, AuthSession) {
         try await withDB {
-            let subject = try Self.appleSubject(from: idToken)
+            let subject = try Self.appleSubject(
+                userIdentifier: userIdentifier,
+                idToken: idToken,
+                nonce: nonce
+            )
 
             if let existing = try self.findUser(where: "apple_sub = ?", value: subject) {
-                return (existing, Self.makeSession(userID: existing.id))
+                let account = try self.backfillDisplayNameIfNeeded(existing, displayName: displayName)
+                return (account, Self.makeSession(userID: account.id))
             }
 
             let account = UserAccount(
@@ -307,6 +313,34 @@ final class LocalSQLiteAuthProvider: AuthProvider {
         _ = try statement.step()
     }
 
+    private func backfillDisplayNameIfNeeded(
+        _ account: UserAccount,
+        displayName: String?
+    ) throws -> UserAccount {
+        guard
+            account.displayName?.isEmpty != false,
+            let displayName,
+            !displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        else {
+            return account
+        }
+
+        let statement = try db.prepare("UPDATE users SET display_name = ? WHERE id = ?")
+        defer { statement.finalize() }
+        try statement.bind(displayName, at: 1)
+        try statement.bind(account.id, at: 2)
+        _ = try statement.step()
+
+        return UserAccount(
+            id: account.id,
+            username: account.username,
+            phone: account.phone,
+            appleUserID: account.appleUserID,
+            displayName: displayName,
+            createdAt: account.createdAt
+        )
+    }
+
     private func incrementChallengeAttempts(id: String) throws {
         let statement = try db.prepare("UPDATE phone_challenges SET attempts = attempts + 1 WHERE id = ?")
         defer { statement.finalize() }
@@ -351,7 +385,52 @@ final class LocalSQLiteAuthProvider: AuthProvider {
         return String(format: "%06d", Int(random % 1_000_000))
     }
 
-    private static func appleSubject(from idToken: String) throws -> String {
+    private static func appleSubject(
+        userIdentifier: String,
+        idToken: String?,
+        nonce: String
+    ) throws -> String {
+        let credentialSubject = userIdentifier.trimmingCharacters(in: .whitespacesAndNewlines)
+        let payload = try idToken.flatMap { token in
+            token.isEmpty ? nil : try applePayload(from: token)
+        }
+
+        if let tokenSubject = payload?["sub"] as? String, !tokenSubject.isEmpty {
+            if !credentialSubject.isEmpty, tokenSubject != credentialSubject {
+                throw AuthError.invalidCredentials
+            }
+        }
+
+        if
+            let audience = payload?["aud"] as? String,
+            let bundleID = Bundle.main.bundleIdentifier,
+            audience != bundleID
+        {
+            throw AuthError.invalidCredentials
+        }
+
+        if
+            let tokenNonce = payload?["nonce"] as? String,
+            !nonce.isEmpty
+        {
+            let expectedNonce = Crypto.sha256Hex(nonce)
+            guard tokenNonce == expectedNonce || tokenNonce == nonce else {
+                throw AuthError.invalidCredentials
+            }
+        }
+
+        if !credentialSubject.isEmpty {
+            return credentialSubject
+        }
+
+        if let tokenSubject = payload?["sub"] as? String, !tokenSubject.isEmpty {
+            return tokenSubject
+        }
+
+        throw AuthError.invalidCredentials
+    }
+
+    private static func applePayload(from idToken: String) throws -> [String: Any] {
         let parts = idToken.split(separator: ".")
         guard parts.count >= 2 else { throw AuthError.invalidCredentials }
 
@@ -366,12 +445,11 @@ final class LocalSQLiteAuthProvider: AuthProvider {
         guard
             let data = Data(base64Encoded: payload),
             let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-            let subject = json["sub"] as? String,
-            !subject.isEmpty
+            !json.isEmpty
         else {
             throw AuthError.invalidCredentials
         }
-        return subject
+        return json
     }
 }
 

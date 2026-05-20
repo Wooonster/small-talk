@@ -92,13 +92,14 @@ final class MockAuthProvider: AuthProvider {
     }
 
     func signInWithApple(
-        idToken: String,
+        userIdentifier: String,
+        idToken: String?,
         nonce: String,
         displayName: String?
     ) async throws -> (UserAccount, AuthSession) {
         try? await Task.sleep(for: Self.delay)
-        guard !idToken.isEmpty else { throw AuthError.invalidCredentials }
-        let appleID = "apple-\(idToken.hashValue)"
+        let appleID = userIdentifier.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !appleID.isEmpty else { throw AuthError.invalidCredentials }
         if let existing = await storage.findByApple(appleID) {
             return (existing.account, Self.makeSession(userID: existing.account.id))
         }
