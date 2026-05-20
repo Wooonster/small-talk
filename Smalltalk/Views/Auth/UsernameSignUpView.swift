@@ -33,66 +33,59 @@ struct UsernameSignUpView: View {
     }
 
     var body: some View {
-        ZStack {
-            TicketBackdrop()
+        AuthScreen(topPadding: 28, compactTopPadding: 18) {
+            VStack(alignment: .leading, spacing: 22) {
+                TicketSectionTitle(
+                    eyebrow: "Create account",
+                    title: "Make it yours.",
+                    bodyText: "Pick a handle — everything else is optional."
+                )
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    TicketSectionTitle(
-                        eyebrow: "Create account",
-                        title: "Make it yours.",
-                        bodyText: "Pick a handle — everything else is optional."
-                    )
+                VStack(spacing: 10) {
+                    AuthField(title: "Username", text: $username)
+                        .textContentType(.username)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                    validationLine(usernameError)
 
-                    VStack(spacing: 12) {
-                        AuthField(title: "Username", text: $username)
-                            .textContentType(.username)
-                            .textInputAutocapitalization(.never)
-                            .autocorrectionDisabled()
-                        validationLine(usernameError)
+                    AuthSecureField(title: "Password", text: $password)
+                        .textContentType(.newPassword)
+                    validationLine(passwordError)
 
-                        AuthSecureField(title: "Password", text: $password)
-                            .textContentType(.newPassword)
-                        validationLine(passwordError)
+                    AuthSecureField(title: "Confirm password", text: $confirmPassword)
+                        .textContentType(.newPassword)
+                    validationLine(confirmError)
 
-                        AuthSecureField(title: "Confirm password", text: $confirmPassword)
-                            .textContentType(.newPassword)
-                        validationLine(confirmError)
-
-                        AuthField(title: "Display name (optional)", text: $displayName)
-                            .textContentType(.name)
-                    }
-
-                    if let error = authStore.lastError {
-                        AuthErrorBanner(error: error)
-                    }
-
-                    Button(action: submit) {
-                        HStack {
-                            if authStore.isBusy {
-                                ProgressView()
-                                    .progressViewStyle(.circular)
-                                    .tint(TicketPalette.paper)
-                            } else {
-                                Text("Create account")
-                                    .font(.system(size: 16, weight: .bold, design: .rounded))
-                            }
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .foregroundStyle(TicketPalette.paper)
-                        .background(
-                            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                .fill(canSubmit ? TicketPalette.mintDeep : TicketPalette.mintDeep.opacity(0.4))
-                        )
-                    }
-                    .disabled(authStore.isBusy)
+                    AuthField(title: "Display name (optional)", text: $displayName)
+                        .textContentType(.name)
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 16)
-                .padding(.bottom, 40)
+                .frame(maxWidth: .infinity)
+
+                if let error = authStore.lastError {
+                    AuthErrorBanner(error: error)
+                }
+
+                Button(action: submit) {
+                    HStack {
+                        if authStore.isBusy {
+                            ProgressView()
+                                .progressViewStyle(.circular)
+                                .tint(TicketPalette.paper)
+                        } else {
+                            Text("Create account")
+                                .font(.system(size: 16, weight: .bold, design: .rounded))
+                        }
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 52)
+                    .foregroundStyle(TicketPalette.paper)
+                    .background(
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .fill(canSubmit ? TicketPalette.mintDeep : TicketPalette.mintDeep.opacity(0.4))
+                    )
+                }
+                .buttonStyle(.plain)
+                .disabled(authStore.isBusy)
             }
-            .scrollDismissesKeyboard(.interactively)
         }
         .navigationTitle("Create account")
         .navigationBarTitleDisplayMode(.inline)

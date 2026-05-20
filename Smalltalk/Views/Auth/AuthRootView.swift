@@ -8,48 +8,42 @@ struct AuthRootView: View {
     @State private var showPhone: Bool = false
 
     var body: some View {
-        ZStack {
-            TicketBackdrop()
+        AuthScreen(topPadding: 54, compactTopPadding: 30) {
+            VStack(alignment: .leading, spacing: 28) {
+                header
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    header
+                VStack(spacing: 12) {
+                    SignInWithAppleButton(
+                        authStore: authStore,
+                        onFinished: onFinished
+                    )
+                    .frame(maxWidth: .infinity)
 
-                    VStack(spacing: 12) {
-                        SignInWithAppleButton(
-                            authStore: authStore,
-                            onFinished: onFinished
-                        )
-
-                        secondaryButton(title: "Continue with Username") {
-                            showUsername = true
-                        }
-
-                        secondaryButton(title: "Continue with Phone") {
-                            showPhone = true
-                        }
-
-                        Button {
-                            authStore.continueAsGuest()
-                            onFinished()
-                        } label: {
-                            Text("Continue as Guest")
-                                .font(.system(size: 14, weight: .semibold, design: .rounded))
-                                .foregroundStyle(TicketPalette.ink.opacity(0.66))
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 12)
-                        }
+                    secondaryButton(title: "Continue with Username") {
+                        showUsername = true
                     }
 
-                    if let error = authStore.lastError {
-                        AuthErrorBanner(error: error)
+                    secondaryButton(title: "Continue with Phone") {
+                        showPhone = true
                     }
+
+                    Button {
+                        authStore.continueAsGuest()
+                        onFinished()
+                    } label: {
+                        Text("Continue as Guest")
+                            .font(.system(size: 14, weight: .semibold, design: .rounded))
+                            .foregroundStyle(TicketPalette.ink.opacity(0.66))
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 40)
-                .padding(.bottom, 40)
+                .frame(maxWidth: .infinity)
+
+                if let error = authStore.lastError {
+                    AuthErrorBanner(error: error)
+                }
             }
-            .scrollDismissesKeyboard(.interactively)
         }
         .navigationDestination(isPresented: $showUsername) {
             UsernameSignInView(authStore: authStore, onFinished: onFinished)
@@ -65,10 +59,13 @@ struct AuthRootView: View {
                 .font(.system(size: 12, weight: .heavy, design: .rounded))
                 .tracking(2)
                 .foregroundStyle(TicketPalette.mintDeep.opacity(0.75))
+                .lineLimit(1)
 
             Text("Ticket to Talk")
                 .font(.system(size: 34, weight: .bold, design: .serif))
                 .foregroundStyle(TicketPalette.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.82)
 
             Text("One line at a time.")
                 .font(.system(size: 16, weight: .medium, design: .rounded))
@@ -81,8 +78,7 @@ struct AuthRootView: View {
             Text(title)
                 .font(.system(size: 16, weight: .bold, design: .rounded))
                 .foregroundStyle(TicketPalette.mintDeep)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
+                .frame(maxWidth: .infinity, minHeight: 52)
                 .background(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
                         .fill(TicketPalette.paper)

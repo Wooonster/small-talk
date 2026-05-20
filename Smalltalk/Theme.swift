@@ -52,15 +52,19 @@ struct TicketSectionTitle: View {
                 .font(.system(size: 12, weight: .semibold, design: .rounded))
                 .tracking(1.5)
                 .foregroundStyle(TicketPalette.mintDeep.opacity(0.7))
+                .lineLimit(1)
 
             Text(title)
                 .font(.system(size: 24, weight: .bold, design: .serif))
                 .foregroundStyle(TicketPalette.ink)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
 
             if !bodyText.isEmpty {
                 Text(bodyText)
                     .font(.system(size: 14, weight: .medium, design: .rounded))
                     .foregroundStyle(TicketPalette.ink.opacity(0.72))
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

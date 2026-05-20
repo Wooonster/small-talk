@@ -17,34 +17,26 @@ struct PhoneSignInView: View {
     }
 
     var body: some View {
-        ZStack {
-            TicketBackdrop()
+        AuthScreen(topPadding: 28, compactTopPadding: 18) {
+            VStack(alignment: .leading, spacing: 22) {
+                TicketSectionTitle(
+                    eyebrow: challenge == nil ? "Phone sign-in" : "Enter code",
+                    title: challenge == nil ? "What's your number?" : "Check your messages.",
+                    bodyText: challenge == nil
+                        ? "We'll text you a 6-digit code."
+                        : "Enter the 6-digit code sent to \(phone)."
+                )
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    TicketSectionTitle(
-                        eyebrow: challenge == nil ? "Phone sign-in" : "Enter code",
-                        title: challenge == nil ? "What's your number?" : "Check your messages.",
-                        bodyText: challenge == nil
-                            ? "We'll text you a 6-digit code."
-                            : "Enter the 6-digit code sent to \(phone)."
-                    )
-
-                    if challenge == nil {
-                        phoneStep
-                    } else {
-                        codeStep
-                    }
-
-                    if let error = authStore.lastError {
-                        AuthErrorBanner(error: error)
-                    }
+                if challenge == nil {
+                    phoneStep
+                } else {
+                    codeStep
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 16)
-                .padding(.bottom, 40)
+
+                if let error = authStore.lastError {
+                    AuthErrorBanner(error: error)
+                }
             }
-            .scrollDismissesKeyboard(.interactively)
         }
         .navigationTitle("Phone sign-in")
         .navigationBarTitleDisplayMode(.inline)
@@ -57,6 +49,7 @@ struct PhoneSignInView: View {
                 .keyboardType(.phonePad)
                 .textContentType(.telephoneNumber)
                 .padding(14)
+                .frame(maxWidth: .infinity, minHeight: 52)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .fill(Color(.secondarySystemBackground))
@@ -71,16 +64,17 @@ struct PhoneSignInView: View {
                             .font(.system(size: 16, weight: .bold, design: .rounded))
                     }
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
+                .frame(maxWidth: .infinity, minHeight: 52)
                 .foregroundStyle(TicketPalette.paper)
                 .background(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
                         .fill(canSendCode ? TicketPalette.mintDeep : TicketPalette.mintDeep.opacity(0.4))
                 )
             }
+            .buttonStyle(.plain)
             .disabled(!canSendCode || authStore.isBusy)
         }
+        .frame(maxWidth: .infinity)
     }
 
     private var codeStep: some View {
@@ -91,6 +85,7 @@ struct PhoneSignInView: View {
                 .textContentType(.oneTimeCode)
                 .multilineTextAlignment(.center)
                 .padding(14)
+                .frame(maxWidth: .infinity, minHeight: 58)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .fill(Color(.secondarySystemBackground))
@@ -110,14 +105,14 @@ struct PhoneSignInView: View {
                             .font(.system(size: 16, weight: .bold, design: .rounded))
                     }
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
+                .frame(maxWidth: .infinity, minHeight: 52)
                 .foregroundStyle(TicketPalette.paper)
                 .background(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
                         .fill(canVerify ? TicketPalette.mintDeep : TicketPalette.mintDeep.opacity(0.4))
                 )
             }
+            .buttonStyle(.plain)
             .disabled(!canVerify || authStore.isBusy)
 
             HStack {
@@ -138,6 +133,7 @@ struct PhoneSignInView: View {
             }
             .padding(.top, 6)
         }
+        .frame(maxWidth: .infinity)
     }
 
     private func sendCode() {
