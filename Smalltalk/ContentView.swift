@@ -2,7 +2,6 @@ import SwiftUI
 
 struct ContentView: View {
     @ObservedObject var store: AppStore
-    @ObservedObject var authStore: AuthStore
 
     var body: some View {
         TabView(selection: $store.selectedTab) {
@@ -30,7 +29,7 @@ struct ContentView: View {
                 }
                 .tag(AppTab.trending)
 
-            SavedView(store: store, authStore: authStore)
+            SavedView(store: store)
                 .tabItem {
                     Label("Saved", systemImage: "bookmark")
                 }

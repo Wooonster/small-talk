@@ -3,15 +3,10 @@ import SwiftUI
 @main
 struct SmalltalkApp: App {
     @StateObject private var appStore = AppStore()
-    @StateObject private var authStore = AuthStore(provider: AuthProviderFactory.make())
 
     var body: some Scene {
         WindowGroup {
-            ContentView(store: appStore, authStore: authStore)
-                .task {
-                    appStore.bind(to: authStore)
-                    await authStore.bootstrap()
-                }
+            ContentView(store: appStore)
                 .onOpenURL { url in
                     guard
                         let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
