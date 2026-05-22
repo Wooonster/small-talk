@@ -15,6 +15,20 @@ enum SceneType: String, CaseIterable, Codable, Hashable, Identifiable {
     case firstMeet
     case dating
     case travel
+    case commute
+    case gym
+    case neighborhood
+    case family
+    case classroom
+    case conference
+    case online
+    case gaming
+    case shopping
+    case wellness
+    case sports
+    case music
+    case pets
+    case weekend
 
     var id: String { rawValue }
 
@@ -26,6 +40,20 @@ enum SceneType: String, CaseIterable, Codable, Hashable, Identifiable {
         case .firstMeet: "First Meet"
         case .dating: "Date"
         case .travel: "Travel"
+        case .commute: "Commute"
+        case .gym: "Gym"
+        case .neighborhood: "Neighborhood"
+        case .family: "Family"
+        case .classroom: "Classroom"
+        case .conference: "Conference"
+        case .online: "Online"
+        case .gaming: "Gaming"
+        case .shopping: "Shopping"
+        case .wellness: "Wellness"
+        case .sports: "Sports"
+        case .music: "Music"
+        case .pets: "Pets"
+        case .weekend: "Weekend"
         }
     }
 
@@ -37,6 +65,20 @@ enum SceneType: String, CaseIterable, Codable, Hashable, Identifiable {
         case .firstMeet: "Natural intros without interview vibes"
         case .dating: "Curious but not over-eager"
         case .travel: "Shared moment conversation starters"
+        case .commute: "Tiny openings for trains, elevators, and rides"
+        case .gym: "Friendly energy without interrupting the workout"
+        case .neighborhood: "Easy talk with people you keep seeing"
+        case .family: "Warm prompts for meals and reunions"
+        case .classroom: "Study-side talk that feels collaborative"
+        case .conference: "Professional openings that avoid pitch mode"
+        case .online: "DM and group-chat starters with low friction"
+        case .gaming: "Lobby, stream, and co-op conversation hooks"
+        case .shopping: "Casual opinions while browsing or waiting"
+        case .wellness: "Gentle talk around routines and mood"
+        case .sports: "Game-day and casual fan openings"
+        case .music: "Concert, playlist, and fandom starters"
+        case .pets: "Easy warmth around companion animals"
+        case .weekend: "Plans, errands, and small joys"
         }
     }
 
@@ -48,6 +90,20 @@ enum SceneType: String, CaseIterable, Codable, Hashable, Identifiable {
         case .firstMeet: "FM4"
         case .dating: "DT5"
         case .travel: "TR6"
+        case .commute: "CM7"
+        case .gym: "GY8"
+        case .neighborhood: "NB9"
+        case .family: "FA10"
+        case .classroom: "CL11"
+        case .conference: "CN12"
+        case .online: "ON13"
+        case .gaming: "GM14"
+        case .shopping: "SH15"
+        case .wellness: "WL16"
+        case .sports: "SP17"
+        case .music: "MU18"
+        case .pets: "PE19"
+        case .weekend: "WE20"
         }
     }
 
@@ -59,6 +115,20 @@ enum SceneType: String, CaseIterable, Codable, Hashable, Identifiable {
         case .firstMeet: "person.2.fill"
         case .dating: "heart.fill"
         case .travel: "airplane"
+        case .commute: "tram.fill"
+        case .gym: "figure.strengthtraining.traditional"
+        case .neighborhood: "house.and.flag.fill"
+        case .family: "person.3.fill"
+        case .classroom: "book.closed.fill"
+        case .conference: "lanyardcard.fill"
+        case .online: "bubble.left.and.bubble.right.fill"
+        case .gaming: "gamecontroller.fill"
+        case .shopping: "bag.fill"
+        case .wellness: "leaf.fill"
+        case .sports: "sportscourt.fill"
+        case .music: "music.mic"
+        case .pets: "pawprint.fill"
+        case .weekend: "sun.max.fill"
         }
     }
 }

@@ -27,7 +27,9 @@ struct CardStore: CardStoreProtocol {
         return _cards[index]
     }
 
-    private let _cards: [TopicCard] = [
+    private let _cards: [TopicCard] = CardStore.baseCards + CardStore.generatedCards
+
+    private static let baseCards: [TopicCard] = [
         makeCard(
             id: "office-release",
             title: "How's the week treating you?",
@@ -293,6 +295,69 @@ struct CardStore: CardStoreProtocol {
             )
         )
     ]
+
+    private static let generatedCards: [TopicCard] = {
+        generatedTopicSeeds.flatMap { seed in
+            seed.titles.enumerated().map { index, title in
+                makeGeneratedCard(scene: seed.scene, title: title, index: index)
+            }
+        }
+    }()
+
+    private static let generatedTopicSeeds: [(scene: SceneType, titles: [String])] = [
+        (.office, ["The meeting that ended early", "Desk plants as personality", "Lunch spots near work", "Calendar survival strategies", "A tool that saves time", "The best quiet corner", "Friday energy check", "The office playlist question", "A small workplace win", "Commute-to-desk rituals"]),
+        (.cafe, ["Seasonal drink opinions", "The best table in the room", "Working from a cafe", "Pastry display decisions", "People-watching without being weird", "Decaf after noon", "Favorite neighborhood cafe", "The reusable cup habit", "Coffee order evolution", "Reading in public"]),
+        (.party, ["The snack table review", "How people know the host", "The room's hidden theme", "Party playlist detective work", "Who brought the best dish", "The early-leaver confession", "Pet photos at parties", "Finding the quieter corner", "The outfit compliment pivot", "The post-party recovery plan"]),
+        (.firstMeet, ["Name story", "How long have you been here", "What brought you to this room", "The easy hometown question", "Shared friend map", "First impression of the place", "Something you're looking forward to", "The low-stakes hobby question", "A recent good recommendation", "What kind of week is this"]),
+        (.dating, ["The ideal ordinary weekend", "Small joys that always work", "A food you defend", "Best recent recommendation", "Walk or dinner energy", "The travel pace question", "A comfort show confession", "Morning person evidence", "A tiny green flag", "The plan-with-breathing-room test"]),
+        (.travel, ["Window or aisle loyalty", "Delay solidarity", "Packing light or prepared", "Airport food opinions", "A place worth returning to", "The local transit test", "Souvenir rules", "Best view of the trip", "One-city slow travel", "The hotel breakfast rating"]),
+        (.commute, ["The surprisingly calm train", "Elevator weather check", "Podcast queue choices", "Transit delays as bonding", "The seat strategy question", "Walking route upgrades", "Bike lane observations", "The morning crowd rhythm", "Rainy commute hacks", "End-of-day energy check"]),
+        (.gym, ["Favorite warm-up ritual", "Playlist that carries the workout", "New class nerves", "The towel policy question", "Stretching as a personality", "Machine wait diplomacy", "Post-workout snack debate", "Trying a new routine", "Workout streaks", "Gym bag essentials"]),
+        (.neighborhood, ["A new place opening nearby", "Package room small talk", "Best time for the park", "The local shortcut", "Building lobby encounters", "Farmers market finds", "Noise that everyone noticed", "A dog everyone knows", "Trash day confusion", "The underrated block"]),
+        (.family, ["The recipe people request", "Old photo discoveries", "Who remembers the story differently", "A childhood snack comeback", "Family group chat energy", "The holiday plan question", "A tiny tradition", "The useful relative skill", "The table seating pattern", "What changed since last time"]),
+        (.classroom, ["The assignment everyone is decoding", "Study spot rankings", "Professor catchphrases", "Group project alignment", "Coffee before lecture", "Exam survival rituals", "A concept finally clicking", "Notebook or laptop", "Class recommendations", "The deadline calendar"]),
+        (.conference, ["Best session so far", "Badge design opinions", "The coffee line opener", "How did you pick this talk", "A useful hallway insight", "Swag table restraint", "First conference or regular", "The panel question you wanted to ask", "Post-event city plans", "One idea worth taking home"]),
+        (.online, ["A post everyone is reacting to", "Group chat notification style", "Voice note or text", "The meme that landed", "A thread worth reading", "Digital detox attempts", "Profile photo updates", "The algorithm guessing wrong", "A useful online recommendation", "The comment section mood"]),
+        (.gaming, ["One more round energy", "Patch notes reactions", "Favorite co-op role", "Controller or keyboard", "The lobby vibe check", "A boss fight memory", "Cosmetic choices", "Game backlog guilt", "Streamer clip everyone saw", "The comfort game"]),
+        (.shopping, ["Trying a new brand", "Sale decision logic", "The fitting room verdict", "Gift shopping pressure", "Window-shopping as therapy", "The return policy question", "Impulse buy limits", "Color choice debate", "A practical splurge", "The checkout line opener"]),
+        (.wellness, ["Sleep routine experiments", "Hydration reminders", "A walk that reset the day", "Stretching breaks", "Meal prep reality", "Screen-free mornings", "The sunscreen habit", "A low-effort reset", "Breathing room in the calendar", "Tiny habit tracking"]),
+        (.sports, ["Game-day snack ranking", "Bandwagon honesty", "A player everyone is debating", "The jersey story", "Watching live versus highlights", "The overtime stress test", "Fantasy league diplomacy", "Pickleball curiosity", "Running event nerves", "The post-game mood"]),
+        (.music, ["A song stuck on repeat", "Concert ticket decisions", "Old band rediscovery", "Playlist naming habits", "Festival outfit logistics", "The encore debate", "A surprisingly good cover", "Lyrics people mishear", "Music while working", "Album or singles listener"]),
+        (.pets, ["The pet name story", "A tiny dramatic habit", "Treat preferences", "Best photo on your phone", "Pet-sitter instructions", "Morning routine negotiations", "The vet visit aftermath", "Toys that actually work", "A walk route favorite", "The pet personality read"]),
+        (.weekend, ["Errand route planning", "Brunch or sleep-in", "A tiny home project", "Sunday reset rituals", "A local event maybe worth it", "The weather-based plan", "Trying one new place", "Laundry as adulthood", "Weekend screen limits", "Monday avoidance strategies"])
+    ]
+
+    private static func makeGeneratedCard(scene: SceneType, title: String, index: Int) -> TopicCard {
+        let idTitle = title
+            .lowercased()
+            .replacingOccurrences(of: " ", with: "-")
+            .replacingOccurrences(of: "'", with: "")
+        let opener = "What's your take on \(title.lowercased())?"
+        let followUp = "What made you notice that lately?"
+
+        return makeCard(
+            id: "\(scene.rawValue)-topic-\(index + 1)-\(idTitle)",
+            title: title,
+            hookLine: "A low-pressure way to turn \(scene.title.lowercased()) context into a real exchange.",
+            scene: scene,
+            dialogues: [
+                .init(speaker: .you, text: opener, translation: nil, intentLabel: "Open gently"),
+                .init(speaker: .them, text: "I actually have an opinion on that.", translation: nil, intentLabel: "Offer a foothold"),
+                .init(speaker: .you, text: followUp, translation: nil, intentLabel: "Invite a story"),
+                .init(speaker: .them, text: "It came up recently, and I realized I had a whole little system.", translation: nil, intentLabel: "Share detail")
+            ],
+            rescuePrompts: [
+                .init(id: "\(scene.rawValue)-topic-\(index + 1)-r1", situation: "If they answer briefly", suggestedReply: "Fair. Is it something you care about, or just something you noticed?"),
+                .init(id: "\(scene.rawValue)-topic-\(index + 1)-r2", situation: "If the topic feels too narrow", suggestedReply: "I might be overthinking it, but small habits are weirdly revealing.")
+            ],
+            variants: toneSet(
+                natural: (opener, followUp),
+                humorous: ("Do you have a strong opinion on \(title.lowercased()), or are you normal about it?", "What pushed you into having a take?"),
+                polite: ("Can I ask your opinion on \(title.lowercased())?", "What has shaped how you think about it?"),
+                breezy: ("Quick question: \(title.lowercased())?", "What's the story there?")
+            )
+        )
+    }
 
     private static func makeCard(
         id: String,
