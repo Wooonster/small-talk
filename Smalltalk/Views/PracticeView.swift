@@ -4,6 +4,7 @@ struct PracticeView: View {
     @ObservedObject var store: AppStore
     @FocusState private var isInputFocused: Bool
     @State private var draft = ""
+    @State private var shareContext: ShareStudioContext?
 
     private var practiceKey: String {
         "\(store.activeCardID)-\(store.selectedTone.rawValue)"
@@ -24,7 +25,7 @@ struct PracticeView: View {
 
                                 practiceHeader(card: card)
                                 rescueRail(card: card)
-                                messageList
+                                messageList(card: card)
                             }
                             .padding(.horizontal, 20)
                             .padding(.top, 12)
@@ -52,6 +53,11 @@ struct PracticeView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background { TicketBackdrop().ignoresSafeArea() }
+        .sheet(item: $shareContext) { context in
+            ShareStudioSheet(context: context)
+                .presentationDetents([.fraction(0.78)])
+                .presentationDragIndicator(.visible)
+        }
     }
 
     private func practiceHeader(card: TopicCard) -> some View {
@@ -138,7 +144,7 @@ struct PracticeView: View {
         }
     }
 
-    private var messageList: some View {
+    private func messageList(card: TopicCard) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             ForEach(store.currentPracticeMessages) { message in
                 HStack {
@@ -167,8 +173,65 @@ struct PracticeView: View {
             if store.currentPracticeMessages.count >= 5 {
                 feedbackSummaryCard
             }
+
+            if store.currentPracticeMessages.count >= 3 {
+                sharePracticeRecapButton(card: card)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func sharePracticeRecapButton(card: TopicCard) -> some View {
+        Button {
+            let recap = PracticeShareRecap(
+                card: card,
+                tone: store.selectedTone,
+                messages: store.currentPracticeMessages,
+                feedbackSummary: store.currentFeedbackSummary
+            )
+            shareContext = ShareStudioContext(
+                card: card,
+                tone: store.selectedTone,
+                practiceRecap: recap,
+                initialContentType: .practiceRecap
+            )
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "square.and.arrow.up.fill")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(TicketPalette.paper)
+                    .frame(width: 38, height: 38)
+                    .background(Circle().fill(TicketPalette.mintDeep))
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Share recap")
+                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .foregroundStyle(TicketPalette.ink)
+                    Text("\(store.currentPracticeMessages.count) turns · dialogue stays hidden by default")
+                        .font(.system(size: 12, weight: .semibold, design: .rounded))
+                        .foregroundStyle(TicketPalette.ink.opacity(0.56))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.82)
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(TicketPalette.mintDeep.opacity(0.72))
+            }
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .fill(TicketPalette.paper.opacity(0.9))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .strokeBorder(TicketPalette.mintDeep.opacity(0.14), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Share practice recap")
     }
 
     private var feedbackSummaryCard: some View {

@@ -7,6 +7,7 @@ struct TodayView: View {
     @State private var isFlipped = false
     @State private var cardOffset: CGFloat = 0
     @State private var introVisible = false
+    @State private var shareContext: ShareStudioContext?
 
     private var activeIndex: Int {
         store.cards.firstIndex(where: { $0.id == store.activeCardID }) ?? 0
@@ -14,11 +15,7 @@ struct TodayView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            TicketSectionTitle(
-                eyebrow: store.todayEyebrow,
-                title: "One conversation, less pressure.",
-                bodyText: ""
-            )
+            todayHeader
 
             if let card = store.activeCard {
                 cardShowcase(card)
@@ -33,6 +30,11 @@ struct TodayView: View {
         .padding(.bottom, 16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background { TicketBackdrop().ignoresSafeArea() }
+        .sheet(item: $shareContext) { context in
+            ShareStudioSheet(context: context)
+                .presentationDetents([.fraction(0.78)])
+                .presentationDragIndicator(.visible)
+        }
         .onAppear {
             withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.65, dampingFraction: 0.82)) {
                 introVisible = true
@@ -40,12 +42,25 @@ struct TodayView: View {
         }
     }
 
+    private var todayHeader: some View {
+        HStack(alignment: .top, spacing: 14) {
+            TicketSectionTitle(
+                eyebrow: store.todayEyebrow,
+                title: "One conversation, less pressure.",
+                bodyText: ""
+            )
+            .layoutPriority(1)
+
+            if let card = store.activeCard {
+                shareTicketButton(for: card)
+                    .padding(.top, 4)
+            }
+        }
+    }
+
     private func cardShowcase(_ card: TopicCard) -> some View {
         VStack(spacing: 10) {
             TicketCardView(card: card, tone: store.selectedTone, isFlipped: isFlipped)
-                .scaleEffect(introVisible ? 1 : 0.96)
-                .opacity(introVisible ? 1 : 0.25)
-                .offset(x: cardOffset, y: introVisible ? 0 : 28)
                 .contentShape(Rectangle())
                 .onTapGesture {
                     withAnimation(reduceMotion ? .easeInOut(duration: 0.16) : .spring(response: 0.55, dampingFraction: 0.82)) {
@@ -61,6 +76,9 @@ struct TodayView: View {
                             handleDragEnd(value)
                         }
                 )
+                .scaleEffect(introVisible ? 1 : 0.96)
+                .opacity(introVisible ? 1 : 0.25)
+                .offset(x: cardOffset, y: introVisible ? 0 : 28)
 
             CardPagerScrubber(
                 currentIndex: activeIndex,
@@ -68,6 +86,33 @@ struct TodayView: View {
                 onSelect: selectCard(at:)
             )
         }
+    }
+
+    private func shareTicketButton(for card: TopicCard) -> some View {
+        Button {
+            shareContext = ShareStudioContext(
+                card: card,
+                tone: store.selectedTone,
+                practiceRecap: nil,
+                initialContentType: .card
+            )
+        } label: {
+            Image(systemName: "square.and.arrow.up")
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(TicketPalette.paper)
+                .frame(width: 48, height: 48)
+                .background(
+                    Circle()
+                        .fill(TicketPalette.mintDeep)
+                        .shadow(color: TicketPalette.mintDeep.opacity(0.24), radius: 16, x: 0, y: 8)
+                )
+                .overlay(
+                    Circle()
+                        .strokeBorder(TicketPalette.paper.opacity(0.7), lineWidth: 1.5)
+                )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Share card")
     }
 
     private var toneRail: some View {
