@@ -5,6 +5,7 @@ struct PracticeView: View {
     @FocusState private var isInputFocused: Bool
     @State private var draft = ""
     @State private var shareContext: ShareStudioContext?
+    @State private var shareSheetDetent: PresentationDetent = .fraction(0.78)
 
     private var practiceKey: String {
         "\(store.activeCardID)-\(store.selectedTone.rawValue)"
@@ -54,8 +55,9 @@ struct PracticeView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background { TicketBackdrop().ignoresSafeArea() }
         .sheet(item: $shareContext) { context in
-            ShareStudioSheet(context: context)
-                .presentationDetents([.fraction(0.78)])
+            ShareStudioSheet(context: context, sheetDetent: $shareSheetDetent)
+                .presentationDetents([.fraction(0.78), .large], selection: $shareSheetDetent)
+                .presentationContentInteraction(.resizes)
                 .presentationDragIndicator(.visible)
         }
     }
@@ -189,6 +191,7 @@ struct PracticeView: View {
                 messages: store.currentPracticeMessages,
                 feedbackSummary: store.currentFeedbackSummary
             )
+            shareSheetDetent = .fraction(0.78)
             shareContext = ShareStudioContext(
                 card: card,
                 tone: store.selectedTone,

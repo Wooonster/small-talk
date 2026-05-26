@@ -5,14 +5,17 @@ struct ShareStudioSheet: View {
     let context: ShareStudioContext
 
     @Environment(\.dismiss) private var dismiss
+    @Binding private var sheetDetent: PresentationDetent
     @State private var options: ShareOptions
     @State private var draft: ShareDraft?
     @State private var isRendering = false
     @State private var isSaving = false
+    @State private var isPosterPreviewPresented = false
     @State private var statusMessage: String?
 
-    init(context: ShareStudioContext) {
+    init(context: ShareStudioContext, sheetDetent: Binding<PresentationDetent>) {
         self.context = context
+        _sheetDetent = sheetDetent
         let initialType: ShareContentType = context.practiceRecap == nil ? .card : context.initialContentType
         _options = State(initialValue: ShareOptions(contentType: initialType, tone: context.tone))
     }
@@ -37,8 +40,21 @@ struct ShareStudioSheet: View {
         ].joined(separator: "-")
     }
 
+    private var isExpanded: Bool {
+        sheetDetent == .large
+    }
+
     private var previewStageHeight: CGFloat {
-        options.aspect == .feed ? 380 : 460
+        switch (options.aspect, isExpanded) {
+        case (.feed, true):
+            220
+        case (.story, true):
+            280
+        case (.feed, false):
+            220
+        case (.story, false):
+            220
+        }
     }
 
     var body: some View {
@@ -47,12 +63,12 @@ struct ShareStudioSheet: View {
                 previewArea
 
                 ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 12) {
                         primaryControls
-                        contentControls
                     }
                     .padding(.horizontal, 20)
-                    .padding(.vertical, 18)
+                    .padding(.top, 12)
+                    .padding(.bottom, 14)
                 }
 
                 actionBar
@@ -72,6 +88,11 @@ struct ShareStudioSheet: View {
             .task(id: renderKey) {
                 await renderDraft()
             }
+            .fullScreenCover(isPresented: $isPosterPreviewPresented) {
+                if let draft {
+                    SharePosterPreview(draft: draft)
+                }
+            }
             .overlay(alignment: .bottom) {
                 if let statusMessage {
                     Text(statusMessage)
@@ -88,7 +109,7 @@ struct ShareStudioSheet: View {
     }
 
     private var previewArea: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 8) {
             GeometryReader { proxy in
                 let posterSize = options.aspect.pointSize
                 let posterAspect = posterSize.width / posterSize.height
@@ -121,93 +142,174 @@ struct ShareStudioSheet: View {
                     }
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height)
+                .contentShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .onLongPressGesture(minimumDuration: 0.35) {
+                    guard draft != nil else { return }
+                    isPosterPreviewPresented = true
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Poster preview")
+                .accessibilityHint("Long press to preview the poster full screen")
+                .accessibilityAction(named: "Preview") {
+                    guard draft != nil else { return }
+                    isPosterPreviewPresented = true
+                }
             }
             .frame(height: previewStageHeight)
 
-            HStack(spacing: 14) {
-                Label(options.aspect.exportPixelLabel, systemImage: "photo")
-                Label(options.contentType.label, systemImage: options.contentType == .card ? "ticket" : "bubble.left.and.text.bubble.right")
-            }
-            .font(.system(size: 12, weight: .bold, design: .rounded))
-            .foregroundStyle(TicketPalette.ink.opacity(0.58))
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .background(
-                Capsule(style: .continuous)
-                    .fill(TicketPalette.paper.opacity(0.7))
-            )
+            previewMetaBar
         }
         .padding(.horizontal, 20)
-        .padding(.top, 10)
-        .padding(.bottom, 8)
+        .padding(.top, 8)
+        .padding(.bottom, 4)
+    }
+
+    private var previewMetaBar: some View {
+        HStack(spacing: 10) {
+            Label(options.aspect.exportPixelLabel, systemImage: "photo")
+            Label(options.contentType.label, systemImage: options.contentType == .card ? "ticket" : "bubble.left.and.text.bubble.right")
+
+            Divider()
+                .frame(height: 15)
+                .overlay(TicketPalette.mintDeep.opacity(0.18))
+
+            Button {
+                withAnimation(.spring(response: 0.32, dampingFraction: 0.86)) {
+                    sheetDetent = isExpanded ? .fraction(0.78) : .large
+                }
+            } label: {
+                Label(isExpanded ? "Compact" : "More settings", systemImage: isExpanded ? "chevron.down" : "chevron.up")
+            }
+            .buttonStyle(.plain)
+        }
+        .font(.system(size: 12, weight: .bold, design: .rounded))
+        .foregroundStyle(TicketPalette.ink.opacity(0.58))
+        .lineLimit(1)
+        .minimumScaleFactor(0.78)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(
+            Capsule(style: .continuous)
+                .fill(TicketPalette.paper.opacity(0.7))
+        )
     }
 
     private var primaryControls: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
             if context.practiceRecap != nil {
-                controlGroupLabel("Type")
-                Picker("Type", selection: $options.contentType) {
+                controlPicker("Type", selection: $options.contentType) {
                     Text(ShareContentType.card.label).tag(ShareContentType.card)
                     Text(ShareContentType.practiceRecap.label).tag(ShareContentType.practiceRecap)
                 }
-                .pickerStyle(.segmented)
             }
 
-            controlGroupLabel("Format")
-            Picker("Format", selection: $options.aspect) {
+            controlPicker("Format", selection: $options.aspect) {
                 ForEach(SharePosterAspect.allCases) { aspect in
                     Text(aspect.label).tag(aspect)
                 }
             }
-            .pickerStyle(.segmented)
 
-            controlGroupLabel("Template")
-            Picker("Template", selection: $options.template) {
+            controlPicker("Template", selection: $options.template) {
                 ForEach(SharePosterTemplate.allCases) { template in
                     Text(template.label).tag(template)
                 }
             }
-            .pickerStyle(.segmented)
 
-            controlGroupLabel("Tone")
-            Picker("Tone", selection: $options.tone) {
+            controlPicker("Tone", selection: $options.tone) {
                 ForEach(ToneStyle.allCases) { tone in
                     Text(tone.label).tag(tone)
                 }
             }
-            .pickerStyle(.segmented)
+
+            contentControls
         }
-        .padding(18)
+        .padding(14)
         .background(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .fill(TicketPalette.paper.opacity(0.9))
         )
     }
 
     private var contentControls: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             controlGroupLabel("Content")
 
-            Toggle("Chinese translation", isOn: $options.showTranslation)
+            LazyVGrid(columns: contentGridColumns, spacing: 8) {
+                toggleChip("Chinese", systemImage: "character.book.closed", isOn: $options.showTranslation)
 
-            if options.contentType == .card {
-                Toggle("Follow-up line", isOn: $options.showFollowUp)
-                Toggle("Rescue line", isOn: $options.showRescue)
+                if options.contentType == .card {
+                    toggleChip("Follow-up", systemImage: "arrow.turn.down.right", isOn: $options.showFollowUp)
+                    toggleChip("Rescue", systemImage: "lifepreserver", isOn: $options.showRescue)
+                }
+
+                if context.practiceRecap != nil, options.contentType == .practiceRecap {
+                    toggleChip("Summary", systemImage: "text.bubble", isOn: $options.showDialogueSummary)
+                }
+
+                toggleChip("Signature", systemImage: "signature", isOn: $options.showBrand)
             }
-
-            if context.practiceRecap != nil, options.contentType == .practiceRecap {
-                Toggle("Dialogue summary", isOn: $options.showDialogueSummary)
-            }
-
-            Toggle("Smalltalk signature", isOn: $options.showBrand)
         }
         .font(.system(size: 15, weight: .semibold, design: .rounded))
         .tint(TicketPalette.mintDeep)
-        .padding(18)
-        .background(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(TicketPalette.paper.opacity(0.9))
-        )
+    }
+
+    private var contentGridColumns: [GridItem] {
+        [
+            GridItem(.flexible(), spacing: 8),
+            GridItem(.flexible(), spacing: 8)
+        ]
+    }
+
+    private func controlPicker<SelectionValue: Hashable, Content: View>(
+        _ title: String,
+        selection: Binding<SelectionValue>,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            controlGroupLabel(title)
+
+            Picker(title, selection: selection) {
+                content()
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+        }
+    }
+
+    private func toggleChip(_ title: String, systemImage: String, isOn: Binding<Bool>) -> some View {
+        Button {
+            isOn.wrappedValue.toggle()
+        } label: {
+            HStack(spacing: 7) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 12, weight: .bold))
+                    .frame(width: 15)
+
+                Text(title)
+                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.82)
+
+                Spacer(minLength: 0)
+
+                Image(systemName: isOn.wrappedValue ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 13, weight: .bold))
+            }
+            .foregroundStyle(isOn.wrappedValue ? TicketPalette.paper : TicketPalette.ink.opacity(0.72))
+            .padding(.horizontal, 10)
+            .frame(height: 34)
+            .background(
+                RoundedRectangle(cornerRadius: 13, style: .continuous)
+                    .fill(isOn.wrappedValue ? TicketPalette.mintDeep : TicketPalette.mist.opacity(0.72))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 13, style: .continuous)
+                    .strokeBorder(TicketPalette.mintDeep.opacity(isOn.wrappedValue ? 0 : 0.12), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityValue(isOn.wrappedValue ? "On" : "Off")
     }
 
     private var actionBar: some View {
@@ -248,8 +350,8 @@ struct ShareStudioSheet: View {
             .buttonStyle(.plain)
         }
         .padding(.horizontal, 20)
-        .padding(.top, 12)
-        .padding(.bottom, 18)
+        .padding(.top, 8)
+        .padding(.bottom, 12)
         .background(
             Rectangle()
                 .fill(Color(.systemBackground).opacity(0.98))
@@ -270,7 +372,7 @@ struct ShareStudioSheet: View {
             .lineLimit(1)
             .minimumScaleFactor(0.75)
             .frame(maxWidth: .infinity)
-            .frame(height: 48)
+            .frame(height: 44)
             .background(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .fill(isPrimary ? TicketPalette.mintDeep : TicketPalette.paper)
@@ -331,6 +433,61 @@ struct ShareStudioSheet: View {
     }
 }
 
+private struct SharePosterPreview: View {
+    let draft: ShareDraft
+
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: [
+                    Color(red: 0.02, green: 0.04, blue: 0.07),
+                    Color(red: 0.05, green: 0.12, blue: 0.16)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .ignoresSafeArea()
+
+            Image(uiImage: draft.image)
+                .resizable()
+                .scaledToFit()
+                .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
+                .shadow(color: .black.opacity(0.42), radius: 30, x: 0, y: 18)
+                .padding(.horizontal, 22)
+                .padding(.vertical, 86)
+                .accessibilityLabel(draft.title)
+
+            VStack {
+                HStack {
+                    Spacer()
+
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 15, weight: .heavy))
+                            .foregroundStyle(TicketPalette.paper)
+                            .frame(width: 42, height: 42)
+                            .background(Circle().fill(Color.white.opacity(0.14)))
+                            .overlay(
+                                Circle()
+                                    .strokeBorder(Color.white.opacity(0.16), lineWidth: 1)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Close preview")
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 22)
+
+                Spacer()
+            }
+        }
+    }
+}
+
 struct ShareExportView: View {
     let card: TopicCard
     let practiceRecap: PracticeShareRecap?
@@ -385,15 +542,15 @@ struct SharePosterView: View {
                     openerBlock
 
                     if options.showTranslation, let translation = card.dialogues.first(where: { $0.speaker == .you })?.translation {
-                        compactBlock(label: "ZH", text: translation, tint: palette.secondary)
+                        compactBlock(label: "ZH", text: translation, tint: palette.cardSecondary)
                     }
 
                     if options.showFollowUp {
-                        compactBlock(label: "Follow-up", text: variant.followUp, tint: palette.secondary)
+                        compactBlock(label: "Follow-up", text: variant.followUp, tint: palette.cardSecondary)
                     }
 
                     if options.showRescue, let rescue = card.rescuePrompts.first {
-                        compactBlock(label: "If stuck", text: rescue.suggestedReply, tint: palette.accent)
+                        compactBlock(label: "If stuck", text: rescue.suggestedReply, tint: palette.cardAccent)
                     }
 
                     Spacer(minLength: 0)
@@ -436,11 +593,11 @@ struct SharePosterView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Opener")
                 .font(.system(size: 12, weight: .heavy, design: .rounded))
-                .foregroundStyle(palette.secondary)
+                .foregroundStyle(palette.cardSecondary)
 
             Text(variant.opener)
                 .font(.system(size: storyMode ? 25 : 21, weight: .semibold, design: .rounded))
-                .foregroundStyle(palette.ink)
+                .foregroundStyle(palette.cardInk)
                 .lineLimit(storyMode ? 4 : 3)
                 .minimumScaleFactor(0.68)
         }
@@ -459,7 +616,7 @@ struct SharePosterView: View {
                 .foregroundStyle(tint)
             Text(text)
                 .font(.system(size: storyMode ? 15 : 13, weight: .semibold, design: .rounded))
-                .foregroundStyle(palette.ink.opacity(0.78))
+                .foregroundStyle(palette.cardInk.opacity(0.78))
                 .lineLimit(storyMode ? 3 : 2)
                 .minimumScaleFactor(0.72)
         }
@@ -580,11 +737,11 @@ struct PracticeRecapPosterView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(label)
                 .font(.system(size: 12, weight: .heavy, design: .rounded))
-                .foregroundStyle(palette.secondary)
+                .foregroundStyle(palette.cardSecondary)
 
             Text(text)
                 .font(.system(size: storyMode ? 22 : 18, weight: .semibold, design: .rounded))
-                .foregroundStyle(palette.ink)
+                .foregroundStyle(palette.cardInk)
                 .lineLimit(storyMode ? 4 : 3)
                 .minimumScaleFactor(0.68)
         }
@@ -600,10 +757,10 @@ struct PracticeRecapPosterView: View {
         VStack(alignment: .leading, spacing: 5) {
             Text(label)
                 .font(.system(size: 11, weight: .heavy, design: .rounded))
-                .foregroundStyle(palette.accent)
+                .foregroundStyle(palette.cardAccent)
             Text(text)
                 .font(.system(size: storyMode ? 14 : 12, weight: .semibold, design: .rounded))
-                .foregroundStyle(palette.ink.opacity(0.72))
+                .foregroundStyle(palette.cardInk.opacity(0.72))
                 .lineLimit(2)
         }
         .padding(.horizontal, 14)
@@ -619,18 +776,18 @@ struct PracticeRecapPosterView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Recent dialogue")
                 .font(.system(size: 11, weight: .heavy, design: .rounded))
-                .foregroundStyle(palette.secondary)
+                .foregroundStyle(palette.cardSecondary)
 
             ForEach(recap.recentDialogue) { message in
                 HStack(alignment: .top, spacing: 8) {
                     Text(message.role == .user ? "Me" : "Partner")
                         .font(.system(size: 10, weight: .heavy, design: .rounded))
-                        .foregroundStyle(message.role == .user ? palette.accent : palette.secondary)
+                        .foregroundStyle(message.role == .user ? palette.cardAccent : palette.cardSecondary)
                         .frame(width: 44, alignment: .leading)
 
                     Text(message.text)
                         .font(.system(size: storyMode ? 13 : 11, weight: .semibold, design: .rounded))
-                        .foregroundStyle(palette.ink.opacity(0.72))
+                        .foregroundStyle(palette.cardInk.opacity(0.72))
                         .lineLimit(2)
                         .minimumScaleFactor(0.76)
                 }
@@ -648,6 +805,9 @@ struct PracticeRecapPosterView: View {
 struct SharePosterPalette {
     let background: LinearGradient
     let card: Color
+    let cardInk: Color
+    let cardSecondary: Color
+    let cardAccent: Color
     let ink: Color
     let primary: Color
     let secondary: Color
@@ -664,6 +824,9 @@ struct SharePosterPalette {
                     endPoint: .bottomTrailing
                 ),
                 card: TicketPalette.paper,
+                cardInk: TicketPalette.ink,
+                cardSecondary: TicketPalette.mintDeep,
+                cardAccent: TicketPalette.coral,
                 ink: TicketPalette.ink,
                 primary: TicketPalette.mintDeep,
                 secondary: TicketPalette.mintDeep,
@@ -682,6 +845,9 @@ struct SharePosterPalette {
                     endPoint: .bottom
                 ),
                 card: Color(red: 1.0, green: 0.99, blue: 0.95),
+                cardInk: TicketPalette.ink,
+                cardSecondary: Color(red: 0.48, green: 0.35, blue: 0.28),
+                cardAccent: Color(red: 0.75, green: 0.35, blue: 0.28),
                 ink: TicketPalette.ink,
                 primary: Color(red: 0.26, green: 0.44, blue: 0.40),
                 secondary: Color(red: 0.48, green: 0.35, blue: 0.28),
@@ -692,19 +858,23 @@ struct SharePosterPalette {
             SharePosterPalette(
                 background: LinearGradient(
                     colors: [
-                        Color(red: 0.07, green: 0.16, blue: 0.16),
-                        Color(red: 0.08, green: 0.38, blue: 0.35),
-                        Color(red: 0.98, green: 0.58, blue: 0.49)
+                        Color(red: 0.03, green: 0.08, blue: 0.15),
+                        Color(red: 0.04, green: 0.28, blue: 0.34),
+                        Color(red: 0.31, green: 0.16, blue: 0.45),
+                        Color(red: 0.91, green: 0.40, blue: 0.30)
                     ],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 ),
-                card: Color(red: 1.0, green: 0.97, blue: 0.88),
-                ink: Color(red: 0.08, green: 0.14, blue: 0.14),
-                primary: Color(red: 1.0, green: 0.97, blue: 0.88),
-                secondary: Color(red: 0.09, green: 0.46, blue: 0.43),
-                accent: Color(red: 0.88, green: 0.25, blue: 0.22),
-                badgeText: TicketPalette.ink
+                card: Color(red: 1.0, green: 0.96, blue: 0.86),
+                cardInk: Color(red: 0.05, green: 0.10, blue: 0.13),
+                cardSecondary: Color(red: 0.02, green: 0.39, blue: 0.39),
+                cardAccent: Color(red: 0.73, green: 0.22, blue: 0.18),
+                ink: Color(red: 1.0, green: 0.98, blue: 0.92),
+                primary: Color(red: 0.96, green: 0.72, blue: 0.35),
+                secondary: Color(red: 0.74, green: 1.0, blue: 0.92),
+                accent: Color(red: 1.0, green: 0.70, blue: 0.54),
+                badgeText: Color(red: 0.04, green: 0.08, blue: 0.11)
             )
         }
     }

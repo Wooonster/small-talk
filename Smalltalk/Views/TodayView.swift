@@ -8,6 +8,7 @@ struct TodayView: View {
     @State private var cardOffset: CGFloat = 0
     @State private var introVisible = false
     @State private var shareContext: ShareStudioContext?
+    @State private var shareSheetDetent: PresentationDetent = .fraction(0.78)
 
     private var activeIndex: Int {
         store.cards.firstIndex(where: { $0.id == store.activeCardID }) ?? 0
@@ -31,8 +32,9 @@ struct TodayView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background { TicketBackdrop().ignoresSafeArea() }
         .sheet(item: $shareContext) { context in
-            ShareStudioSheet(context: context)
-                .presentationDetents([.fraction(0.78)])
+            ShareStudioSheet(context: context, sheetDetent: $shareSheetDetent)
+                .presentationDetents([.fraction(0.78), .large], selection: $shareSheetDetent)
+                .presentationContentInteraction(.resizes)
                 .presentationDragIndicator(.visible)
         }
         .onAppear {
@@ -90,6 +92,7 @@ struct TodayView: View {
 
     private func shareTicketButton(for card: TopicCard) -> some View {
         Button {
+            shareSheetDetent = .fraction(0.78)
             shareContext = ShareStudioContext(
                 card: card,
                 tone: store.selectedTone,
