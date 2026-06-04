@@ -19,9 +19,9 @@ final class AppStore: ObservableObject {
     private static let legacyMigrationKey = "Smalltalk.PersistedEnvelope.v1.legacyMigrated"
     private static let persistenceKey = "\(legacyDefaultsKey).guest"
 
-    private let provider: PracticeProvider
+    private var provider: PracticeProvider
 
-    init(provider: PracticeProvider = MockPracticeProvider()) {
+    init(provider: PracticeProvider = PracticeProviderFactory.make()) {
         self.provider = provider
         self.activeCardID = CardStore.shared.all.first?.id ?? ""
         Self.migrateLegacyIfNeeded()
@@ -142,6 +142,13 @@ final class AppStore: ObservableObject {
         selectTone(ToneStyle.allCases[resolved])
     }
 
+    #if DEBUG
+    func reloadPracticeProvider() {
+        provider = PracticeProviderFactory.make()
+        resetPracticeContext()
+    }
+    #endif
+
     var currentFeedbackSummary: String? {
         currentPracticeSession?.feedbackSummary
     }
@@ -165,9 +172,10 @@ final class AppStore: ObservableObject {
         await startPractice(for: card)
     }
 
-    func sendPracticeMessage(_ text: String) async {
+    @discardableResult
+    func sendPracticeMessage(_ text: String) async -> PracticeMessage? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard trimmed.isEmpty == false, let card = activeCard else { return }
+        guard trimmed.isEmpty == false, let card = activeCard else { return nil }
 
         var liveSession = currentPracticeSession
 
@@ -176,7 +184,7 @@ final class AppStore: ObservableObject {
             liveSession = currentPracticeSession
         }
 
-        guard var session = liveSession else { return }
+        guard var session = liveSession else { return nil }
 
         let userMessage = PracticeMessage(role: .user, text: trimmed)
         session.history.append(userMessage)
@@ -189,6 +197,7 @@ final class AppStore: ObservableObject {
         session.history.append(response.reply)
         session.feedbackSummary = response.feedbackHint
         setSession(session, markRecent: true)
+        return response.reply
     }
 
     private var currentPracticeSession: PracticeSession? {

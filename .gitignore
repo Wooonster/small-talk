@@ -1,6 +1,8 @@
 .DS_Store
 build/
 DerivedData/
+__pycache__/
+*.py[cod]
 
 *.xcuserstate
 **/xcuserdata/

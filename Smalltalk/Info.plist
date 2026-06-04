@@ -31,6 +31,10 @@
 	<true/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Smalltalk saves exported share posters to your photo library when you choose Save.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Smalltalk listens to your spoken practice line so it can turn it into a conversation turn.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Smalltalk transcribes your practice speech into local conversation text.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
