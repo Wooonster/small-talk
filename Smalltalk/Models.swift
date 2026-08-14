@@ -250,6 +250,40 @@ struct PracticeSession: Identifiable, Codable, Hashable {
     let tone: ToneStyle
     var history: [PracticeMessage]
     var feedbackSummary: String?
+    var updatedAt: Date
+
+    enum CodingKeys: String, CodingKey {
+        case id, cardId, scene, tone, history, feedbackSummary, updatedAt
+    }
+
+    init(
+        id: UUID = UUID(),
+        cardId: String,
+        scene: SceneType,
+        tone: ToneStyle,
+        history: [PracticeMessage] = [],
+        feedbackSummary: String? = nil,
+        updatedAt: Date = Date()
+    ) {
+        self.id = id
+        self.cardId = cardId
+        self.scene = scene
+        self.tone = tone
+        self.history = history
+        self.feedbackSummary = feedbackSummary
+        self.updatedAt = updatedAt
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        cardId = try container.decode(String.self, forKey: .cardId)
+        scene = try container.decode(SceneType.self, forKey: .scene)
+        tone = try container.decode(ToneStyle.self, forKey: .tone)
+        history = try container.decode([PracticeMessage].self, forKey: .history)
+        feedbackSummary = try container.decodeIfPresent(String.self, forKey: .feedbackSummary)
+        updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt) ?? .distantPast
+    }
 }
 
 struct SavedState: Codable, Hashable {
@@ -263,11 +297,66 @@ struct PracticeResponse: Hashable {
     let feedbackHint: String?
 }
 
+enum PersistenceSchema {
+    static let currentVersion = 2
+    static let keyPrefix = "Smalltalk.PersistedEnvelope"
+    static let legacyUnscopedKey = "Smalltalk.PersistedEnvelope.v1"
+    static let legacyGuestKey = "Smalltalk.PersistedEnvelope.v1.guest"
+    static let legacyV1MigrationKey = "Smalltalk.PersistedEnvelope.v1.legacyMigrated"
+    static let v2MigrationKey = "Smalltalk.PersistedEnvelope.v2.migrated"
+
+    static func persistenceKey(for userID: String?) -> String {
+        "\(keyPrefix).v\(currentVersion).\(userID ?? "guest")"
+    }
+
+    static func legacyScopedKey(for userID: String?) -> String {
+        "\(legacyUnscopedKey).\(userID ?? "guest")"
+    }
+}
+
 struct PersistedEnvelope: Codable {
+    var schemaVersion: Int
     var savedState: SavedState
     var practiceSessions: [PracticeSession]
     var dailyCardID: String?
     var dailyCardDate: String?
+    var currentPracticeSessionID: UUID?
+
+    enum CodingKeys: String, CodingKey {
+        case schemaVersion, savedState, practiceSessions, dailyCardID, dailyCardDate, currentPracticeSessionID
+    }
+
+    init(
+        schemaVersion: Int = PersistenceSchema.currentVersion,
+        savedState: SavedState = SavedState(),
+        practiceSessions: [PracticeSession] = [],
+        dailyCardID: String? = nil,
+        dailyCardDate: String? = nil,
+        currentPracticeSessionID: UUID? = nil
+    ) {
+        self.schemaVersion = schemaVersion
+        self.savedState = savedState
+        self.practiceSessions = practiceSessions
+        self.dailyCardID = dailyCardID
+        self.dailyCardDate = dailyCardDate
+        self.currentPracticeSessionID = currentPracticeSessionID
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        schemaVersion = try container.decodeIfPresent(Int.self, forKey: .schemaVersion) ?? 1
+        savedState = try container.decode(SavedState.self, forKey: .savedState)
+        practiceSessions = try container.decodeIfPresent([PracticeSession].self, forKey: .practiceSessions) ?? []
+        dailyCardID = try container.decodeIfPresent(String.self, forKey: .dailyCardID)
+        dailyCardDate = try container.decodeIfPresent(String.self, forKey: .dailyCardDate)
+        currentPracticeSessionID = try container.decodeIfPresent(UUID.self, forKey: .currentPracticeSessionID)
+    }
+}
+
+struct PracticeSessionExportDocument: Codable {
+    var schemaVersion: Int
+    var exportedAt: Date
+    var sessions: [PracticeSession]
 }
 
 struct TrendingTopic: Identifiable, Codable, Hashable {

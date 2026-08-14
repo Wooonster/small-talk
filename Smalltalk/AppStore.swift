@@ -15,16 +15,17 @@ final class AppStore: ObservableObject {
     @Published var isPracticeLoading = false
     @Published var dailyCardDate: String = ""
 
-    private static let legacyDefaultsKey = "Smalltalk.PersistedEnvelope.v1"
-    private static let legacyMigrationKey = "Smalltalk.PersistedEnvelope.v1.legacyMigrated"
-    private static let persistenceKey = "\(legacyDefaultsKey).guest"
-
+    private var persistence: PersistenceStore
     private var provider: PracticeProvider
 
-    init(provider: PracticeProvider = PracticeProviderFactory.make()) {
+    init(
+        provider: PracticeProvider = PracticeProviderFactory.make(),
+        defaults: UserDefaults = .standard,
+        userID: String? = nil
+    ) {
         self.provider = provider
+        self.persistence = PersistenceStore(defaults: defaults, userID: userID)
         self.activeCardID = CardStore.shared.all.first?.id ?? ""
-        Self.migrateLegacyIfNeeded()
         load()
 
         if activeCardID.isEmpty {
@@ -38,19 +39,7 @@ final class AppStore: ObservableObject {
     }
 
     static func migrateLegacyIfNeeded(defaults: UserDefaults = .standard) {
-        guard defaults.bool(forKey: legacyMigrationKey) == false else { return }
-
-        let legacyKey = legacyDefaultsKey
-        let guestKey = persistenceKey
-
-        if let legacyData = defaults.data(forKey: legacyKey) {
-            if defaults.data(forKey: guestKey) == nil {
-                defaults.set(legacyData, forKey: guestKey)
-            }
-            defaults.removeObject(forKey: legacyKey)
-        }
-
-        defaults.set(true, forKey: legacyMigrationKey)
+        PersistenceStore.migrateLegacyIfNeeded(defaults: defaults, userID: nil)
     }
 
     private func resolveDailyCard() -> String {
@@ -157,6 +146,31 @@ final class AppStore: ObservableObject {
         cards.first(where: { $0.id == session.cardId })
     }
 
+    func resume(_ session: PracticeSession) {
+        guard let card = sessionCard(for: session) else { return }
+        activeCardID = card.id
+        rememberCard(card.id)
+        selectedTone = session.tone
+        currentPracticeSessionID = session.id
+        currentPracticeMessages = session.history
+        selectedTab = .practice
+        persist()
+    }
+
+    func deletePracticeSession(_ id: UUID) {
+        practiceSessions.removeAll { $0.id == id }
+        savedState.recentPracticeIDs.removeAll { $0 == id }
+        if currentPracticeSessionID == id {
+            resetPracticeContext()
+        }
+        persist()
+    }
+
+    func exportPracticeSessions(_ sessions: [PracticeSession]? = nil) throws -> Data {
+        let payload = sessions ?? practiceSessions
+        return try persistence.exportJSON(sessions: payload)
+    }
+
     func preparePractice() async {
         guard let card = activeCard else { return }
 
@@ -169,6 +183,21 @@ final class AppStore: ObservableObject {
             return
         }
 
+        if let existing = mostRecentSession(cardId: card.id, tone: selectedTone),
+           existing.history.isEmpty == false
+        {
+            currentPracticeSessionID = existing.id
+            currentPracticeMessages = existing.history
+            persist()
+            return
+        }
+
+        await startPractice(for: card)
+    }
+
+    func startFreshPractice() async {
+        guard let card = activeCard else { return }
+        resetPracticeContext()
         await startPractice(for: card)
     }
 
@@ -205,6 +234,13 @@ final class AppStore: ObservableObject {
         return practiceSessions.first(where: { $0.id == currentPracticeSessionID })
     }
 
+    private func mostRecentSession(cardId: String, tone: ToneStyle) -> PracticeSession? {
+        practiceSessions
+            .filter { $0.cardId == cardId && $0.tone == tone }
+            .sorted { $0.updatedAt > $1.updatedAt }
+            .first
+    }
+
     private func startPractice(for card: TopicCard) async {
         isPracticeLoading = true
         let session = await provider.startSession(card: card, tone: selectedTone)
@@ -218,6 +254,9 @@ final class AppStore: ObservableObject {
     }
 
     private func setSession(_ session: PracticeSession, markRecent: Bool) {
+        var session = session
+        session.updatedAt = Date()
+
         if let index = practiceSessions.firstIndex(where: { $0.id == session.id }) {
             practiceSessions[index] = session
         } else {
@@ -230,7 +269,6 @@ final class AppStore: ObservableObject {
         if markRecent {
             savedState.recentPracticeIDs.removeAll(where: { $0 == session.id })
             savedState.recentPracticeIDs.insert(session.id, at: 0)
-            savedState.recentPracticeIDs = Array(savedState.recentPracticeIDs.prefix(8))
         }
 
         persist()
@@ -239,36 +277,22 @@ final class AppStore: ObservableObject {
     private func rememberCard(_ id: String) {
         savedState.recentCardIDs.removeAll(where: { $0 == id })
         savedState.recentCardIDs.insert(id, at: 0)
-        savedState.recentCardIDs = Array(savedState.recentCardIDs.prefix(12))
         persist()
     }
 
     private func load() {
-        guard
-            let data = UserDefaults.standard.data(forKey: Self.persistenceKey),
-            let decoded = try? JSONDecoder().decode(PersistedEnvelope.self, from: data)
-        else {
-            savedState = SavedState()
-            practiceSessions = []
-            let resolved = resolveDailyCard()
-            activeCardID = resolved
-            dailyCardDate = {
-                let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
-                return f.string(from: Date())
-            }()
-            resetPracticeContext()
-            persist()
-            return
-        }
-
-        savedState = decoded.savedState
-        practiceSessions = decoded.practiceSessions
+        let envelope = persistence.load()
+        savedState = envelope.savedState
+        practiceSessions = envelope.practiceSessions
+        currentPracticeSessionID = envelope.currentPracticeSessionID
+        currentPracticeMessages = currentPracticeSession?.history ?? []
 
         let resolvedDaily = resolveDailyCard()
         activeCardID = resolvedDaily
         dailyCardDate = {
-            let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
-            return f.string(from: Date())
+            let formatter = DateFormatter()
+            formatter.dateFormat = "yyyy-MM-dd"
+            return formatter.string(from: Date())
         }()
     }
 
@@ -277,14 +301,14 @@ final class AppStore: ObservableObject {
         formatter.dateFormat = "yyyy-MM-dd"
         let today = formatter.string(from: Date())
         let envelope = PersistedEnvelope(
+            schemaVersion: PersistenceSchema.currentVersion,
             savedState: savedState,
             practiceSessions: practiceSessions,
             dailyCardID: activeCardID,
-            dailyCardDate: today
+            dailyCardDate: today,
+            currentPracticeSessionID: currentPracticeSessionID
         )
-        guard let data = try? JSONEncoder().encode(envelope) else { return }
-        UserDefaults.standard.set(data, forKey: Self.persistenceKey)
-
+        persistence.save(envelope)
         WidgetCenter.shared.reloadAllTimelines()
     }
 }

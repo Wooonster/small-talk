@@ -1,0 +1,1209 @@
+{
+  "version": 1,
+  "tags": [
+    {
+      "id": "Beauty",
+      "label": {
+        "en": "Beauty",
+        "zhCN": "美妆"
+      }
+    },
+    {
+      "id": "Climate",
+      "label": {
+        "en": "Climate",
+        "zhCN": "气候"
+      }
+    },
+    {
+      "id": "Culture",
+      "label": {
+        "en": "Culture",
+        "zhCN": "文化"
+      }
+    },
+    {
+      "id": "Entertainment",
+      "label": {
+        "en": "Entertainment",
+        "zhCN": "娱乐"
+      }
+    },
+    {
+      "id": "Family",
+      "label": {
+        "en": "Family",
+        "zhCN": "家庭"
+      }
+    },
+    {
+      "id": "Fashion",
+      "label": {
+        "en": "Fashion",
+        "zhCN": "时尚"
+      }
+    },
+    {
+      "id": "Food",
+      "label": {
+        "en": "Food",
+        "zhCN": "美食"
+      }
+    },
+    {
+      "id": "Gaming",
+      "label": {
+        "en": "Gaming",
+        "zhCN": "游戏"
+      }
+    },
+    {
+      "id": "Health",
+      "label": {
+        "en": "Health",
+        "zhCN": "健康"
+      }
+    },
+    {
+      "id": "Lifestyle",
+      "label": {
+        "en": "Lifestyle",
+        "zhCN": "生活方式"
+      }
+    },
+    {
+      "id": "Money",
+      "label": {
+        "en": "Money",
+        "zhCN": "财经"
+      }
+    },
+    {
+      "id": "Music",
+      "label": {
+        "en": "Music",
+        "zhCN": "音乐"
+      }
+    },
+    {
+      "id": "Reddit",
+      "label": {
+        "en": "Reddit",
+        "zhCN": "Reddit"
+      }
+    },
+    {
+      "id": "Shopping",
+      "label": {
+        "en": "Shopping",
+        "zhCN": "购物"
+      }
+    },
+    {
+      "id": "Sports",
+      "label": {
+        "en": "Sports",
+        "zhCN": "体育"
+      }
+    },
+    {
+      "id": "Tech",
+      "label": {
+        "en": "Tech",
+        "zhCN": "科技"
+      }
+    },
+    {
+      "id": "Travel",
+      "label": {
+        "en": "Travel",
+        "zhCN": "旅行"
+      }
+    },
+    {
+      "id": "Wellness",
+      "label": {
+        "en": "Wellness",
+        "zhCN": "身心健康"
+      }
+    },
+    {
+      "id": "Work",
+      "label": {
+        "en": "Work",
+        "zhCN": "职场"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "x-lol-fanfest-2026",
+      "headline": {
+        "en": "League of Legends fan fest chatter",
+        "zhCN": "英雄联盟粉丝节刷屏"
+      },
+      "teaser": {
+        "en": "X trends are full of day-one clips, cosplay notes, and watch-party reactions.",
+        "zhCN": "X 上满是首日片段、Cosplay 现场和观赛派对反应。"
+      },
+      "tags": [
+        "Gaming",
+        "Culture"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Do esports events feel more like sports now, or still like fandom culture?",
+        "translation": "你觉得电竞活动现在更像体育赛事，还是仍然更像粉丝文化？"
+      }
+    },
+    {
+      "id": "x-colbert-late-night",
+      "headline": {
+        "en": "Late-night monologues are back in the group chat",
+        "zhCN": "深夜脱口秀又回到了群聊"
+      },
+      "teaser": {
+        "en": "Colbert and late-night TV names were high on the X trend list.",
+        "zhCN": "科尔伯特等深夜节目人物登上 X 热榜。"
+      },
+      "tags": [
+        "Culture",
+        "Entertainment"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Do you still watch late-night clips, or only see the best bits online?",
+        "translation": "你还会看完整深夜节目，还是只在网上刷精彩片段？"
+      }
+    },
+    {
+      "id": "x-kyle-busch-nascar",
+      "headline": {
+        "en": "NASCAR driver talk is everywhere",
+        "zhCN": "NASCAR 车手话题到处都是"
+      },
+      "teaser": {
+        "en": "Kyle Busch, Rowdy, Dale Earnhardt, and Watkins Glen were all moving through X trends.",
+        "zhCN": "凯尔·布施、Rowdy、Dale Earnhardt 和 Watkins Glen 等关键词持续升温。"
+      },
+      "tags": [
+        "Sports",
+        "Culture"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Are motorsports fun because of the race, the personalities, or the nostalgia?",
+        "translation": "赛车好看在比赛本身、车手个性，还是那份怀旧感？"
+      }
+    },
+    {
+      "id": "x-josh-hart-knicks",
+      "headline": {
+        "en": "NBA playoff player discourse",
+        "zhCN": "NBA 季后赛球员讨论升温"
+      },
+      "teaser": {
+        "en": "Josh Hart, Mikal Bridges, Brunson, and Knicks tags kept appearing in X's US trends.",
+        "zhCN": "Josh Hart、Mikal Bridges、Brunson 和尼克斯相关标签反复出现在美国 X 热榜。"
+      },
+      "tags": [
+        "Sports"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Are playoff fans harder on role players or stars?",
+        "translation": "季后赛球迷对角色球员更苛刻，还是对球星更苛刻？"
+      }
+    },
+    {
+      "id": "x-the-cure",
+      "headline": {
+        "en": "The Cure trend revival",
+        "zhCN": "The Cure 再次翻红"
+      },
+      "teaser": {
+        "en": "Music nostalgia and fan reactions pushed The Cure into the current X trend timeline.",
+        "zhCN": "怀旧情绪和粉丝讨论把 The Cure 推回 X 热门时间线。"
+      },
+      "tags": [
+        "Music",
+        "Culture"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "What older band still feels surprisingly current to you?",
+        "translation": "哪支老乐队至今仍让你觉得很当下？"
+      }
+    },
+    {
+      "id": "x-nathan-lane",
+      "headline": {
+        "en": "Nathan Lane appreciation wave",
+        "zhCN": "Nathan Lane 迎来一波好评"
+      },
+      "teaser": {
+        "en": "A theater and screen favorite resurfaced in social conversation.",
+        "zhCN": "这位舞台与银幕上的老熟人再次成为社交媒体话题。"
+      },
+      "tags": [
+        "Entertainment",
+        "Culture"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Which actor can make you trust a show just by being in it?",
+        "translation": "有没有哪位演员，光是出现在卡司里就能让你放心追？"
+      }
+    },
+    {
+      "id": "x-critical-role-spoilers",
+      "headline": {
+        "en": "Spoiler etiquette for fandoms",
+        "zhCN": "粉丝圈又在讨论剧透礼仪"
+      },
+      "teaser": {
+        "en": "Critical Role spoiler tags trended as viewers reacted in real time.",
+        "zhCN": "Critical Role 的剧透标签随着观众实时反应登上趋势。"
+      },
+      "tags": [
+        "Gaming",
+        "Entertainment"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Do spoiler rules make fandom better, or do they make everyone tense?",
+        "translation": "剧透规则让粉丝社区更友好，还是让所有人更紧张？"
+      }
+    },
+    {
+      "id": "x-destiny-game",
+      "headline": {
+        "en": "Destiny players are debating the next move",
+        "zhCN": "Destiny 玩家争论下一步"
+      },
+      "teaser": {
+        "en": "Destiny and Bungie both landed in the US X trend stream.",
+        "zhCN": "Destiny 和 Bungie 双双进入美国 X 热门话题。"
+      },
+      "tags": [
+        "Gaming",
+        "Tech"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "What keeps people loyal to a game even when they're constantly arguing about it?",
+        "translation": "一款游戏明明总被玩家吐槽，为什么大家还是愿意留下？"
+      }
+    },
+    {
+      "id": "x-olivia-rodrigo",
+      "headline": {
+        "en": "Olivia Rodrigo fandom check-in",
+        "zhCN": "Olivia Rodrigo 粉丝近况更新"
+      },
+      "teaser": {
+        "en": "Pop fandom reactions pushed Olivia Rodrigo into the day's X trends.",
+        "zhCN": "粉丝反应把 Olivia Rodrigo 推上当日 X 热榜。"
+      },
+      "tags": [
+        "Music",
+        "Culture"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "What artist feels like they own a very specific mood?",
+        "translation": "哪位歌手仿佛独占了一种特别具体的情绪？"
+      }
+    },
+    {
+      "id": "x-paul-mccartney",
+      "headline": {
+        "en": "Paul McCartney nostalgia moment",
+        "zhCN": "Paul McCartney 引发怀旧"
+      },
+      "teaser": {
+        "en": "A classic music name resurfaced alongside other entertainment trends.",
+        "zhCN": "这位经典音乐人物与其他娱乐话题一起重回热榜。"
+      },
+      "tags": [
+        "Music",
+        "Culture"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Do legacy artists hit differently live, or is the recording the real magic?",
+        "translation": "传奇音乐人的现场更有魔力，还是录音作品才是精髓？"
+      }
+    },
+    {
+      "id": "x-marathon-bungie",
+      "headline": {
+        "en": "Marathon and Bungie debate",
+        "zhCN": "Marathon 与 Bungie 引发争论"
+      },
+      "teaser": {
+        "en": "Gaming timelines are weighing what players expect from Bungie's Marathon.",
+        "zhCN": "游戏圈正在衡量玩家究竟期待 Bungie 的 Marathon 成为什么。"
+      },
+      "tags": [
+        "Gaming",
+        "Tech"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "How much patience do you have for a game that needs time to find itself?",
+        "translation": "你愿意给一款还在寻找方向的游戏多少耐心？"
+      }
+    },
+    {
+      "id": "x-warframe",
+      "headline": {
+        "en": "Warframe community buzz",
+        "zhCN": "Warframe 社区再度活跃"
+      },
+      "teaser": {
+        "en": "Warframe reappeared in X trends as long-running game communities compared notes.",
+        "zhCN": "Warframe 重回 X 热榜，长期运营游戏的社区开始交换心得。"
+      },
+      "tags": [
+        "Gaming"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "What makes a long-running game feel welcoming instead of impossible to enter?",
+        "translation": "一款运营多年的游戏，怎样才能让新人感到欢迎而不是无从下手？"
+      }
+    },
+    {
+      "id": "x-sol-crypto",
+      "headline": {
+        "en": "Crypto ticker small talk",
+        "zhCN": "加密货币行情又成闲聊话题"
+      },
+      "teaser": {
+        "en": "$SOL appeared in the trend list, keeping crypto price chatter alive.",
+        "zhCN": "$SOL 登上趋势榜，让加密货币价格讨论继续升温。"
+      },
+      "tags": [
+        "Tech",
+        "Money"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Do crypto conversations feel more like tech talk or market gossip now?",
+        "translation": "现在聊加密货币，更像聊技术还是聊市场八卦？"
+      }
+    },
+    {
+      "id": "x-daylight-time",
+      "headline": {
+        "en": "Standard time versus daylight time",
+        "zhCN": "标准时间还是夏令时"
+      },
+      "teaser": {
+        "en": "Time-change language popped up again in US X trends.",
+        "zhCN": "美国 X 热榜又出现了关于调时制的讨论。"
+      },
+      "tags": [
+        "Lifestyle"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Would you rather keep brighter evenings or easier mornings all year?",
+        "translation": "如果全年二选一，你更想要明亮的傍晚还是轻松的早晨？"
+      }
+    },
+    {
+      "id": "x-sepsis-awareness",
+      "headline": {
+        "en": "Health awareness in the trend list",
+        "zhCN": "健康意识话题进入热榜"
+      },
+      "teaser": {
+        "en": "Sepsis surfaced as a public-health keyword among entertainment and sports trends.",
+        "zhCN": "败血症在娱乐和体育关键词之间成为公共健康热词。"
+      },
+      "tags": [
+        "Health",
+        "Culture"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Do health awareness posts online ever change what you remember to watch for?",
+        "translation": "网上的健康科普会真的改变你平时留意的症状吗？"
+      }
+    },
+    {
+      "id": "x-hooters-brand",
+      "headline": {
+        "en": "Restaurant brand nostalgia",
+        "zhCN": "餐饮品牌怀旧潮"
+      },
+      "teaser": {
+        "en": "Hooters trending sparked a familiar mix of business, nostalgia, and pop-culture takes.",
+        "zhCN": "Hooters 登上趋势后，商业、怀旧和流行文化观点再次混在一起。"
+      },
+      "tags": [
+        "Food",
+        "Culture"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Which restaurant brand feels most tied to a specific era?",
+        "translation": "哪个餐饮品牌最让你想到某个特定年代？"
+      }
+    },
+    {
+      "id": "x-chevron-energy",
+      "headline": {
+        "en": "Energy companies in everyday headlines",
+        "zhCN": "能源公司进入日常头条"
+      },
+      "teaser": {
+        "en": "Chevron appeared in X trends, giving people another opening into gas, prices, and climate talk.",
+        "zhCN": "Chevron 出现在 X 热榜，让油价、生活成本和气候话题再次有了入口。"
+      },
+      "tags": [
+        "Money",
+        "Climate"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Do you avoid energy-price conversations, or are they unavoidable now?",
+        "translation": "你会避开能源价格的话题，还是觉得现在根本避不开？"
+      }
+    },
+    {
+      "id": "x-plane-travel",
+      "headline": {
+        "en": "Air travel anxiety and plane stories",
+        "zhCN": "飞行焦虑与旅行故事刷屏"
+      },
+      "teaser": {
+        "en": "Plane appeared in the US trend list, which always turns into travel-story fuel.",
+        "zhCN": "“飞机”进入美国趋势榜，很快又变成大家分享旅行故事的素材。"
+      },
+      "tags": [
+        "Travel",
+        "Lifestyle"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Are you calm on flights, or do you need a whole routine to get through them?",
+        "translation": "你坐飞机很淡定，还是需要一整套固定流程才能安心？"
+      }
+    },
+    {
+      "id": "x-letterman-colbert",
+      "headline": {
+        "en": "Late-night lineage talk",
+        "zhCN": "深夜节目新旧主持人之争"
+      },
+      "teaser": {
+        "en": "Letterman and Colbert appearing together revived old-versus-new late-night comparisons.",
+        "zhCN": "Letterman 和 Colbert 同时出现，让新旧深夜节目的比较再度升温。"
+      },
+      "tags": [
+        "Entertainment"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Who was the late-night host people quoted most when you were growing up?",
+        "translation": "你成长时，大家最常引用哪位深夜节目主持人？"
+      }
+    },
+    {
+      "id": "x-pumas-football",
+      "headline": {
+        "en": "Pumas and global football chatter",
+        "zhCN": "Pumas 带动全球足球讨论"
+      },
+      "teaser": {
+        "en": "International football names kept mixing into the US trend stack.",
+        "zhCN": "国际足球相关人物与球队持续混入美国趋势榜。"
+      },
+      "tags": [
+        "Sports",
+        "Culture"
+      ],
+      "sourceLabel": "X · trends24",
+      "ageDays": 0,
+      "suggestedOpener": {
+        "text": "Do you follow teams, players, or just big matches when football gets loud online?",
+        "translation": "网上足球话题热闹起来时，你会追球队、球员，还是只看大赛？"
+      }
+    },
+    {
+      "id": "reddit-nba-playoffs",
+      "headline": {
+        "en": "NBA playoff daily arguments",
+        "zhCN": "NBA 季后赛每日争论"
+      },
+      "teaser": {
+        "en": "Team subs and playoff threads kept daily discussion active across Reddit.",
+        "zhCN": "各队板块和季后赛讨论串让 Reddit 每天都有新观点。"
+      },
+      "tags": [
+        "Sports",
+        "Reddit"
+      ],
+      "sourceLabel": "Reddit · r/nba",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "What makes playoff discourse fun instead of exhausting?",
+        "translation": "怎样的季后赛讨论会让你觉得有趣，而不是疲惫？"
+      }
+    },
+    {
+      "id": "reddit-timberwolves-thread",
+      "headline": {
+        "en": "Timberwolves fans process the week",
+        "zhCN": "森林狼球迷消化这一周"
+      },
+      "teaser": {
+        "en": "A May 20 daily thread kept fans trading playoff takes and player frustrations.",
+        "zhCN": "5 月 20 日的日常讨论串里，球迷继续交换季后赛看法和对球员的挫败感。"
+      },
+      "tags": [
+        "Sports",
+        "Reddit"
+      ],
+      "sourceLabel": "Reddit · r/timberwolves",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Do local team threads feel like therapy during the playoffs?",
+        "translation": "季后赛期间，本地球队讨论串会不会像集体心理辅导？"
+      }
+    },
+    {
+      "id": "reddit-nuggets-thread",
+      "headline": {
+        "en": "Nuggets playoff watch party energy",
+        "zhCN": "掘金季后赛观赛派对"
+      },
+      "teaser": {
+        "en": "Reddit's Nuggets community hosted another playoff discussion thread this week.",
+        "zhCN": "Reddit 的掘金社区本周又开了一条季后赛讨论串。"
+      },
+      "tags": [
+        "Sports",
+        "Reddit"
+      ],
+      "sourceLabel": "Reddit · r/denvernuggets",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Would you rather watch a tense game alone or in a loud fan thread?",
+        "translation": "你更愿意独自看一场紧张比赛，还是和喧闹的球迷讨论串一起看？"
+      }
+    },
+    {
+      "id": "reddit-celtics-thread",
+      "headline": {
+        "en": "Celtics fans compare injuries and expectations",
+        "zhCN": "凯尔特人球迷讨论伤病与期待"
+      },
+      "teaser": {
+        "en": "A May 20 Celtics daily thread mixed roster talk with playoff anxiety.",
+        "zhCN": "5 月 20 日的凯尔特人日常讨论，把阵容话题和季后赛焦虑混在了一起。"
+      },
+      "tags": [
+        "Sports",
+        "Reddit"
+      ],
+      "sourceLabel": "Reddit · r/bostonceltics",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Do fan communities get more realistic or more dramatic after injuries?",
+        "translation": "球队遭遇伤病后，球迷社区会变得更现实还是更戏剧化？"
+      }
+    },
+    {
+      "id": "reddit-games-moderation",
+      "headline": {
+        "en": "Game communities talk moderation",
+        "zhCN": "游戏社区重新讨论版规"
+      },
+      "teaser": {
+        "en": "A fresh r/Games state-of-the-subreddit thread put community rules back in focus.",
+        "zhCN": "r/Games 最新社区状态帖让管理规则再次成为焦点。"
+      },
+      "tags": [
+        "Gaming",
+        "Reddit"
+      ],
+      "sourceLabel": "Reddit · r/Games",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "What kind of rules make an online community better without making it boring?",
+        "translation": "什么样的规则能让线上社区更好，又不会变得无聊？"
+      }
+    },
+    {
+      "id": "reddit-wallstreet-nightly",
+      "headline": {
+        "en": "Retail investors keep the nightly thread alive",
+        "zhCN": "散户投资者守着夜间讨论串"
+      },
+      "teaser": {
+        "en": "Market-watch communities are still using daily threads to trade reactions in real time.",
+        "zhCN": "市场观察社区仍用每日讨论串实时交换行情反应。"
+      },
+      "tags": [
+        "Money",
+        "Reddit"
+      ],
+      "sourceLabel": "Reddit · r/thewallstreet",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Would you trust a finance take more from a friend, an analyst, or a comment thread?",
+        "translation": "朋友、分析师和评论区的财经观点，你更信谁？"
+      }
+    },
+    {
+      "id": "reddit-rddt-stock",
+      "headline": {
+        "en": "Reddit talks about Reddit stock",
+        "zhCN": "Reddit 上的人在聊 Reddit 股票"
+      },
+      "teaser": {
+        "en": "The RDDT discussion thread kept the platform's own stock in the conversation.",
+        "zhCN": "RDDT 讨论串让平台自己的股票持续成为社区话题。"
+      },
+      "tags": [
+        "Money",
+        "Tech",
+        "Reddit"
+      ],
+      "sourceLabel": "Reddit · r/redditstock",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Is it weird when a community becomes a company people trade?",
+        "translation": "一个社区变成可以交易的上市公司，会让你觉得奇怪吗？"
+      }
+    },
+    {
+      "id": "reddit-ai-llm-moderation",
+      "headline": {
+        "en": "AI discussion fatigue in programming spaces",
+        "zhCN": "程序员社区的 AI 话题疲劳"
+      },
+      "teaser": {
+        "en": "Developer communities are still negotiating how much AI and LLM content belongs there.",
+        "zhCN": "开发者社区仍在协商，AI 与 LLM 内容到底该占多大比重。"
+      },
+      "tags": [
+        "Tech",
+        "Reddit"
+      ],
+      "sourceLabel": "Reddit · r/programming",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Are people tired of AI talk, or just tired of low-effort AI talk?",
+        "translation": "大家是厌倦了 AI，还是只厌倦低质量的 AI 内容？"
+      }
+    },
+    {
+      "id": "reddit-ai-search-content",
+      "headline": {
+        "en": "AI answers and Reddit content",
+        "zhCN": "AI 答案与 Reddit 内容"
+      },
+      "teaser": {
+        "en": "Recent research and discussion kept circling how AI search changes visits back to Reddit.",
+        "zhCN": "近期研究和讨论持续关注 AI 搜索如何改变用户回访 Reddit 的方式。"
+      },
+      "tags": [
+        "Tech",
+        "Culture",
+        "Reddit"
+      ],
+      "sourceLabel": "Reddit · AI search",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Do you care where an AI answer got its source if the answer is useful?",
+        "translation": "只要答案有用，你会在意 AI 的信息来源吗？"
+      }
+    },
+    {
+      "id": "reddit-digg-reboot",
+      "headline": {
+        "en": "Digg nostalgia meets the AI-era web",
+        "zhCN": "Digg 怀旧遇上 AI 时代网络"
+      },
+      "teaser": {
+        "en": "Search results around social platforms surfaced Digg's 2026 reboot and community-building pitch.",
+        "zhCN": "围绕社交平台的搜索结果提到 Digg 在 2026 年重启，以及它重建社区的主张。"
+      },
+      "tags": [
+        "Tech",
+        "Culture"
+      ],
+      "sourceLabel": "Reddit/Web",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Could an old social app come back if it promised calmer communities?",
+        "translation": "如果一个老牌社交应用承诺更平静的社区，你会愿意回去吗？"
+      }
+    },
+    {
+      "id": "xhs-618-outdoor",
+      "headline": {
+        "en": "618 outdoor gear planning",
+        "zhCN": "618 户外装备计划"
+      },
+      "teaser": {
+        "en": "Xiaohongshu 618 reports point to outdoor gear, destinations, and practical buying guides as high-interest areas.",
+        "zhCN": "小红书 618 报告显示，户外装备、目的地和实用购买指南都是高兴趣领域。"
+      },
+      "tags": [
+        "Lifestyle",
+        "Shopping"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Are you more likely to buy outdoor gear for a real plan or an imagined future trip?",
+        "translation": "你买户外装备更多是为了真实计划，还是想象中的下一次旅行？"
+      }
+    },
+    {
+      "id": "xhs-sunscreen-jackets",
+      "headline": {
+        "en": "Sunscreen clothing gets stylish",
+        "zhCN": "防晒衣开始兼顾时髦"
+      },
+      "teaser": {
+        "en": "Reports highlight sun-protective clothing shifting from pure function to outfit-driven content.",
+        "zhCN": "报告显示，防晒服饰正从纯功能单品转向穿搭内容。"
+      },
+      "tags": [
+        "Fashion",
+        "Wellness"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Would you wear sun-protective clothing if it looked like regular clothes?",
+        "translation": "如果防晒衣看起来和普通衣服一样，你会愿意穿吗？"
+      }
+    },
+    {
+      "id": "xhs-water-sports",
+      "headline": {
+        "en": "Water activities start peaking in May",
+        "zhCN": "五月玩水需求升温"
+      },
+      "teaser": {
+        "en": "May water-play demand appears in Xiaohongshu's outdoor category calendar.",
+        "zhCN": "小红书户外品类日历显示，玩水需求在五月进入高峰。"
+      },
+      "tags": [
+        "Travel",
+        "Lifestyle"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Are water activities relaxing to you, or mostly logistics?",
+        "translation": "对你来说，水上活动是放松，还是一连串后勤准备？"
+      }
+    },
+    {
+      "id": "xhs-yoga-wear",
+      "headline": {
+        "en": "Yoga wear as everyday clothing",
+        "zhCN": "瑜伽服成为日常穿搭"
+      },
+      "teaser": {
+        "en": "Yoga pants, sets, dopamine colors, and balletcore styling are appearing in shopping trend reports.",
+        "zhCN": "瑜伽裤、套装、多巴胺色和芭蕾风出现在购物趋势报告中。"
+      },
+      "tags": [
+        "Fashion",
+        "Wellness"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Do you think activewear became everyday wear because it's practical or because it signals a lifestyle?",
+        "translation": "运动服成为日常穿搭，是因为实用，还是因为代表某种生活方式？"
+      }
+    },
+    {
+      "id": "xhs-hyrox",
+      "headline": {
+        "en": "Hyrox curiosity grows",
+        "zhCN": "越来越多人好奇 Hyrox"
+      },
+      "teaser": {
+        "en": "Xiaohongshu sport reports describe Hyrox search interest moving from discovery to training and gear choices.",
+        "zhCN": "小红书运动报告显示，Hyrox 搜索正从了解项目走向训练和装备选择。"
+      },
+      "tags": [
+        "Sports",
+        "Wellness"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Would you ever sign up for a fitness event just to have a training goal?",
+        "translation": "你会为了给训练设一个目标，报名参加健身赛事吗？"
+      }
+    },
+    {
+      "id": "xhs-trail-running",
+      "headline": {
+        "en": "Trail running stays niche but intense",
+        "zhCN": "越野跑小众却热烈"
+      },
+      "teaser": {
+        "en": "Outdoor trend notes keep pointing to races, elite runners, and gear as trail-running hooks.",
+        "zhCN": "户外趋势持续把赛事、精英跑者和装备作为越野跑内容入口。"
+      },
+      "tags": [
+        "Sports",
+        "Travel"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Does trail running sound peaceful, punishing, or both?",
+        "translation": "越野跑听起来更宁静、更折磨，还是两者都有？"
+      }
+    },
+    {
+      "id": "xhs-pickleball",
+      "headline": {
+        "en": "Pickleball awareness keeps spreading",
+        "zhCN": "匹克球认知度继续上升"
+      },
+      "teaser": {
+        "en": "Ball-sport reports describe pickleball as a category still building recognition.",
+        "zhCN": "球类运动报告把匹克球描述为一个仍在建立大众认知的品类。"
+      },
+      "tags": [
+        "Sports",
+        "Lifestyle"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "What sport feels easiest to join as an adult beginner?",
+        "translation": "对成年初学者来说，哪项运动最容易加入？"
+      }
+    },
+    {
+      "id": "xhs-beach-outfits",
+      "headline": {
+        "en": "Beach travel outfits are driving searches",
+        "zhCN": "海边旅行穿搭带动搜索"
+      },
+      "teaser": {
+        "en": "Xiaohongshu fashion reports point to beach and travel scenes lifting dress and sun-care demand.",
+        "zhCN": "小红书时尚报告显示，海边与旅行场景正在拉动裙装和防晒需求。"
+      },
+      "tags": [
+        "Fashion",
+        "Travel"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Do you pack outfits around the destination, or just bring what is comfortable?",
+        "translation": "你会围绕目的地搭配行李，还是只带最舒服的衣服？"
+      }
+    },
+    {
+      "id": "xhs-summer-menswear",
+      "headline": {
+        "en": "Men's summer outfits get scene-specific",
+        "zhCN": "男士夏装越来越讲场景"
+      },
+      "teaser": {
+        "en": "Menswear trend notes say users are searching by occasion, not just item type.",
+        "zhCN": "男装趋势显示，用户开始按场合而不是只按单品搜索。"
+      },
+      "tags": [
+        "Fashion",
+        "Lifestyle"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Is it easier to dress well when you think about the occasion first?",
+        "translation": "先想清楚场合，会不会更容易穿得好看？"
+      }
+    },
+    {
+      "id": "xhs-summer-walks",
+      "headline": {
+        "en": "Walking and light outings as style prompts",
+        "zhCN": "散步与轻出行成为穿搭灵感"
+      },
+      "teaser": {
+        "en": "Search trends around walks, travel, and seasonal outings continue to shape outfit content.",
+        "zhCN": "散步、旅行和季节出行相关搜索持续塑造穿搭内容。"
+      },
+      "tags": [
+        "Lifestyle",
+        "Fashion"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "What's your ideal outfit for a long city walk?",
+        "translation": "长时间在城市里散步，你理想的穿搭是什么？"
+      }
+    },
+    {
+      "id": "xhs-camping-gear",
+      "headline": {
+        "en": "Camping gear advice stays useful",
+        "zhCN": "露营装备建议仍然实用"
+      },
+      "teaser": {
+        "en": "Outdoor reports point to equipment selection and practical education as strong camping content.",
+        "zhCN": "户外报告显示，装备选择和实用科普仍是强势露营内容。"
+      },
+      "tags": [
+        "Travel",
+        "Shopping"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Are you a minimalist camper or a prepared-for-everything camper?",
+        "translation": "你是极简露营派，还是万事俱备派？"
+      }
+    },
+    {
+      "id": "xhs-stream-crossing",
+      "headline": {
+        "en": "Creek hiking and water shoes",
+        "zhCN": "溯溪徒步与涉水鞋"
+      },
+      "teaser": {
+        "en": "Reports highlight creek hiking and water-shoe guidance as outdoor subtopics with newcomer interest.",
+        "zhCN": "报告强调，溯溪和涉水鞋指南正在吸引户外新手。"
+      },
+      "tags": [
+        "Travel",
+        "Shopping"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "What's one piece of gear that suddenly makes an outdoor plan feel possible?",
+        "translation": "哪件装备会让一个原本很难的户外计划突然变得可行？"
+      }
+    },
+    {
+      "id": "xhs-breathable-fabrics",
+      "headline": {
+        "en": "Cooling fabrics become a summer obsession",
+        "zhCN": "凉感面料成为夏日执念"
+      },
+      "teaser": {
+        "en": "Silk, cotton, quick-dry, and breathable materials are showing up as summer decision points.",
+        "zhCN": "丝绸、棉、速干和透气材质，正成为夏装决策重点。"
+      },
+      "tags": [
+        "Fashion",
+        "Wellness"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Do you buy summer clothes for the look first or the fabric first?",
+        "translation": "买夏装时，你先看款式还是先看面料？"
+      }
+    },
+    {
+      "id": "xhs-shopping-with-coupons",
+      "headline": {
+        "en": "618 coupon math enters the chat",
+        "zhCN": "618 优惠计算题上线"
+      },
+      "teaser": {
+        "en": "Shopping reports describe pre-seeding, mixed coupons, and timing as part of the seasonal buying ritual.",
+        "zhCN": "购物报告把提前种草、跨券组合和下单时机都视为季节性购物仪式。"
+      },
+      "tags": [
+        "Shopping",
+        "Money"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 1,
+      "suggestedOpener": {
+        "text": "Do big sale events make shopping smarter or more complicated?",
+        "translation": "大型促销让购物更聪明，还是更复杂？"
+      }
+    },
+    {
+      "id": "xhs-maternity-food",
+      "headline": {
+        "en": "Family food planning before big sales",
+        "zhCN": "大促前的家庭食品规划"
+      },
+      "teaser": {
+        "en": "Maternal and baby food reports frame 618 as an early planning window.",
+        "zhCN": "母婴食品报告把 618 视作提前规划的窗口。"
+      },
+      "tags": [
+        "Family",
+        "Shopping"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Do household purchases feel easier when you plan them in batches?",
+        "translation": "把家庭采购分批计划，会不会更轻松？"
+      }
+    },
+    {
+      "id": "xhs-rational-beauty",
+      "headline": {
+        "en": "Rational beauty replaces perfect beauty",
+        "zhCN": "“理性变美”取代“完美变美”"
+      },
+      "teaser": {
+        "en": "Recent Xiaohongshu observation pieces describe a move from expensive polish to practical, believable routines.",
+        "zhCN": "近期小红书观察文章描述，美容内容正从昂贵精致转向实用、可信的日常方案。"
+      },
+      "tags": [
+        "Beauty",
+        "Lifestyle"
+      ],
+      "sourceLabel": "XHS · lifestyle",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Do you trust beauty advice more when it sounds practical instead of aspirational?",
+        "translation": "当美妆建议更务实而不是只谈向往时，你会更信任它吗？"
+      }
+    },
+    {
+      "id": "xhs-summer-commute",
+      "headline": {
+        "en": "Commuting in heat becomes a style problem",
+        "zhCN": "高温通勤变成穿搭难题"
+      },
+      "teaser": {
+        "en": "Sun protection, breathable clothing, and office-ready outfits combine into an early-summer topic.",
+        "zhCN": "防晒、透气面料与办公室得体穿搭，组合成初夏热门话题。"
+      },
+      "tags": [
+        "Fashion",
+        "Work"
+      ],
+      "sourceLabel": "XHS · inferred",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "What's the hardest part of dressing for a hot commute and a cold office?",
+        "translation": "炎热通勤和冷气办公室之间，穿衣最难平衡的是什么？"
+      }
+    },
+    {
+      "id": "xhs-micro-vacations",
+      "headline": {
+        "en": "Micro-vacations and nearby escapes",
+        "zhCN": "微度假与附近出逃"
+      },
+      "teaser": {
+        "en": "Travel and shopping trends both point toward short, scene-specific outings rather than huge trips.",
+        "zhCN": "旅行与购物趋势都指向短途、具体场景的小出行，而非宏大远行。"
+      },
+      "tags": [
+        "Travel",
+        "Lifestyle"
+      ],
+      "sourceLabel": "XHS · inferred",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Would you rather take one big trip or several tiny escapes?",
+        "translation": "你更想进行一次大旅行，还是多次短暂出逃？"
+      }
+    },
+    {
+      "id": "xhs-outfit-ootd",
+      "headline": {
+        "en": "OOTD keeps turning products into scenes",
+        "zhCN": "OOTD 把商品放进真实场景"
+      },
+      "teaser": {
+        "en": "Fashion reports emphasize outfit posts as the way people evaluate items for real-life occasions.",
+        "zhCN": "时尚报告强调，人们通过穿搭帖判断一件单品是否适合真实生活场合。"
+      },
+      "tags": [
+        "Fashion",
+        "Culture"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Do outfit posts help you imagine using something, or do they just make everything look better?",
+        "translation": "穿搭帖真的能帮你想象一件东西怎么用，还是只是让一切看起来更好？"
+      }
+    },
+    {
+      "id": "xhs-male-self-shopping",
+      "headline": {
+        "en": "Men's self-shopping gets more identity-driven",
+        "zhCN": "男士自购更看重身份表达"
+      },
+      "teaser": {
+        "en": "Menswear reports separate gifting behavior from self-purchase driven by work image and subculture fit.",
+        "zhCN": "男装报告把送礼行为与自购区分开，后者更多受职场形象和亚文化归属驱动。"
+      },
+      "tags": [
+        "Fashion",
+        "Work"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Do you buy clothes to fit a role, a mood, or a community?",
+        "translation": "你买衣服是在适配一种角色、一种心情，还是一个群体？"
+      }
+    },
+    {
+      "id": "xhs-live-shopping",
+      "headline": {
+        "en": "Live shopping keeps its rhythm",
+        "zhCN": "直播购物保持自己的节奏"
+      },
+      "teaser": {
+        "en": "Xiaohongshu commerce reports describe daily livestreaming, appointment reminders, and repeat product storytelling.",
+        "zhCN": "小红书电商报告提到日播、预约提醒和重复讲解商品的运营节奏。"
+      },
+      "tags": [
+        "Shopping",
+        "Tech"
+      ],
+      "sourceLabel": "XHS · 618 report",
+      "ageDays": 2,
+      "suggestedOpener": {
+        "text": "Would you ever buy something from a live shopping stream, or does that feel too intense?",
+        "translation": "你会从直播间买东西，还是觉得那种氛围太有压力？"
+      }
+    }
+  ]
+}

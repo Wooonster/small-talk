@@ -10,7 +10,14 @@ This is a native SwiftUI iOS app. Full Xcode (not just Command Line Tools) is re
 2. Select an iPhone simulator target.
 3. Press Run (⌘R).
 
-There is no dedicated CI script, no Swift Package Manager dependencies, and no test suite yet. Use `xcodebuild` directly for local validation.
+Use `xcodebuild` for local validation:
+
+```sh
+xcodebuild -project Smalltalk.xcodeproj -scheme Smalltalk -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project Smalltalk.xcodeproj -scheme Smalltalk -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
+The Web client is not on `main`. It lives on the `web` branch. Local auth lives on `auth-enabled`.
 
 ## Architecture
 
@@ -18,15 +25,16 @@ The app uses a single `@StateObject` store (`AppStore`) passed down as a plain p
 
 **Core layer**
 
-- `Models.swift` — all value types: cards, practice sessions, saved state, auth models, and shared enums.
-- `AppStore.swift` — `@MainActor ObservableObject` owning app state. Persists `SavedState` and `PracticeSession` history to user-scoped `UserDefaults` keys via `PersistedEnvelope` (JSON-encoded).
-- `Data/CardStore.swift` — the static card catalog loaded at startup.
-- `Theme.swift` — `TicketPalette` color constants and any shared styling.
-- `AuthStore.swift` and `Auth/` — local-first auth state, Keychain session storage, mock auth, and SQLite-backed auth.
+- `Models.swift` — value types: cards, practice sessions, saved state, `PersistedEnvelope`, `PersistenceSchema`.
+- `Data/PersistenceStore.swift` — UserDefaults load/save, v1 → v2 migration, session caps, JSON export.
+- `AppStore.swift` — `@MainActor ObservableObject` owning app state. Practice history is capped and can be resumed, deleted, or exported.
+- `Data/CardStore.swift` / `Data/TrendingStore.swift` — catalogs from `shared/content/*.json`.
+- `Theme.swift` — `TicketPalette` color constants and shared styling.
 
 **Practice layer**
 
-- `PracticeProvider.swift` — `PracticeProvider` protocol with two async methods (`startSession`, `send`). Currently only `MockPracticeProvider` is implemented; a real AI provider would conform to this protocol.
+- `PracticeProvider.swift` — `PracticeProvider` protocol (`startSession`, `send`) with `MockPracticeProvider` and model-backed implementations.
+- `Views/Practice/` — Practice UI split across `PracticeView`, voice stage, transcript, dock, and debug settings.
 
 **Views** (`Views/`)
 
@@ -34,10 +42,8 @@ The app uses a single `@StateObject` store (`AppStore`) passed down as a plain p
 |---|---|
 | `TodayView.swift` | Today — flippable card, swipe navigation |
 | `ScenesView.swift` | Scenes — grid of `SceneType` contexts |
-| `PracticeView.swift` | Practice — chat-style conversation against `PracticeProvider` |
-| `SavedView.swift` | Saved — bookmarks, recent cards, recent sessions |
+| `Practice/PracticeView.swift` | Practice — voice/text conversation against `PracticeProvider` |
+| `SavedView.swift` | Saved — bookmarks, recent cards, practice resume/export/delete |
 | `TicketCardView.swift` | Shared ticket-style card component used across tabs |
 
-Auth entry views live under `Views/Auth/`. The app remains guest-first; sign-in is launched from the Saved tab instead of blocking first launch.
-
-Tab selection and active card are both controlled through `AppStore` (`selectedTab`, `activeCardID`). Navigating to a card from any tab calls `store.focus(on:tab:)`, which updates both and resets practice context.
+Tab selection and active card are both controlled through `AppStore` (`selectedTab`, `activeCardID`). Navigating to a card from any tab calls `store.focus(on:tab:)`. Opening a saved practice calls `store.resume(_:)`, which restores card, tone, and transcript.

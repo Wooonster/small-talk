@@ -3,6 +3,8 @@
 Smalltalk keeps model traffic behind small provider interfaces so U2 can be
 swapped later without touching the Practice UI.
 
+The Web edition adds a server boundary: browsers never receive provider keys and communicate only with same-origin Fastify REST/WebSocket routes.
+
 ## Architecture
 
 ```mermaid
@@ -29,6 +31,18 @@ The intended boundary is:
 - `RealtimeSpeechRecognizer`: realtime ASR protocol abstraction.
 - `UnisoundAsyncTTSClient`: async TTS create/query/download protocol abstraction.
 - `ChatModelClient`: OpenAI-compatible chat protocol abstraction.
+
+For Web, the equivalent boundary is:
+
+```mermaid
+flowchart LR
+  WebPractice["React Practice"] --> Fastify["Fastify same-origin API"]
+  WebMic["AudioWorklet · 16 kHz PCM"] --> ASRWS["/api/speech/asr"]
+  Fastify --> U2LLM["U2 LLM"]
+  ASRWS --> U2ASR["U2 realtime ASR"]
+  Fastify --> U2TTS["U2 async TTS"]
+  WebPractice -. fallback .-> BrowserSpeech["SpeechRecognition / speechSynthesis"]
+```
 
 ## Default behavior
 
@@ -75,6 +89,21 @@ Provider values:
 - Practice: `automatic`, `mock`, `openai-compatible`, `unisound`.
 - Speech: `automatic`, `system`, `on-device`, `unisound`.
 - TTS: `automatic`, `system`, `unisound`.
+
+## Web provider configuration
+
+Copy `web/.env.example` to `web/.env`. The Web server accepts the same primary U2 settings, with timeouts and WebSocket origins kept server-side. `GET /api/capabilities` reports whether each capability is backed by U2 or a browser/local fallback.
+
+Practice prompts always require an English partner reply. `locale=en` requests English coaching; `locale=zh-CN` requests Simplified Chinese coaching and localized API errors. ASR is always configured for English practice audio and TTS always reads the English reply.
+
+The ASR browser path sends a start JSON frame, 16 kHz mono PCM binary frames, and an end JSON frame. Sessions are origin-checked, capped at 6 MB and 90 seconds, and are not logged. TTS uses create/query/download polling with an abort timeout. Text input remains available when both speech paths fail.
+
+```sh
+cd web
+cp .env.example .env
+pnpm dev
+curl http://localhost:8787/api/capabilities
+```
 
 ## Local smoke tests
 

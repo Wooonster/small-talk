@@ -1,30 +1,62 @@
-# Smalltalk iOS MVP
+# Smalltalk
 
-Smalltalk is a SwiftUI iOS app prototype built around a ticket-style card interaction for low-pressure social openers. The current MVP includes:
+Smalltalk is a low-pressure English conversation practice product. The ticket-style cards, scenes, and practice loop are shared; the clients live on separate branches.
 
-- A `Today` tab with a flippable small talk card and swipe navigation
-- A `Scenes` tab for browsing topic cards by context
-- A `Practice` tab backed by a mock conversation provider
-- A `Saved` tab for bookmarks, recent cards, and recent practice
+| Branch | What it contains |
+|---|---|
+| `main` | iOS app + Widget. Guest-only. No login, no Web client. |
+| `auth-enabled` | iOS app with the local auth system (SQLite accounts, Keychain sessions, Sign in with Apple). |
+| `web` | React/TypeScript Web client, Fastify practice/speech server, and shared content. |
 
-## Project notes
+Shared conversation content lives in `shared/content/` and is the source of truth for cards and Trending topics.
 
-- The repository was bootstrapped manually from an empty folder because `xcodegen` and `tuist` were not available in the environment.
-- The project builds with full Xcode via `xcodebuild` or Xcode.app.
-- The app persists bookmarks and recent activity locally with `UserDefaults`.
+## Run iOS (`main` / `auth-enabled`)
 
-## Auth storage
+1. Open `Smalltalk.xcodeproj` in Xcode.
+2. Choose an iPhone simulator and run the `Smalltalk` scheme.
 
-- Local auth uses a SQLite database at `Application Support/smalltalk_auth.sqlite`.
-- The current schema is `user_version = 1`.
-- The `users` table stores local username, phone, and Apple account identifiers with PBKDF2 password hashes and salts where applicable.
-- The `phone_challenges` table stores temporary phone verification challenges with hashed codes, expiry timestamps, and attempt counts.
-- In DEBUG builds, set `SMALLTALK_USE_MOCK_AUTH=1` in the scheme environment to force `MockAuthProvider`.
-- Development SMS codes are printed and the latest code is written to `Application Support/smalltalk_sms_log.txt`.
-- Apple ID tokens are decoded to read the JWT `sub` claim without signature verification in v1.
+iOS keeps an English interface and persists bookmarks, recents, and practice history in `UserDefaults` (`PersistedEnvelope` schema v2). Stores and the Widget decode `shared/content/cards.json` and `shared/content/trending.json`.
 
-## Open in Xcode
+Validate:
 
-1. Install or select full Xcode.
-2. Open `/Users/wonster/Documents/VibeCoding/smalltalk/Smalltalk.xcodeproj`.
-3. Choose an iPhone simulator and run.
+```sh
+xcodebuild -project Smalltalk.xcodeproj -scheme Smalltalk -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project Smalltalk.xcodeproj -scheme Smalltalk -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
+## Run Web (`web` branch)
+
+```sh
+git checkout web
+cd web
+corepack enable
+pnpm install
+pnpm validate:content
+pnpm dev
+```
+
+See [web/README.md](web/README.md) on that branch for environment variables, language behavior, Docker, and API contracts.
+
+## Persistence
+
+Both clients now version their local stores and cap practice history.
+
+- iOS: `Smalltalk.PersistedEnvelope.v2.guest`, schema version `2`, max 40 sessions / 80 turns.
+- Web: Dexie database `smalltalk-web`, schema version `2`, same caps.
+- Saved practice can be resumed, deleted, or exported as JSON.
+- Legacy v1 envelopes and IndexedDB v1 databases migrate in place. Details: [docs/persistence.md](docs/persistence.md).
+
+## Product docs
+
+- [docs/prd.md](docs/prd.md) — current product brief and branch scope
+- [docs/persistence.md](docs/persistence.md) — schema, migration, and storage limits
+- [docs/model-integration.md](docs/model-integration.md) — practice / ASR / TTS providers
+- Historical PRDs stay under `archive/` (v1 plan, v2 features, auth system)
+
+## Shared content rules
+
+- `shared/content/` is the canonical content source for iOS and Web.
+- Keep IDs and array order stable so saved cards and daily selection remain compatible.
+- English practice text stays in `text`; Chinese assistance stays in `translation` or `zhCN`.
+- Every localizable field must include both languages. The Web build fails when content is incomplete.
+- The Web language switch does not add a Chinese role-play mode; partner dialogue and speech remain English.

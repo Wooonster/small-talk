@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smalltalk.local/schema/trending.schema.json",
+  "title": "Smalltalk shared trending content",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "tags", "topics"],
+  "properties": {
+    "version": { "const": 1 },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/tag" }
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/topic" }
+    }
+  },
+  "$defs": {
+    "locale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zhCN"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "zhCN": { "type": "string", "minLength": 1 }
+      }
+    },
+    "practiceLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "translation"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "translation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "$ref": "#/$defs/locale" }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "headline", "teaser", "tags", "sourceLabel", "ageDays", "suggestedOpener"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "headline": { "$ref": "#/$defs/locale" },
+        "teaser": { "$ref": "#/$defs/locale" },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "sourceLabel": { "type": "string", "minLength": 1 },
+        "ageDays": { "type": "integer", "minimum": 0 },
+        "suggestedOpener": { "$ref": "#/$defs/practiceLine" }
+      }
+    }
+  }
+}

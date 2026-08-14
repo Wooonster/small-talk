@@ -23,6 +23,10 @@ const badgeLabel = (kind) => {
       return labels.archived
     case "current":
       return labels.current
+    case "commit":
+      return labels.commit
+    case "code":
+      return labels.code
     default:
       return labels.derived
   }
@@ -129,19 +133,21 @@ const renderMilestone = (milestone, index) => {
 const renderDelta = () => {
   const labels = changelogData.labels[state.language]
   const comparison = changelogData.comparison
+  const statusLabel = t(comparison.statusLabel) || labels.exactMatch
+  const statusText = t(comparison.statusText) || labels.noDelta
 
   return `
     <section class="delta-panel" id="delta">
       <div class="delta-topline">
         <span class="sheet-badge">${labels.delta}</span>
-        <span class="delta-status">${labels.exactMatch}</span>
+        <span class="delta-status">${statusLabel}</span>
       </div>
       <h3>${t(comparison.title)}</h3>
       <p class="sheet-summary">${t(comparison.summary)}</p>
       <div class="delta-meta">
         <div>
           <span class="section-label">${labels.status}</span>
-          <p>${labels.noDelta}</p>
+          <p>${statusText}</p>
         </div>
         <div>
           <span class="section-label">${labels.compared}</span>
@@ -202,8 +208,8 @@ function render() {
         <section class="timeline-head">
           <p class="eyebrow">${labels.timeline}</p>
           <h2>${t({
-            en: "Three milestones, one stable product direction.",
-            zh: "三次关键迭代，一条稳定收束的产品方向。"
+            en: "From plan, to rollback, to scale-up.",
+            zh: "从计划、回撤，到规模化扩展。"
           })}</h2>
         </section>
 

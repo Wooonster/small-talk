@@ -11,3 +11,10 @@ __pycache__/
 
 changelog/node_modules/
 changelog/dist/
+
+web/node_modules/
+web/**/dist/
+web/**/.vite/
+web/**/tsconfig.tsbuildinfo
+output/playwright/
+.playwright-cli/

@@ -1,0 +1,52 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ticket to Talk app icon">
+  <defs>
+    <linearGradient id="background" x1="112" y1="48" x2="904" y2="976" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F2FBF7"/>
+      <stop offset="0.58" stop-color="#DDF2EC"/>
+      <stop offset="1" stop-color="#FFF6E7"/>
+    </linearGradient>
+    <linearGradient id="ticketPaper" x1="140" y1="132" x2="884" y2="896" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFF7EA"/>
+    </linearGradient>
+    <linearGradient id="ticketBand" x1="112" y1="142" x2="912" y2="312" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2BC499"/>
+      <stop offset="1" stop-color="#0F7169"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="316" y1="410" x2="720" y2="786" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#23AD87"/>
+      <stop offset="1" stop-color="#0B5F59"/>
+    </linearGradient>
+    <filter id="softShadow" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="28" stdDeviation="34" flood-color="#0D5F59" flood-opacity="0.22"/>
+      <feDropShadow dx="0" dy="7" stdDeviation="12" flood-color="#0D5F59" flood-opacity="0.10"/>
+    </filter>
+    <filter id="bubbleShadow" x="-14%" y="-16%" width="128%" height="136%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0A4A46" flood-opacity="0.23"/>
+    </filter>
+    <clipPath id="ticketClip">
+      <path d="M184 142H840C879.8 142 912 174.2 912 214V438C880 438 856 472 856 512C856 552 880 586 912 586V810C912 849.8 879.8 882 840 882H184C144.2 882 112 849.8 112 810V586C144 586 168 552 168 512C168 472 144 438 112 438V214C112 174.2 144.2 142 184 142Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#background)"/>
+
+  <g filter="url(#softShadow)">
+    <path d="M184 142H840C879.8 142 912 174.2 912 214V438C880 438 856 472 856 512C856 552 880 586 912 586V810C912 849.8 879.8 882 840 882H184C144.2 882 112 849.8 112 810V586C144 586 168 552 168 512C168 472 144 438 112 438V214C112 174.2 144.2 142 184 142Z" fill="url(#ticketPaper)"/>
+    <path d="M184 142H840C879.8 142 912 174.2 912 214V438C880 438 856 472 856 512C856 552 880 586 912 586V810C912 849.8 879.8 882 840 882H184C144.2 882 112 849.8 112 810V586C144 586 168 552 168 512C168 472 144 438 112 438V214C112 174.2 144.2 142 184 142Z" fill="none" stroke="#CFE6DE" stroke-width="4"/>
+    <g clip-path="url(#ticketClip)">
+      <rect x="112" y="142" width="800" height="170" fill="url(#ticketBand)"/>
+      <rect x="112" y="312" width="800" height="3" fill="#BFE8DD" opacity="0.85"/>
+    </g>
+  </g>
+
+  <text x="512" y="252" text-anchor="middle" font-family="Avenir Next, Inter, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="10" fill="#FFFFFF">TICKET TO TALK</text>
+
+  <g filter="url(#bubbleShadow)">
+    <path d="M408 410H610C670.8 410 720 459.2 720 520V586C720 646.8 670.8 696 610 696H514L416 786C403 797.9 382.6 785.5 386.9 768.5L406 696C353 684 316 637 316 586V520C316 459.2 365.2 410 408 410Z" fill="url(#bubble)"/>
+  </g>
+
+  <rect x="398" y="478" width="220" height="30" rx="15" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="398" y="542" width="276" height="30" rx="15" fill="#FFFFFF" opacity="0.76"/>
+  <rect x="398" y="606" width="154" height="30" rx="15" fill="#FFFFFF" opacity="0.58"/>
+</svg>

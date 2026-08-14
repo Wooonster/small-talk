@@ -6,8 +6,8 @@ export const changelogData = {
       zh: "一份票据式构建时间线，记录这个对话应用如何一步步长出来。"
     },
     deck: {
-      en: "From the first Codex plan to the widget-ready v2 sprint, this timeline tracks what shipped, why it mattered, and what heuristics the model locked in each round.",
-      zh: "从最初的 Codex 方案到带 Widget 的 v2 冲刺，这条时间线记录了每一轮到底做了什么、为什么重要，以及模型在每次迭代里沉淀下来的启发式经验。"
+      en: "From the first Codex plan to the widget sprint, the auth detour, and the sudden content-scale-up, this timeline tracks what shipped, what got removed, and what the developer brain seemed to learn each round.",
+      zh: "从最初的 Codex 方案，到 Widget 冲刺、auth 岔路，再到突然扩容的内容宇宙，这条时间线记录每轮做了什么、删了什么，以及开发者脑内大概发生了什么。"
     }
   },
   labels: {
@@ -25,6 +25,8 @@ export const changelogData = {
       status: "Status",
       archived: "Archived PRD",
       current: "Current PRD",
+      commit: "Git Commit",
+      code: "Code",
       plan: "Initial Plan",
       derived: "Derived Notes",
       lane: "Lane",
@@ -47,6 +49,8 @@ export const changelogData = {
       status: "状态",
       archived: "归档 PRD",
       current: "当前 PRD",
+      commit: "Git 提交",
+      code: "代码",
       plan: "初始方案",
       derived: "提炼说明",
       lane: "分线",
@@ -57,29 +61,260 @@ export const changelogData = {
     }
   },
   comparison: {
-    status: "no-delta",
+    status: "code-led-delta",
     archivedRef: "archive/2026-04-15-v2-features/prd.json",
-    currentRef: "archive/2026-04-15-v2-features/prd.json",
+    currentRef: "git HEAD 4dccee0 + archive/2026-04-21-auth-system/prd.json",
+    statusLabel: {
+      en: "Code-led delta",
+      zh: "代码先行差异"
+    },
+    statusText: {
+      en: "The archived v2 PRD is still the latest stable product spec, but main now carries a later content expansion and the history records an auth branch that was intentionally removed.",
+      zh: "最新稳定产品规格仍停在归档的 v2 PRD，但 main 已经出现后续内容扩容；git 历史里也记录了一次已被主动移出的 auth 分支。"
+    },
     title: {
-      en: "Current PRD vs Latest Archive",
-      zh: "当前 PRD 与最新归档版本"
+      en: "Current Code vs Latest Stable Archive",
+      zh: "当前代码与最新稳定归档"
     },
     summary: {
-      en: "The live PRD is an exact copy of the latest archived v2 feature sprint. No new stories were added and no acceptance criteria changed.",
-      zh: "当前在用的 PRD 与最新归档的 v2 功能冲刺版本完全一致，没有新增故事，也没有修改验收条件。"
+      en: "The project has moved in two code-first directions since the v2 archive: one branch explored full local-first authentication and then stepped off main; the current HEAD expands conversation coverage and makes Today navigation work for a much larger card catalog.",
+      zh: "自 v2 归档后，项目发生了两类代码先行变化：一条分支探索了完整本地优先登录系统，随后退出 main；当前 HEAD 则把对话覆盖面显著扩宽，并让 Today 的切卡方式适配更大的卡片目录。"
     },
     bullets: [
       {
-        en: "18 stories remain in scope, covering data layer, practice fixes, scenes, trending, and widget work.",
-        zh: "范围仍然是 18 个故事，覆盖数据层、Practice 修复、Scenes、Trending 和 Widget 五条主线。"
+        en: "New: SceneType now spans 20 contexts, CardStore serves 212 cards, and TrendingStore holds 51 topical prompts across X, Reddit, and Xiaohongshu-style sources.",
+        zh: "新增：SceneType 扩到 20 个场景，CardStore 提供 212 张卡，TrendingStore 收纳 51 条来自 X、Reddit、小红书风格来源的话题 prompt。"
       },
       {
-        en: "This means the timeline's latest shipped sprint is also the latest specified sprint.",
-        zh: "这意味着时间线里最新一轮已实现的冲刺，也同时是目前最新的规格版本。"
+        en: "Changed: the tiny dot pager on Today became a long-press scrubber, because a 212-card catalog makes the old 'tap through the dots' idea feel charmingly optimistic.",
+        zh: "修改：Today 上小巧的点状分页器变成长按拖动 scrubber，因为 212 张卡片面前，原来的“一个个点过去”显得过于乐观。"
+      },
+      {
+        en: "Removed from current main: the auth system, auth screens, Keychain/session plumbing, SQLite provider, and Apple sign-in wiring that were explored in the archived auth plan.",
+        zh: "从当前 main 移出：auth 系统、登录界面、Keychain/session 管线、SQLite provider，以及归档 auth 计划中探索过的 Apple 登录链路。"
       }
     ]
   },
   milestones: [
+    {
+      id: "content-expansion-and-scrubber",
+      date: "2026-05-22",
+      badge: {
+        en: "Release 03",
+        zh: "版本 03"
+      },
+      metric: {
+        count: 212,
+        label: {
+          en: "cards",
+          zh: "张卡"
+        }
+      },
+      title: {
+        en: "The app stopped pretending the catalog was small",
+        zh: "应用终于不再假装卡片目录很小"
+      },
+      summary: {
+        en: "Commit 4dccee0 pushed Smalltalk from a neat demo deck into a broad conversation catalog: 20 scenes, 200 generated topic cards layered over the original 12, 51 fresher trending prompts, and a Today scrubber built for hands that do not want to tap through a tiny galaxy of dots.",
+        zh: "4dccee0 这一刀把 Smalltalk 从整洁 demo deck 推向更宽的对话目录：20 个场景、原有 12 张手写卡外再叠 200 张生成话题卡、51 条更贴近当下的 Trending prompt，以及一个终于能承受大目录的 Today scrubber。"
+      },
+      surfaces: [
+        { en: "Today", zh: "Today" },
+        { en: "Scenes", zh: "Scenes" },
+        { en: "CardStore", zh: "CardStore" },
+        { en: "Trending", zh: "Trending" }
+      ],
+      sources: [
+        { kind: "commit", path: "4dccee0 Expand topics and refine card scrubber" },
+        { kind: "code", path: "Smalltalk/Models.swift" },
+        { kind: "code", path: "Smalltalk/Data/CardStore.swift" },
+        { kind: "code", path: "Smalltalk/Data/TrendingStore.swift" },
+        { kind: "code", path: "Smalltalk/Views/TodayView.swift" }
+      ],
+      storyGroups: [
+        {
+          title: { en: "New Scene Surface", zh: "新增场景面" },
+          lane: "HEAD",
+          items: [
+            {
+              en: "SceneType grew from the v2-era six contexts to 20, adding commute, gym, neighborhood, family, classroom, conference, online, gaming, shopping, wellness, sports, music, pets, weekend, and their matching route codes and SF Symbols.",
+              zh: "SceneType 从 v2 时代的 6 个上下文扩到 20 个，新增 commute、gym、neighborhood、family、classroom、conference、online、gaming、shopping、wellness、sports、music、pets、weekend，并补齐 route code 与 SF Symbol。"
+            },
+            {
+              en: "This is the moment the product starts sounding less like 'conversation help at parties' and more like 'a pocket index of socially survivable moments.'",
+              zh: "从这里开始，产品不再只是“派对聊天帮手”，而更像一本随身携带的“可社交生还场景索引”。"
+            }
+          ]
+        },
+        {
+          title: { en: "Generated Card Layer", zh: "生成卡片层" },
+          lane: "ADD",
+          items: [
+            {
+              en: "CardStore now combines baseCards with generatedCards, creating 200 extra cards from 20 scene seeds with 10 titles each, while preserving the older handcrafted cards as the product's tone anchor.",
+              zh: "CardStore 现在把 baseCards 与 generatedCards 合并：20 个场景 seed 各带 10 个 title，共生成 200 张额外卡片，同时保留旧的手写卡作为语气锚点。"
+            },
+            {
+              en: "The developer mood reads like: 'The demo feels good; now make it stop running out of things to say after lunch.'",
+              zh: "开发者心理活动大概是：“demo 手感不错；现在让它别在午饭后就没话可说。”"
+            }
+          ]
+        },
+        {
+          title: { en: "Trending Re-cut", zh: "Trending 重新剪辑" },
+          lane: "MOD",
+          items: [
+            {
+              en: "TrendingStore replaced the old eight evergreen curated topics with 51 more time-sensitive prompts spanning X trends, Reddit threads, Xiaohongshu 618 shopping/outdoor signals, sports, music, money, fashion, wellness, and AI-web chatter.",
+              zh: "TrendingStore 把旧的 8 条 evergreen curated topic 换成 51 条更有时效性的 prompt，覆盖 X trend、Reddit 讨论串、小红书 618/户外信号，以及体育、音乐、金融、时尚、健康和 AI web 话题。"
+            },
+            {
+              en: "Source labels became part of the UX: not hard citations, but little honesty tags that say where the social weather report seems to be coming from.",
+              zh: "source label 也变成了 UX 的一部分：它不是严格引用，而是一个小小的诚实标签，告诉用户这阵社交天气大概从哪里吹来。"
+            }
+          ]
+        },
+        {
+          title: { en: "Today Scrubber", zh: "Today Scrubber" },
+          lane: "MOD",
+          items: [
+            {
+              en: "The old fixed dot indicator was replaced with CardPagerScrubber and DotScrubRail: long press, drag, scale the nearby dots, clamp to visible bounds, and jump directly to a chosen card.",
+              zh: "旧的固定点状指示器被 CardPagerScrubber 和 DotScrubRail 替代：长按、拖动、附近圆点放大、可视范围内 clamp，并能直接跳到选中的卡。"
+            },
+            {
+              en: "It is a tiny interaction with a big confession inside it: once content expands, navigation is no longer decoration. It is infrastructure.",
+              zh: "这是个很小的交互，但藏着一个很大的坦白：内容一旦扩容，导航就不再是装饰，而是基础设施。"
+            }
+          ]
+        }
+      ],
+      heuristics: [
+        {
+          text: {
+            en: "Scale reveals interaction debt. A pager that felt cute for 12 cards becomes a tax when the catalog passes 200.",
+            zh: "规模会暴露交互债。12 张卡时可爱的分页器，到了 200 张以上就会变成使用税。"
+          },
+          sources: ["Smalltalk/Views/TodayView.swift", "Smalltalk/Data/CardStore.swift"]
+        },
+        {
+          text: {
+            en: "Generated content needs a curated spine. The 12 base cards still define taste; the 200 generated cards fill the map around it.",
+            zh: "生成内容需要一条策划脊柱。12 张 base card 仍然定义品味，200 张生成卡负责把地图铺开。"
+          },
+          sources: ["Smalltalk/Data/CardStore.swift"]
+        },
+        {
+          text: {
+            en: "Trending is strongest when it admits it is a social weather report, not a permanent encyclopedia.",
+            zh: "Trending 最有用的时候，是承认自己像社交天气预报，而不是永恒百科全书。"
+          },
+          sources: ["Smalltalk/Data/TrendingStore.swift"]
+        }
+      ]
+    },
+    {
+      id: "auth-branch-detour",
+      date: "2026-05-20 -> 2026-05-21",
+      badge: {
+        en: "Branch Detour",
+        zh: "分支岔路"
+      },
+      metric: {
+        count: 29,
+        label: {
+          en: "auth stories",
+          zh: "个 auth 故事"
+        }
+      },
+      title: {
+        en: "Auth proved it could exist, then stepped off main",
+        zh: "Auth 证明自己能存在，然后退出 main"
+      },
+      summary: {
+        en: "The archived auth PRD describes a full local-first identity system: models, provider abstraction, Keychain sessions, mock and SQLite providers, username/phone/Apple entry points, and user-scoped persistence. Git then tells the more dramatic second half: Apple sign-in wiring landed, and the next mainline commit removed the whole auth stack so the lightweight conversation app could breathe again.",
+        zh: "归档 auth PRD 描述的是一套完整的本地优先身份系统：模型、provider 抽象、Keychain session、mock 与 SQLite provider、用户名/手机号/Apple 多入口，以及用户级持久化。git 则写下更戏剧化的后半段：Apple 登录链路刚接上，下一次 mainline 提交就把整套 auth 移出，让这个轻量对话应用重新喘口气。"
+      },
+      surfaces: [
+        { en: "Auth", zh: "Auth" },
+        { en: "App Entry", zh: "App 入口" },
+        { en: "Saved", zh: "Saved" },
+        { en: "Storage", zh: "存储" },
+        { en: "Apple Sign In", zh: "Apple 登录" }
+      ],
+      sources: [
+        { kind: "archived", path: "archive/2026-04-21-auth-system/prd.json" },
+        { kind: "commit", path: "ab573a7 feat: wire apple sign in" },
+        { kind: "commit", path: "240ab64 chore: remove auth from main" }
+      ],
+      storyGroups: [
+        {
+          title: { en: "What Was Added", zh: "曾经加上的东西" },
+          lane: "ADD",
+          items: [
+            {
+              en: "The auth branch covered the serious parts: AuthProvider, AuthStore, Keychain-backed SessionStore, mock sign-in, local SQLite storage, username and phone flows, reusable auth components, and Apple sign-in nonce handling.",
+              zh: "auth 分支覆盖了很硬的部分：AuthProvider、AuthStore、Keychain-backed SessionStore、mock 登录、本地 SQLite 存储、用户名与手机号流程、复用 auth 组件，以及 Apple 登录 nonce 处理。"
+            },
+            {
+              en: "By the end of the branch, this was no longer a sketch. It had enough plumbing to make the app feel like it was wearing a backpack full of keys.",
+              zh: "到分支后期，它已经不是草图了，而是足够真实的管线。应用像是背上了一整包钥匙。"
+            }
+          ]
+        },
+        {
+          title: { en: "What Was Removed", zh: "当前 main 移出的东西" },
+          lane: "DEL",
+          items: [
+            {
+              en: "Commit 240ab64 removed 2,336 lines across 27 files: the Auth directory, AuthStore, auth views, Apple sign-in view, auth model fields, entitlements, and the user-scoped Saved plumbing.",
+              zh: "240ab64 在 27 个文件里移出 2,336 行：Auth 目录、AuthStore、登录视图、Apple 登录 view、auth model 字段、entitlements，以及 Saved 的用户级存储管线。"
+            },
+            {
+              en: "The current main returns to an open app model: start the conversation experience first, postpone identity until it earns its place.",
+              zh: "当前 main 回到开放应用模型：先让对话体验跑起来，身份系统等到真正需要它时再回来。"
+            }
+          ]
+        },
+        {
+          title: { en: "Developer Read", zh: "开发者心理旁白" },
+          lane: "READ",
+          items: [
+            {
+              en: "This looks like the productive kind of overreach: build the hard version once, learn where the weight sits, then deliberately ship the lighter product.",
+              zh: "这看起来像一种有价值的过度建设：先把困难版本做出来一次，摸清重量在哪里，再有意识地交付更轻的产品。"
+            },
+            {
+              en: "There is a little sigh inside this rollback, but not defeat. More like: 'Good, now we know. Put the login machinery back on the shelf before it starts designing the whole app.'",
+              zh: "这次回撤里有一点叹气，但不是失败。更像是：“很好，现在知道了。趁登录机器还没开始反过来设计整个 app，先把它放回架子上。”"
+            }
+          ]
+        }
+      ],
+      heuristics: [
+        {
+          text: {
+            en: "A removed branch can still be product progress when it turns uncertainty into an archived, build-proven path.",
+            zh: "一个被移出的分支仍然可以是产品进展，只要它把不确定性变成了可归档、可验证的路径。"
+          },
+          sources: ["archive/2026-04-21-auth-system/prd.json", "240ab64 chore: remove auth from main"]
+        },
+        {
+          text: {
+            en: "Auth has gravity. Add it too early and the app starts orbiting accounts instead of the daily conversation habit.",
+            zh: "Auth 有引力。太早加上它，应用就容易围绕账户旋转，而不是围绕每日对话习惯生长。"
+          },
+          sources: ["archive/2026-04-21-auth-system/prd.json"]
+        },
+        {
+          text: {
+            en: "Apple sign-in can be validated as wiring before it is validated as an account journey; simulator account state is not the same thing as product readiness.",
+            zh: "Apple 登录可以先验证链路，再验证完整账户旅程；模拟器账号状态不等同于产品是否准备好。"
+          },
+          sources: ["ab573a7 feat: wire apple sign in"]
+        }
+      ]
+    },
     {
       id: "v2-sprint",
       date: "2026-04-15",
