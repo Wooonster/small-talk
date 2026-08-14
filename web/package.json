@@ -1,0 +1,13 @@
+{
+  "name": "smalltalk-web",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @smalltalk/client --filter @smalltalk/server dev",
+    "build": "pnpm validate:content && pnpm --filter @smalltalk/contracts build && pnpm --filter @smalltalk/client build && pnpm --filter @smalltalk/server build",
+    "typecheck": "pnpm --filter @smalltalk/contracts build && pnpm --filter @smalltalk/client typecheck && pnpm --filter @smalltalk/server typecheck",
+    "test": "pnpm --filter @smalltalk/contracts test && pnpm --filter @smalltalk/client test && pnpm --filter @smalltalk/server test",
+    "validate:content": "pnpm --filter @smalltalk/contracts validate:content",
+    "start": "pnpm --filter @smalltalk/server start"
+  }
+}

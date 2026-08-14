@@ -1,0 +1,17 @@
+.git
+.DS_Store
+build
+DerivedData
+output
+Smalltalk
+SmalltalkWidget
+Smalltalk.xcodeproj
+changelog
+docs
+scripts
+web/node_modules
+web/**/node_modules
+web/**/dist
+web/**/.vite
+web/**/*.tsbuildinfo
+*.log
