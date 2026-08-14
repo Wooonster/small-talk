@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import SwiftUI
 import WidgetKit
@@ -17,6 +18,9 @@ final class AppStore: ObservableObject {
 
     private var persistence: PersistenceStore
     private var provider: PracticeProvider
+    private var currentUserID: String?
+    private var cancellables = Set<AnyCancellable>()
+    private var isAuthBound = false
 
     init(
         provider: PracticeProvider = PracticeProviderFactory.make(),
@@ -40,6 +44,32 @@ final class AppStore: ObservableObject {
 
     static func migrateLegacyIfNeeded(defaults: UserDefaults = .standard) {
         PersistenceStore.migrateLegacyIfNeeded(defaults: defaults, userID: nil)
+    }
+
+    func bind(to authStore: AuthStore) {
+        guard !isAuthBound else { return }
+        isAuthBound = true
+
+        authStore.userIDChanged
+            .sink { [weak self] userID in
+                Task { @MainActor in
+                    self?.rebind(to: userID)
+                }
+            }
+            .store(in: &cancellables)
+    }
+
+    func rebind(to userID: String?) {
+        guard currentUserID != userID else { return }
+
+        persist()
+        currentUserID = userID
+        persistence = PersistenceStore(defaults: persistence.defaults, userID: userID)
+        PersistenceStore.migrateLegacyIfNeeded(defaults: persistence.defaults, userID: userID)
+        load()
+        selectedTab = .today
+        activeCardID = resolveDailyCard()
+        resetPracticeContext()
     }
 
     private func resolveDailyCard() -> String {

@@ -37,6 +37,23 @@
 		E30000000000000000000003 /* PersistenceStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000000002 /* PersistenceStoreTests.swift */; };
 		E30000000000000000000004 /* PersistenceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000001 /* PersistenceStore.swift */; };
 		E30000000000000000000005 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000014 /* Models.swift */; };
+		F10000000000000000000002 /* AuthProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000001 /* AuthProvider.swift */; };
+		F10000000000000000000004 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000003 /* Keychain.swift */; };
+		F10000000000000000000006 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000005 /* SessionStore.swift */; };
+		F10000000000000000000008 /* MockAuthProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000007 /* MockAuthProvider.swift */; };
+		F1000000000000000000000A /* AuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000009 /* AuthStore.swift */; };
+		F1000000000000000000000C /* AuthComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000B /* AuthComponents.swift */; };
+		F1000000000000000000000E /* UsernameSignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000D /* UsernameSignInView.swift */; };
+		F10000000000000000000010 /* UsernameSignUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000F /* UsernameSignUpView.swift */; };
+		F10000000000000000000012 /* PhoneSignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000011 /* PhoneSignInView.swift */; };
+		F10000000000000000000014 /* SignInWithAppleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000013 /* SignInWithAppleButton.swift */; };
+		F10000000000000000000016 /* AuthRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000015 /* AuthRootView.swift */; };
+		F10000000000000000000018 /* AuthProviderFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000017 /* AuthProviderFactory.swift */; };
+		F1000000000000000000001A /* SQLite.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000019 /* SQLite.swift */; };
+		F1000000000000000000001C /* AuthSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001B /* AuthSchema.swift */; };
+		F1000000000000000000001E /* Crypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001D /* Crypto.swift */; };
+		F10000000000000000000020 /* DevSMSCodeSender.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001F /* DevSMSCodeSender.swift */; };
+		F10000000000000000000022 /* LocalSQLiteAuthProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000021 /* LocalSQLiteAuthProvider.swift */; };
 		A0000000000000000000002C /* TicketCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001C /* TicketCardView.swift */; };
 		A0000000000000000000002D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001D /* Assets.xcassets */; };
 		A0000000000000000000002E /* CardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F /* CardStore.swift */; };
@@ -114,6 +131,23 @@
 		E20000000000000000000005 /* PracticeModelDebugSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModelDebugSettings.swift; sourceTree = "<group>"; };
 		E30000000000000000000001 /* SmalltalkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SmalltalkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E30000000000000000000002 /* PersistenceStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceStoreTests.swift; sourceTree = "<group>"; };
+		F10000000000000000000001 /* AuthProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthProvider.swift; sourceTree = "<group>"; };
+		F10000000000000000000003 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
+		F10000000000000000000005 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		F10000000000000000000007 /* MockAuthProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAuthProvider.swift; sourceTree = "<group>"; };
+		F10000000000000000000009 /* AuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthStore.swift; sourceTree = "<group>"; };
+		F1000000000000000000000B /* AuthComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthComponents.swift; sourceTree = "<group>"; };
+		F1000000000000000000000D /* UsernameSignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsernameSignInView.swift; sourceTree = "<group>"; };
+		F1000000000000000000000F /* UsernameSignUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsernameSignUpView.swift; sourceTree = "<group>"; };
+		F10000000000000000000011 /* PhoneSignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSignInView.swift; sourceTree = "<group>"; };
+		F10000000000000000000013 /* SignInWithAppleButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInWithAppleButton.swift; sourceTree = "<group>"; };
+		F10000000000000000000015 /* AuthRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRootView.swift; sourceTree = "<group>"; };
+		F10000000000000000000017 /* AuthProviderFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthProviderFactory.swift; sourceTree = "<group>"; };
+		F10000000000000000000019 /* SQLite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SQLite.swift; sourceTree = "<group>"; };
+		F1000000000000000000001B /* AuthSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSchema.swift; sourceTree = "<group>"; };
+		F1000000000000000000001D /* Crypto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Crypto.swift; sourceTree = "<group>"; };
+		F1000000000000000000001F /* DevSMSCodeSender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevSMSCodeSender.swift; sourceTree = "<group>"; };
+		F10000000000000000000021 /* LocalSQLiteAuthProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalSQLiteAuthProvider.swift; sourceTree = "<group>"; };
 		A0000000000000000000001C /* TicketCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketCardView.swift; sourceTree = "<group>"; };
 		A0000000000000000000001D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A0000000000000000000001E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -200,6 +234,8 @@
 				A00000000000000000000013 /* Theme.swift */,
 				A00000000000000000000014 /* Models.swift */,
 				A00000000000000000000016 /* AppStore.swift */,
+				F10000000000000000000009 /* AuthStore.swift */,
+				F10000000000000000000030 /* Auth */,
 				A00000000000000000000017 /* PracticeProvider.swift */,
 				A00000000000000000000038 /* PracticeSpeechProvider.swift */,
 				A00000000000000000000039 /* VoicePracticeCoordinator.swift */,
@@ -229,6 +265,7 @@
 				A00000000000000000000031 /* SceneDetailView.swift */,
 				A0000000000000000000001C /* TicketCardView.swift */,
 				C00000000000000000000000 /* Share */,
+				F10000000000000000000031 /* Auth */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -244,6 +281,44 @@
 				E20000000000000000000005 /* PracticeModelDebugSettings.swift */,
 			);
 			path = Practice;
+			sourceTree = "<group>";
+		};
+		F10000000000000000000030 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000001 /* AuthProvider.swift */,
+				F10000000000000000000017 /* AuthProviderFactory.swift */,
+				F10000000000000000000003 /* Keychain.swift */,
+				F10000000000000000000005 /* SessionStore.swift */,
+				F10000000000000000000007 /* MockAuthProvider.swift */,
+				F1000000000000000000001D /* Crypto.swift */,
+				F1000000000000000000001F /* DevSMSCodeSender.swift */,
+				F10000000000000000000021 /* LocalSQLiteAuthProvider.swift */,
+				F10000000000000000000032 /* DB */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		F10000000000000000000031 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				F1000000000000000000000B /* AuthComponents.swift */,
+				F1000000000000000000000D /* UsernameSignInView.swift */,
+				F1000000000000000000000F /* UsernameSignUpView.swift */,
+				F10000000000000000000011 /* PhoneSignInView.swift */,
+				F10000000000000000000013 /* SignInWithAppleButton.swift */,
+				F10000000000000000000015 /* AuthRootView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		F10000000000000000000032 /* DB */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000019 /* SQLite.swift */,
+				F1000000000000000000001B /* AuthSchema.swift */,
+			);
+			path = DB;
 			sourceTree = "<group>";
 		};
 		C00000000000000000000000 /* Share */ = {
@@ -421,6 +496,23 @@
 			buildActionMask = 2147483647;
 			files = (
 				A00000000000000000000026 /* AppStore.swift in Sources */,
+				F1000000000000000000000A /* AuthStore.swift in Sources */,
+				F10000000000000000000002 /* AuthProvider.swift in Sources */,
+				F10000000000000000000018 /* AuthProviderFactory.swift in Sources */,
+				F10000000000000000000004 /* Keychain.swift in Sources */,
+				F10000000000000000000006 /* SessionStore.swift in Sources */,
+				F10000000000000000000008 /* MockAuthProvider.swift in Sources */,
+				F1000000000000000000001E /* Crypto.swift in Sources */,
+				F10000000000000000000020 /* DevSMSCodeSender.swift in Sources */,
+				F10000000000000000000022 /* LocalSQLiteAuthProvider.swift in Sources */,
+				F1000000000000000000001A /* SQLite.swift in Sources */,
+				F1000000000000000000001C /* AuthSchema.swift in Sources */,
+				F1000000000000000000000C /* AuthComponents.swift in Sources */,
+				F1000000000000000000000E /* UsernameSignInView.swift in Sources */,
+				F10000000000000000000010 /* UsernameSignUpView.swift in Sources */,
+				F10000000000000000000012 /* PhoneSignInView.swift in Sources */,
+				F10000000000000000000014 /* SignInWithAppleButton.swift in Sources */,
+				F10000000000000000000016 /* AuthRootView.swift in Sources */,
 				A0000000000000000000002E /* CardStore.swift in Sources */,
 				A0000000000000000000002F /* TrendingStore.swift in Sources */,
 				E10000000000000000000002 /* PersistenceStore.swift in Sources */,

@@ -30,6 +30,7 @@ The app uses a single `@StateObject` store (`AppStore`) passed down as a plain p
 - `AppStore.swift` — `@MainActor ObservableObject` owning app state. Practice history is capped and can be resumed, deleted, or exported.
 - `Data/CardStore.swift` / `Data/TrendingStore.swift` — catalogs from `shared/content/*.json`.
 - `Theme.swift` — `TicketPalette` color constants and shared styling.
+- `AuthStore.swift` and `Auth/` — local-first auth, Keychain sessions, mock + SQLite providers. Guest remains the default; sign-in is launched from Saved.
 
 **Practice layer**
 

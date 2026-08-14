@@ -10,6 +10,16 @@ Smalltalk is a low-pressure English conversation practice product. The ticket-st
 
 Shared conversation content lives in `shared/content/` and is the source of truth for cards and Trending topics.
 
+## Auth (`auth-enabled` only)
+
+This branch restores local-first accounts. Guest mode remains the default; sign-in opens from the Saved tab.
+
+- SQLite database: `Application Support/smalltalk_auth.sqlite`, `user_version = 1`
+- Sessions live in Keychain, not UserDefaults
+- Practice/bookmarks rebind to `Smalltalk.PersistedEnvelope.v2.<userID>` after sign-in
+- In DEBUG builds, set `SMALLTALK_USE_MOCK_AUTH=1` to force `MockAuthProvider`
+- Development SMS codes print locally; Apple ID tokens are decoded for `sub` without signature verification in v1
+
 ## Run iOS (`main` / `auth-enabled`)
 
 1. Open `Smalltalk.xcodeproj` in Xcode.
